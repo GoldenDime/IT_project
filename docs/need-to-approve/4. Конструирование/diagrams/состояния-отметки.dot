@@ -1,0 +1,40 @@
+digraph att {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, labelloc=t, compound=true, nodesep=0.8, ranksep=0.9, pad=0.4,
+         label="UML-диаграмма состояний: отметка посещения одного студента на одном занятии (МВП 0)\nСостояние «Открыта» и «Зафиксирована» не хранится: оно вычисляется lock_at(дата занятия)"];
+  node  [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#E3F0DA", color="#3D6B22", penwidth=1.4, margin="0.25,0.12"];
+  edge  [fontname="DejaVu Sans", fontsize=11, color="#333333", arrowsize=0.8];
+
+  start [shape=point, width=0.22, fillcolor=black, color=black, label=""];
+  gone  [shape=point, width=0.22, peripheries=2, fillcolor=black, color=black, label=""];
+  wait  [label=<<b>Ожидает начала пары</b><br/><font point-size="10">занятие загружено импортом;<br/>отправка отклоняется (MA011)</font>>, fillcolor="#EEEEEE", color="#777777"];
+
+  subgraph cluster_open {
+    label=<<b>Открыта для правки</b>   [от Пара.начало до 00:00 следующего дня по Москве]<br/><font point-size="11">отмечает только ведущий преподаватель (MA010)</font>>;
+    style="rounded,filled"; fillcolor="#F7FBF4"; color="#3D6B22"; fontsize=14; margin=18; labelloc=b;
+    none   [label=<<b>Не отмечен</b><br/><font point-size="10">строки Посещения нет</font>>];
+    pres   [label=<<b>Присутствовал</b><br/><font point-size="10">одно активное начисление +П-1</font>>];
+    abs    [label=<<b>Пропуск</b><br/><font point-size="10">нет активного начисления<br/>или активна компенсация</font>>];
+  }
+  subgraph cluster_locked {
+    label=<<b>Зафиксирована</b>   [после полуночи дня занятия]<br/><font point-size="11">правит только администратор БД SQL-скриптом (mai_admin), MA012 для остальных</font>>;
+    style="rounded,filled"; fillcolor="#F2F2F2"; color="#555555"; fontsize=14; margin=18; labelloc=b;
+    lnone [label=<<b>Не отмечен</b>>, fillcolor="#FFFFFF", color="#555555"];
+    lpres [label=<<b>Присутствовал</b>>, fillcolor="#FFFFFF", color="#555555"];
+    labs  [label=<<b>Пропуск</b>>, fillcolor="#FFFFFF", color="#555555"];
+  }
+
+  start -> wait;
+  wait -> none [label=" at(Пара.начало) "];
+  wait -> gone [label=" занятие исчезло с сайта\n импорт удаляет (ФТ-11) ", style=dashed];
+  none -> pres [label=" отправка «присутствовал» (ФТ-13)\n / INSERT Посещения; Движение +П-1\n (attendances_accrue, шаг 1) "];
+  none -> abs  [label=" отправка «пропуск»\n / INSERT Посещения, без движения (шаг 2) "];
+  pres -> abs  [label=" исправление (ФТ-15)\n / если Б ≥ С: отменить начисление;\n если Б < С: компенсация +(С−Б),\n затем отменить начисление (шаг 4) "];
+  abs -> pres  [label=" исправление\n / новое Движение +П-1,\n затем отменить компенсацию (шаг 3) "];
+  pres -> pres [label=" повторная отправка\n того же статуса / ничего (шаг 5) "];
+
+  none -> lnone [ltail=cluster_open, lhead=cluster_locked, label=" at(00:00 следующего дня) ", style=bold, color="#555555"];
+  lpres -> labs [label=" правка администратора\n / те же шаги 3–4\n (триггер, ФТ-15) "];
+  labs -> lpres [label=" правка администратора "];
+  lnone -> lpres [label=" вставка администратором\n «присутствовал» / +П-1 "];
+  lnone -> labs [label=" вставка администратором\n «пропуск» "];
+}
