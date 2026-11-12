@@ -1,0 +1,22 @@
+digraph order {
+  graph [rankdir=LR, fontname="DejaVu Sans", fontsize=20, labelloc=t, nodesep=0.7, ranksep=1.1, pad=0.4,
+         label="UML-диаграмма состояний: Заказ (МВП 0)\nСтатус не хранится: он равен последнему Событию заказа"];
+  node  [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#FDF1DC", color="#8A5A00", penwidth=1.4, margin="0.25,0.12"];
+  edge  [fontname="DejaVu Sans", fontsize=11, color="#333333", arrowsize=0.8];
+
+  start [shape=point, width=0.22, fillcolor=black, color=black, label=""];
+  end1  [shape=point, width=0.22, peripheries=2, fillcolor=black, color=black, label=""];
+
+  placed   [label=<<b>Оформлен</b><br/><font point-size="10">событие placed<br/>entry / Движение −цена, остаток −1<br/>(purchase())</font>>];
+  issued   [label=<<b>Выдан</b><br/><font point-size="10">событие issued</font>>];
+  cancelled[label=<<b>Отменён</b><br/><font point-size="10">событие cancelled<br/>entry / оплата отменена,<br/>остаток +1 (order_events_refund)</font>>];
+  returned [label=<<b>Возвращён</b><br/><font point-size="10">событие returned<br/>entry / оплата отменена,<br/>остаток +1 (order_events_refund)</font>>];
+  closed   [label=<<b>Выдан окончательно</b><br/><font point-size="10">возврат невозможен<br/>(выводится по времени)</font>>, fillcolor="#EEEEEE", color="#777777"];
+
+  start -> placed [label=" покупка (ФТ-18)\n [есть запись Студента, товар на продаже,\n остаток > 0, баланс ≥ цены]\n блокировки: Баланс → Товар "];
+  placed -> issued [label=" выдача по коду (ФТ-19)\n [роль shop, не свой заказ — Д-9]\n order_events_guard "];
+  placed -> cancelled [label=" отмена студентом (ФТ-20)\n [автор = студент заказа]\n order_events_guard "];
+  issued -> returned [label=" возврат (ФТ-20)\n [роль shop, не свой заказ,\n не позже П-3 = 14 дней от выдачи] "];
+  issued -> closed [label=" after(П-3 дней от выдачи) ", style=dashed];
+  cancelled -> end1; returned -> end1; closed -> end1;
+}
