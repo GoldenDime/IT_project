@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1410">
 <rect width="100%" height="100%" fill="white"/>
 <text x="80" y="44" font-family="Arial,DejaVu Sans,sans-serif" font-size="46" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">C4 · Фоновые задачи</text>
-<text x="80" y="110" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="normal" fill="#52687e" dominant-baseline="text-before-edge">МВП 0 · 15.11.2026 · бизнес-сценарии Go · отдельный административный API</text>
+<text x="80" y="110" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="normal" fill="#52687e" dominant-baseline="text-before-edge">МВП 0 · бизнес-сценарии Go · отдельный административный API</text>
 <polyline points="1300.0,450 1300.0,525.0 672.5,525.0 672.5,600" stroke="#64788e" stroke-width="3" fill="none"/>
 <polyline points="664.6706203859978,583.7919521576518 672.5,600 680.3293796140022,583.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
 <rect x="798.25" y="490.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
@@ -40,10 +40,11 @@
 <text x="105.0" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">HTTPS, только чтение, GUID преподавателя</text>
 <rect x="916.6666666666666" y="1000" width="766.6666666666666" height="250" fill="#fff1de" stroke="#cad5e1" stroke-width="2"/>
 <text x="941.6666666666666" y="1024" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">PostgreSQL 16</text>
-<text x="941.6666666666666" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">mai_points · ограничения, ledger, проекция balances,</text>
-<text x="941.6666666666666" y="1105" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">аудит</text>
+<text x="941.6666666666666" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">mai_points · ограничения, ledger, проекция</text>
+<text x="941.6666666666666" y="1105" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">balances, аудит</text>
 <rect x="1753.3333333333333" y="1000" width="766.6666666666666" height="250" fill="#fff1de" stroke="#cad5e1" stroke-width="2"/>
 <text x="1778.3333333333333" y="1024" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">S3 / MinIO и логи</text>
-<text x="1778.3333333333333" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Фото: объекты MinIO; JSON-логи в отдельном томе</text>
+<text x="1778.3333333333333" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Фото: объекты MinIO; JSON-логи в отдельном</text>
+<text x="1778.3333333333333" y="1105" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">томе</text>
 <text x="80" y="1348" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="normal" fill="#52687e" dominant-baseline="text-before-edge">PostgreSQL обеспечивает целостность и аудит · права и переходы проверяются сервисами Go</text>
 </svg>

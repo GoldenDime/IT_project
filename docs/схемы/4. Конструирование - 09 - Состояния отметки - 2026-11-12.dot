@@ -1,6 +1,6 @@
 digraph attendance {
   graph [rankdir=TB, fontname="DejaVu Sans", fontsize=20, labelloc=t, nodesep=0.9, ranksep=1.0, pad=0.5,
-    label="Состояния посещения МВП 0 · v2.1\nОкно преподавателя определяется московским временем"];
+    label="Состояния отметки посещения МВП 0 · v2.1\nОкно преподавателя определяется московским временем"];
   node [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", fillcolor="#DEEFD7", color="#507441", margin="0.3,0.2"];
   edge [fontname="DejaVu Sans", fontsize=11, color="#455362"];
   start [shape=point,label="",fillcolor=black,color=black];
@@ -17,7 +17,7 @@ digraph attendance {
     absent -> present [label="новая attendance_award\nledger +текущая П-1"];
   }
   locked [label="Окно преподавателя закрыто\nего запрос → 409 attendance_locked",fillcolor="#EEEEEE"];
-  admin [shape=note,label="Администратор системы вызывает attendance.CorrectAttendance Go.\nТа же схема начисления или полной компенсации.\nИсторическая группа, причина и ревизия обязательны.\nНовое начисление требует явно заданной суммы.",fillcolor="#F6F8FB",color="#8A99AA"];
+  admin [shape=note,label="Администратор вызывает attendance.CorrectAttendance Go.\nТа же схема начисления или полной компенсации.\nИсторическая группа, причина и ревизия обязательны.\nНовое начисление требует явно заданной суммы.",fillcolor="#F6F8FB",color="#8A99AA"];
   rules [shape=note,label="Батч блокирует занятие и проверяет attendance_version.\nСтарая ревизия → HTTP 409 attendance_revision_conflict.\nПервая отправка, включая пустую, сохраняет attendance_submitted_at.\nУспешная отправка увеличивает ревизию, неизменённый статус не меняет баллы.\nОтметки, операции, ledger, баланс и аудит атомарны.",fillcolor="#F6F8FB",color="#8A99AA"];
   start -> wait;
   wait -> none [label="начало занятия"];

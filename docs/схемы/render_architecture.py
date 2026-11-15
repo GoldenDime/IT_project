@@ -108,7 +108,7 @@ def graph(prefix, title, layers, edges, pdf=False):
     height = 210 + len(layers)*400
     image = Drawing(width, height, basename, pdf)
     image.text(80, 44, title, 46, True)
-    image.text(80, 110, 'МВП 0 · 15.11.2026 · бизнес-сценарии Go · отдельный административный API', 28, color='#52687e')
+    image.text(80, 110, 'МВП 0 · бизнес-сценарии Go · отдельный административный API', 28, color='#52687e')
     positions = {}
     for row, layer in enumerate(layers):
         card_width = (width-160-70*(len(layer)-1))/len(layer)
@@ -294,7 +294,7 @@ def usecases():
 
 def main():
     users=node('users','Студент · преподаватель · магазин','Пользовательские кабинеты, сессия, собственные данные','person')
-    admin=node('admin','Администратор системы','Личная сессия, отдельные административные маршруты','admin')
+    admin=node('admin','Администратор','Личная сессия, отдельные административные маршруты','admin')
     api=node('api','API-сервер Go','Права, бизнес-сценарии, транзакции, общая логика проведения')
     db=node('db','PostgreSQL 16','mai_points · ограничения, ledger, проекция balances, аудит','database')
     worker=node('worker','Worker Go','Импорт в 03:00, сверка раз в час, транзакция на студента')
@@ -328,14 +328,14 @@ def main():
       [node('audit','Аудит и сопровождение','Триггер сохраняет user_id администратора и db_user сервера'),node('check','Сверка','Worker Go, отдельная транзакция на каждого студента')]
     ]
     graph('4. Конструирование - 05','Архитектура · Путь от расписания до выдачи',path_layers, [('import','mark','Загруженное занятие'),('mark','award','Одна транзакция'),('award','history','После COMMIT'),('history','buy','Достаточный баланс'),('buy','issue','Код выдачи'),('issue','return','В пределах П-3'),('return','audit','Общая транзакция')],pdf=True)
-    graph('3. Тех проект - 02','Контекстная диаграмма · МВП 0',[[users,admin,policy],[api],[mai,mail]],context_edges)
-    graph('3. Тех проект - 03','Функциональная диаграмма · МВП 0',[[api],[accounts,attendance,shop],[points,worker,node('admincase','Сопровождение','Роли, параметры и исправления через /admin/*')]], [('api','accounts','Учётные записи'),('api','attendance','Расписание и отметки'),('api','shop','Магазин'),('attendance','points','Баллы'),('shop','points','Баллы')])
-    graph('3. Тех проект - 04','Потоки данных · МВП 0',[[users,admin],[accounts,attendance,shop],[node('data','PostgreSQL · D2–D13','Пользователи, роли, группы, занятия, посещения, баллы, товары, заказы, аудит','database'),files]], [('users','attendance','Ведомость'),('users','shop','Заказ'),('admin','accounts','Роли и аккаунты'),('admin','attendance','Позднее исправление'),('attendance','data','Посещение и операции'),('shop','data','Заказ и операции'),('accounts','data','Учётные данные')])
+    # КД, ФД, ДПД, ВИ МВП 0 and ER Chen are drawn by render_mvp0.py in Gane-Sarson, UML and Chen notations.
+    # BPMN МВП 0 is maintained as a separate drawing.
+    if False: graph('3. Тех проект - 02','Контекстная диаграмма · МВП 0',[[users,admin,policy],[api],[mai,mail]],context_edges)
+    if False: graph('3. Тех проект - 03','Функциональная диаграмма · МВП 0',[[api],[accounts,attendance,shop],[points,worker,node('admincase','Сопровождение','Роли, параметры и исправления через /admin/*')]], [('api','accounts','Учётные записи'),('api','attendance','Расписание и отметки'),('api','shop','Магазин'),('attendance','points','Баллы'),('shop','points','Баллы')])
+    if False: graph('3. Тех проект - 04','Потоки данных · МВП 0',[[users,admin],[accounts,attendance,shop],[node('data','PostgreSQL · D2–D13','Пользователи, роли, группы, занятия, посещения, баллы, товары, заказы, аудит','database'),files]], [('users','attendance','Ведомость'),('users','shop','Заказ'),('admin','accounts','Роли и аккаунты'),('admin','attendance','Позднее исправление'),('attendance','data','Посещение и операции'),('shop','data','Заказ и операции'),('accounts','data','Учётные данные')])
     from render_states import main as render_states
     render_states()
-    bpmn()
-    usecases()
-    for path in ROOT.glob('*ER*.svg'):
+    for path in ROOT.glob('*ER*табличная*.svg'):
         render_er_svg(path)
 
 

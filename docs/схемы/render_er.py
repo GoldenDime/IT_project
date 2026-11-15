@@ -382,7 +382,7 @@ def chen(tables):
     canvas.text(95,3530,'Начисление и покупка создают исходную операцию. Отмена и возврат создают отдельную компенсирующую операцию со ссылкой на оригинал.',26)
     canvas.text(95,3580,'Все изменения фиксируются одной транзакцией. Балансы блокируются до записи движений. Воркер сверяет проекцию с ledger раз в час.',26)
     canvas.text(95,3630,'Точные типы, внешние ключи, составные ограничения и технические таблицы приведены в табличной ER и SQL-миграциях.',26)
-    canvas.save('4. Конструирование - 01 - ER МВП 0 Чен - 2026-10-31')
+    canvas.save('4. Конструирование - 01 - ER МВП 0 Чен - 2026-11-16')
 
 
 def main():
@@ -390,7 +390,8 @@ def main():
         tables, relations = schema(connection)
     assert set(tables) == set(POSITIONS), 'Update the diagram layout for new tables'
     tabular(tables, relations)
-    chen(tables)
+    # The Chen diagram is drawn by render_mvp0.py in the notation of the earlier versions.
+    # chen(tables)
     print('Generated both ER diagrams as PNG and editable SVG')
 
 

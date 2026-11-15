@@ -9,7 +9,7 @@
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(36 1173.6)">
 <title>attendance</title>
 <polygon fill="white" stroke="none" points="-36,36 -36,-1173.6 1167.1,-1173.6 1167.1,36 -36,36"/>
-<text text-anchor="middle" x="565.55" y="-1114.6" font-family="DejaVu Sans" font-size="20.00">Состояния посещения МВП 0 · v2.1</text>
+<text text-anchor="middle" x="565.55" y="-1114.6" font-family="DejaVu Sans" font-size="20.00">Состояния отметки посещения МВП 0 · v2.1</text>
 <text text-anchor="middle" x="565.55" y="-1090.6" font-family="DejaVu Sans" font-size="20.00">Окно преподавателя определяется московским временем</text>
 <g id="clust1" class="cluster">
 <title>cluster_open</title>
@@ -130,7 +130,7 @@
 <polygon fill="#f6f8fb" stroke="#8a99aa" points="941.23,-94.8 424.77,-94.8 424.77,0 947.23,0 947.23,-88.8 941.23,-94.8"/>
 <polyline fill="none" stroke="#8a99aa" points="941.23,-94.8 941.23,-88.8"/>
 <polyline fill="none" stroke="#8a99aa" points="947.23,-88.8 941.23,-88.8"/>
-<text text-anchor="middle" x="686" y="-68.05" font-family="DejaVu Sans" font-size="13.00">Администратор системы вызывает attendance.CorrectAttendance Go.</text>
+<text text-anchor="middle" x="686" y="-68.05" font-family="DejaVu Sans" font-size="13.00">Администратор вызывает attendance.CorrectAttendance Go.</text>
 <text text-anchor="middle" x="686" y="-51.55" font-family="DejaVu Sans" font-size="13.00">Та же схема начисления или полной компенсации.</text>
 <text text-anchor="middle" x="686" y="-35.05" font-family="DejaVu Sans" font-size="13.00">Историческая группа, причина и ревизия обязательны.</text>
 <text text-anchor="middle" x="686" y="-18.55" font-family="DejaVu Sans" font-size="13.00">Новое начисление требует явно заданной суммы.</text>

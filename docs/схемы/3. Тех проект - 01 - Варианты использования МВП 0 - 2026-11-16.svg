@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1000" viewBox="0 0 1300 1000" font-family="DejaVu Sans, Arial, Helvetica, sans-serif"><defs><marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L10,5 L0,9.2 z" fill="#1f1f1f"/></marker></defs><rect width="100%" height="100%" fill="white"/><defs><marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="white" stroke="#1f1f1f" stroke-width="1.2"/></marker><marker id="open" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#444" stroke-width="1.3"/></marker></defs>
+<rect x="189" y="53" width="907" height="870" rx="0" fill="white" stroke="#1f1f1f" stroke-width="2"/>
+<text x="642" y="70.0" dominant-baseline="central" font-size="13" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Система учёта посещаемости и баллов МАИ (МВП 0)</text>
+<polyline points="112,132 270.14386660757725,119.63484170558038" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,132 286.03568292420135,167.09361507525048" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,412 324.2255540039285,269.6429411413977" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,412 307.43646954050115,335.5947958586518" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,412 273.82365085520627,394.01959434942154" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,412 281.49137590298454,440.5973103375406" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,412 312.04478069395327,501.7320209697157" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,412 326.3987138821714,568.1669644326928" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,412 333.80724425062414,635.6328182773783" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,812 297.51644284324254,757.795607235102" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,812 266.11079319255253,810.0973976149068" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="112,812 290.4406886388484,853.8564578288657" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,102 661.8167761694141,111.51189061379058" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,277 977.0681445450657,199.67166064597646" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,277 1017.7819188675626,283.37264798067923" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,277 984.1619395747925,337.5428459221743" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,562 972.8194314878898,472.2864381495041" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,562 999.9832444072688,528.5917871369489" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,562 1022.9878966357356,574.3150498648153" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,562 807.9603359138481,687.1386345296147" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,562 967.593384337017,813.3648922342088" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,562 1045,640 650,631" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,752 836.945808055148,714.1453196600768" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,882 800.7086802461033,724.0226836624045" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="1172,882 828.6123121172873,889.9487890713591" fill="none" stroke="#1f1f1f" stroke-width="1"/>
+<polyline points="444.0,113.0 502.0,113.0" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="473.0" y="106.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«include»</text>
+<polyline points="411.6455066598269,164.03130196974348 527.8988748232438,129.20650445823534" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="469.7721907415353" y="139.6" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«include»</text>
+<polyline points="355.0,499.0 355.0,475.0" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="380" y="480.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«extend»</text>
+<polyline points="355.0,847.0 355.0,831.0" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="380" y="832.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«extend»</text>
+<polyline points="444.0,809.0 516.0,809.0" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="480.0" y="802.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«include»</text>
+<polyline points="418.8544412186064,853.6749341075345 541.1455587813937,824.3250658924655" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="480.0" y="832.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«include»</text>
+<polyline points="895,607 880,752 690,797" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="840" y="760.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«include»</text>
+<polyline points="872.7379528382434,270.1582214230128 780.6374893166958,243.0698497990282" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="826.6877210774696" y="249.6" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«include»</text>
+<polyline points="897.3777924693468,334.5311639023352 758.1135467499497,247.1496763921253" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="815" y="278.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«include»</text>
+<polyline points="888.5097086153952,472.46314230682304 615.4902913846048,600.536857693177" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="760" y="518.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«include»</text>
+<polyline points="714.3661148429597,685.5556030859977 615.6338851570403,639.4443969140023" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#open)"/>
+<text x="640" y="678.0" dominant-baseline="central" font-size="8.5" text-anchor="middle" fill="#444" font-style="italic">«include»</text>
+<ellipse cx="355" cy="113" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="106.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Зарегистрироваться</text>
+<text x="355" y="119.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">по почте МАИ (ФТ-1)</text>
+<ellipse cx="582" cy="113" rx="80.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="582" y="106.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Отправить код</text>
+<text x="582" y="119.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">подтверждения</text>
+<ellipse cx="355" cy="181" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="174.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Войти, восстановить</text>
+<text x="355" y="187.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">пароль (ФТ-2)</text>
+<ellipse cx="355" cy="249" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="249.0" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Выбрать группу (ФТ-5)</text>
+<ellipse cx="355" cy="317" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="310.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Смотреть баланс</text>
+<text x="355" y="323.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">и историю (ФТ-6, ФТ-7)</text>
+<ellipse cx="355" cy="385" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="378.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Смотреть посещаемость</text>
+<text x="355" y="391.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">(ФТ-14)</text>
+<ellipse cx="355" cy="453" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="446.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Смотреть витрину</text>
+<text x="355" y="459.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">(ФТ-17)</text>
+<ellipse cx="355" cy="521" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="521.0" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Купить товар (ФТ-18)</text>
+<ellipse cx="355" cy="589" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="582.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Смотреть свои заказы</text>
+<text x="355" y="595.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">(ФТ-18)</text>
+<ellipse cx="355" cy="657" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="650.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Отменить заказ</text>
+<text x="355" y="663.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">до выдачи (ФТ-20)</text>
+<ellipse cx="355" cy="741" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="734.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Смотреть своё</text>
+<text x="355" y="747.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">расписание (ФТ-12)</text>
+<ellipse cx="355" cy="809" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="802.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Отметить посещаемость</text>
+<text x="355" y="815.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">(ФТ-13)</text>
+<ellipse cx="355" cy="869" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="355" y="862.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Исправить отметку</text>
+<text x="355" y="875.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">в день занятия (ФТ-15)</text>
+<ellipse cx="605" cy="809" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="605" y="802.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Начислить или отменить</text>
+<text x="605" y="815.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">баллы (ФТ-8, ФТ-16)</text>
+<ellipse cx="930" cy="181" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="930" y="174.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Вести каталог</text>
+<text x="930" y="187.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">товаров (ФТ-17)</text>
+<ellipse cx="726" cy="227" rx="80.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="726" y="220.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Найти заказ</text>
+<text x="726" y="233.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">по коду (ФТ-19)</text>
+<ellipse cx="930" cy="287" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="930" y="287.0" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Выдать заказ (ФТ-19)</text>
+<ellipse cx="930" cy="355" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="930" y="348.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Принять возврат</text>
+<text x="930" y="361.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">(ФТ-20)</text>
+<ellipse cx="930" cy="453" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="930" y="453.0" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Назначить роль (ФТ-3)</text>
+<ellipse cx="930" cy="515" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="930" y="508.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Изменить параметры</text>
+<text x="930" y="521.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">(ФТ-4)</text>
+<ellipse cx="930" cy="582" rx="97.0" ry="27.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="930" y="569.5" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Исправить данные:</text>
+<text x="930" y="582.0" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">после полуночи, группа,</text>
+<text x="930" y="594.5" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">деактивация, GUID</text>
+<ellipse cx="574" cy="620" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="574" y="613.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Подключить</text>
+<text x="574" y="626.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">преподавателя (ФТ-10)</text>
+<ellipse cx="756" cy="705" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="756" y="698.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Импортировать</text>
+<text x="756" y="711.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">расписание (ФТ-11)</text>
+<ellipse cx="950" cy="835" rx="97.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="950" y="828.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Смотреть журнал, лог</text>
+<text x="950" y="841.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">импорта, расхождения (ФТ-9)</text>
+<ellipse cx="740" cy="892" rx="89.0" ry="22.0" fill="#fffbe8" stroke="#1f1f1f" stroke-width="1.3"/>
+<text x="740" y="885.8" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">Сверить баланс</text>
+<text x="740" y="898.2" dominant-baseline="central" font-size="10" text-anchor="middle" fill="#1f1f1f">(ФТ-6)</text>
+<polyline points="79,378 79,190" fill="none" stroke="#1f1f1f" stroke-width="1.2" marker-end="url(#tri)"/>
+<polyline points="60,782 60,190" fill="none" stroke="#1f1f1f" stroke-width="1.2" marker-end="url(#tri)"/>
+<polyline points="1202,252 1277,252 1277,26 98,26 98,92" fill="none" stroke="#1f1f1f" stroke-width="1.2" marker-end="url(#tri)"/>
+<circle cx="98" cy="115" r="9" fill="white" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="98,124 98,147" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="86,132 110,132" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="98,147 88,165" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="98,147 108,165" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<text x="98" y="182.0" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Пользователь</text>
+<circle cx="98" cy="395" r="9" fill="white" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="98,404 98,427" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="86,412 110,412" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="98,427 88,445" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="98,427 108,445" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<text x="98" y="462.0" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Студент</text>
+<circle cx="98" cy="795" r="9" fill="white" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="98,804 98,827" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="86,812 110,812" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="98,827 88,845" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="98,827 108,845" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<text x="98" y="862.0" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Преподаватель</text>
+<circle cx="1186" cy="85" r="9" fill="white" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,94 1186,117" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1174,102 1198,102" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,117 1176,135" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,117 1196,135" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<text x="1186" y="145.5" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">ПО ВУЗа</text>
+<text x="1186" y="158.5" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">(почта МАИ)</text>
+<circle cx="1186" cy="260" r="9" fill="white" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,269 1186,292" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1174,277 1198,277" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,292 1176,310" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,292 1196,310" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<text x="1186" y="320.5" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Сотрудник</text>
+<text x="1186" y="333.5" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">магазина</text>
+<circle cx="1186" cy="545" r="9" fill="white" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,554 1186,577" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1174,562 1198,562" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,577 1176,595" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,577 1196,595" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<text x="1186" y="612.0" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Администратор</text>
+<circle cx="1186" cy="735" r="9" fill="white" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,744 1186,767" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1174,752 1198,752" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,767 1176,785" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,767 1196,785" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<text x="1186" y="795.5" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">БД ВУЗа</text>
+<text x="1186" y="808.5" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">(сайт расписания)</text>
+<circle cx="1186" cy="865" r="9" fill="white" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,874 1186,897" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1174,882 1198,882" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,897 1176,915" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<polyline points="1186,897 1196,915" fill="none" stroke="#1f1f1f" stroke-width="1.5"/>
+<text x="1186" y="932.0" dominant-baseline="central" font-size="10.5" text-anchor="middle" fill="#1f1f1f" font-weight="bold">Таймер</text>
+<text x="15" y="948.0" dominant-baseline="central" font-size="10" text-anchor="start" fill="#333">UML, диаграмма вариантов использования МВП 0. Сплошная линия — ассоциация, пунктир — «include»/«extend», треугольник — обобщение актёров.</text>
+<text x="15" y="966.0" dominant-baseline="central" font-size="10" text-anchor="start" fill="#333">Администратор входит под личной учётной записью с ролью admin и работает через административный API; роль admin назначается техническим bootstrap.</text>
+<text x="15" y="984.0" dominant-baseline="central" font-size="10" text-anchor="start" fill="#333">Преподавателя заранее подключает администратор (ФТ-10): аккаунт, роль teacher, связь с GUID МАИ, временный пароль. Импорт сохраняет эту связь.</text></svg>
