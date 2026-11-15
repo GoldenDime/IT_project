@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="2210">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="44" font-family="Arial,DejaVu Sans,sans-serif" font-size="46" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Архитектура · Путь от расписания до выдачи</text>
+<text x="80" y="110" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="normal" fill="#52687e" dominant-baseline="text-before-edge">МВП 0 · 15.11.2026 · бизнес-сценарии Go · отдельный административный API</text>
+<polyline points="1300.0,450 1300.0,525.0 1300.0,525.0 1300.0,600" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1292.1706203859978,583.7919521576518 1300.0,600 1307.8293796140022,583.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1112.0" y="490.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1120.0" y="495.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Загруженное занятие</text>
+<polyline points="1300.0,850 1300.0,945 2136.6666666666665,945 2136.6666666666665,850" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="2144.4960462806685,866.2080478423482 2136.6666666666665,850 2128.8372870526646,866.2080478423482" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1560.3333333333333" y="865" width="316" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1568.3333333333333" y="870" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Одна транзакция</text>
+<polyline points="2136.6666666666665,850 2136.6666666666665,925.0 1300.0,925.0 1300.0,1000" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1292.1706203859978,983.7919521576518 1300.0,1000 1307.8293796140022,983.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1530.3333333333333" y="890.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1538.3333333333333" y="895.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">После COMMIT</text>
+<polyline points="1300.0,1250 1300.0,1325.0 463.3333333333333,1325.0 463.3333333333333,1400" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="455.50395371933115,1383.7919521576518 463.3333333333333,1400 471.1627129473355,1383.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="693.6666666666666" y="1290.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="701.6666666666666" y="1295.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Достаточный баланс</text>
+<polyline points="463.3333333333333,1650 463.3333333333333,1745 1300.0,1745 1300.0,1650" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1307.8293796140022,1666.2080478423482 1300.0,1650 1292.1706203859978,1666.2080478423482" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="723.6666666666666" y="1665" width="316" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="731.6666666666666" y="1670" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Код выдачи</text>
+<polyline points="1300.0,1650 1300.0,1745 2136.6666666666665,1745 2136.6666666666665,1650" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="2144.4960462806685,1666.2080478423482 2136.6666666666665,1650 2128.8372870526646,1666.2080478423482" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1560.3333333333333" y="1665" width="316" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1568.3333333333333" y="1670" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">В пределах П-3</text>
+<polyline points="2136.6666666666665,1650 2136.6666666666665,1725.0 672.5,1725.0 672.5,1800" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="664.6706203859978,1783.7919521576518 672.5,1800 680.3293796140022,1783.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1216.5833333333333" y="1690.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1224.5833333333333" y="1695.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Общая транзакция</text>
+<rect x="80.0" y="200" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="224" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Подготовка</text>
+<text x="105.0" y="272" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Миграции, справочники и технический bootstrap</text>
+<text x="105.0" y="305" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">администратора</text>
+<rect x="916.6666666666666" y="200" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="941.6666666666666" y="224" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Расписание</text>
+<text x="941.6666666666666" y="272" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Импорт Go в 03:00, группы, преподаватели, занятия</text>
+<rect x="1753.3333333333333" y="200" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="1778.3333333333333" y="224" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Учётные записи</text>
+<text x="1778.3333333333333" y="272" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Регистрация студента, группа, нулевой баланс</text>
+<rect x="80.0" y="600" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="624" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Подключение преподавателя</text>
+<text x="105.0" y="672" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Администратор через API создаёт аккаунт и связь по</text>
+<text x="105.0" y="705" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">GUID</text>
+<rect x="916.6666666666666" y="600" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="941.6666666666666" y="624" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Ведомость</text>
+<text x="941.6666666666666" y="672" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Преподаватель передаёт статусы, ревизию и ключи</text>
+<text x="941.6666666666666" y="705" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">операций</text>
+<rect x="1753.3333333333333" y="600" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="1778.3333333333333" y="624" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Баллы</text>
+<text x="1778.3333333333333" y="672" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Go проводит operations и ledger, проекция синхронна</text>
+<rect x="80.0" y="1000" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="1024" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Исправление</text>
+<text x="105.0" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Дневное окно преподавателя, позднее исправление</text>
+<text x="105.0" y="1105" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">через /admin/*</text>
+<rect x="916.6666666666666" y="1000" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="941.6666666666666" y="1024" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Баланс и история</text>
+<text x="941.6666666666666" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Учётный баланс, доступные баллы, задолженность,</text>
+<text x="941.6666666666666" y="1105" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">компенсации</text>
+<rect x="1753.3333333333333" y="1000" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="1778.3333333333333" y="1024" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Каталог</text>
+<text x="1778.3333333333333" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Магазин ведёт товары, цены, фото и остатки</text>
+<rect x="80.0" y="1400" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="1424" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Покупка</text>
+<text x="105.0" y="1472" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Go блокирует баланс и товар, создаёт заказ и оплату</text>
+<rect x="916.6666666666666" y="1400" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="941.6666666666666" y="1424" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Выдача</text>
+<text x="941.6666666666666" y="1472" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">shop проверяет чужой заказ и сохраняет событие</text>
+<rect x="1753.3333333333333" y="1400" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="1778.3333333333333" y="1424" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Отмена и возврат</text>
+<text x="1778.3333333333333" y="1472" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Полная компенсация, остаток, событие и аудит</text>
+<text x="1778.3333333333333" y="1505" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">атомарны</text>
+<rect x="80.0" y="1800" width="1185.0" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="1824" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Аудит и сопровождение</text>
+<text x="105.0" y="1872" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Триггер сохраняет user_id администратора и db_user сервера</text>
+<rect x="1335.0" y="1800" width="1185.0" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="1360.0" y="1824" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Сверка</text>
+<text x="1360.0" y="1872" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Worker Go, отдельная транзакция на каждого студента</text>
+<text x="80" y="2148" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="normal" fill="#52687e" dominant-baseline="text-before-edge">PostgreSQL обеспечивает целостность и аудит · права и переходы проверяются сервисами Go</text>
+</svg>

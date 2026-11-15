@@ -1,446 +1,391 @@
-"""Negative and positive tests of DB rules (BP-N, FT-N). Fictional data only.
-
-Run against a fresh database built by migrations + reference seed:
-    DB_HOST=/var/tmp/pg DB_PORT=5433 pytest -q db/tests/test_db_rules.py
-Connections: mai_migrator (fixtures, privileged), mai_app (server), admin_test
-(member of mai_admin).
-"""
+"""Technical PostgreSQL guarantees. Business scenarios belong to Go/API tests."""
 import os
-import threading
+from contextlib import contextmanager
+from uuid import uuid4
 
 import psycopg
 import pytest
 
-HOST = os.environ.get("DB_HOST", "/var/tmp/pg")
-PORT = os.environ.get("DB_PORT", "5433")
-DB = os.environ.get("DB_NAME", "mai_points")
-
-
-def conn(user):
-    c = psycopg.connect(host=HOST, port=PORT, dbname=DB, user=user, autocommit=True)
-    return c
-
-
-def as_app(user_id):
-    """Connection of the server acting for an application user."""
-    c = psycopg.connect(host=HOST, port=PORT, dbname=DB, user="mai_app")
-    c.execute("SELECT set_config('app.user_id', %s, false)", (str(user_id),))
-    c.commit()
-    return c
-
-
-def one(c, sql, *args):
-    return c.execute(sql, args).fetchone()[0]
-
-
-def expect_error(c, sqlstate, sql, *args):
-    with pytest.raises(psycopg.Error) as e:
-        c.execute(sql, args)
-        if not c.autocommit:
-            c.commit()
-    if not c.autocommit:
-        c.rollback()
-    assert e.value.sqlstate == sqlstate, f"{e.value.sqlstate}: {e.value}"
-
-
-@pytest.fixture(scope="module")
-def w():
-    """World: faculty, groups, users, lessons. Returns a dict of ids."""
-    m = conn("mai_migrator")
-    r = {}
-    r["fac"] = one(m, "INSERT INTO faculties(name, mai_code) VALUES ('Институт №8','8') RETURNING id")
-    r["g1"] = one(m, "INSERT INTO groups(number, course, faculty_id) VALUES ('М8О-101БВ-26',1,%s) RETURNING id", r["fac"])
-    r["g2"] = one(m, "INSERT INTO groups(number, course, faculty_id) VALUES ('М8О-102БВ-26',1,%s) RETURNING id", r["fac"])
-    mk = lambda email, fio: one(m, "INSERT INTO users(email,password_hash,full_name,consent_version) VALUES (%s,'x-hash',%s,'v1') RETURNING id", email, fio)
-    r["teacher"] = mk("petrov@mai.ru", "Петров Пётр Петрович")
-    r["shop"] = mk("shop@mai.ru", "Сидорова Анна")
-    r["a"] = mk("student.a@mai.education", "Алексеев Алексей")
-    r["b"] = mk("student.b@mai.education", "Борисов Борис")
-    r["x"] = mk("student.x@mai.education", "Иванов Иван Иванович")   # student AND teacher
-    for s in ("a", "b", "x"):
-        m.execute("INSERT INTO students(id, group_id) VALUES (%s,%s)", (r[s], r["g1"]))
-    r["t_rec"] = one(m, "INSERT INTO teachers(full_name, email) VALUES ('Петров Петр  Петрович','petrov@mai.ru') RETURNING id")
-    r["x_rec"] = one(m, "INSERT INTO teachers(full_name) VALUES ('ИВАНОВ иван иванович') RETURNING id")
-    m.execute("INSERT INTO user_roles(user_id, role_id) SELECT %s, id FROM roles WHERE code='teacher'", (r["teacher"],))
-    m.execute("INSERT INTO user_roles(user_id, role_id) SELECT %s, id FROM roles WHERE code='teacher'", (r["x"],))
-    m.execute("INSERT INTO user_roles(user_id, role_id) SELECT %s, id FROM roles WHERE code='shop'", (r["shop"],))
-    r["subj"] = one(m, "INSERT INTO subjects(name) VALUES ('Математический анализ') RETURNING id")
-    # Test-only slot that has already started today (00:01).
-    m.execute("INSERT INTO time_slots VALUES (8, '00:01', '00:02') ON CONFLICT DO NOTHING")
 
-    def lesson(teacher_rec, day_offset, slot, groups):
-        with m.transaction():
-            lid = one(m, """INSERT INTO lessons(lesson_date, kind, teacher_id, subject_id, slot_no)
-                            VALUES (current_date + %s, 'lecture', %s, %s, %s) RETURNING id""",
-                      day_offset, teacher_rec, r["subj"], slot)
-            for g in groups:
-                m.execute("INSERT INTO lesson_groups VALUES (%s,%s)", (lid, g))
-        return lid
-
-    r["today"] = lesson(r["t_rec"], 0, 8, [r["g1"]])
-    r["yesterday"] = lesson(r["t_rec"], -1, 1, [r["g1"]])
-    r["tomorrow"] = lesson(r["t_rec"], 1, 1, [r["g1"]])
-    r["x_today"] = lesson(r["x_rec"], 0, 8, [r["g1"], r["g2"]])
-    r["p_cap"] = one(m, "INSERT INTO products(name, price, stock) VALUES ('Кружка МАИ', 2, 1) RETURNING id")
-    r["p_big"] = one(m, "INSERT INTO products(name, price, stock) VALUES ('Худи МАИ', 1, 10) RETURNING id")
-    r["m"] = m
-    return r
-
-
-def bal(w, s):
-    return one(w["m"], "SELECT value FROM balances WHERE student_id=%s", w[s])
-
-
-# --- Block A -----------------------------------------------------------------
-
-def test_bp18_foreign_domain_rejected(w):
-    expect_error(as_app(0), "MA001",
-                 "INSERT INTO users(email,password_hash,full_name,consent_version) VALUES ('a@gmail.com','h','Тест Тест','v1')")
-
-
-def test_ft1_email_lower_case_and_unique(w):
-    c = as_app(0)
-    expect_error(c, "23514", "INSERT INTO users(email,password_hash,full_name,consent_version) VALUES ('A@mai.education','h','Тест Тест','v1')")
-    expect_error(c, "23505", "INSERT INTO users(email,password_hash,full_name,consent_version) VALUES ('student.a@mai.education','h','Тест Тест','v1')")
-
-
-def test_ft4_bad_parameter_rejected(w):
-    a = conn("admin_test")
-    expect_error(a, "23514", "UPDATE parameters SET value='0' WHERE code='points_per_lesson'")
-    expect_error(a, "23514", "UPDATE parameters SET value='' WHERE code='email_domains'")
-    expect_error(a, "23514", "UPDATE parameters SET value='61' WHERE code='code_window_minutes'")
-
-
-def test_ft9_audit_append_only_and_password_hidden(w):
-    a = conn("admin_test")
-    expect_error(a, "42501", "DELETE FROM audit_log")
-    expect_error(conn("mai_app"), "42501", "INSERT INTO audit_log(table_name, record_id, new_value) VALUES ('x','1','{}')")
-    assert one(w["m"], "SELECT new_value->>'password_hash' FROM audit_log WHERE table_name='users' LIMIT 1") == "***"
-
-
-def test_bp4_app_cannot_grant_roles(w):
-    expect_error(as_app(w["a"]), "42501", "INSERT INTO user_roles(user_id, role_id) VALUES (%s, 1)", w["a"])
-
-
-def test_ft10_auto_link_rules(w):
-    m = w["m"]
-    assert one(m, "SELECT user_id FROM teachers WHERE id=%s", w["t_rec"]) == w["teacher"]   # rule 1
-    assert one(m, "SELECT user_id FROM teachers WHERE id=%s", w["x_rec"]) == w["x"]         # rule 2
-    # Namesakes without e-mail are not linked automatically (rule 3).
-    m.execute("INSERT INTO teachers(full_name, mai_code) VALUES ('Смирнов Олег','s1'),('Смирнов Олег','s2')")
-    u = one(m, "INSERT INTO users(email,password_hash,full_name,consent_version) VALUES ('smirnov@mai.ru','h','Смирнов Олег','v1') RETURNING id")
-    m.execute("INSERT INTO user_roles(user_id, role_id) SELECT %s, id FROM roles WHERE code='teacher'", (u,))
-    assert one(m, "SELECT count(*) FROM teachers WHERE user_id=%s", u) == 0
-    assert one(m, "SELECT count(*) FROM v_unlinked_teacher_accounts WHERE user_id=%s", u) == 1
-    # Link to a user without the teacher role is rejected.
-    expect_error(m, "MA005", "UPDATE teachers SET user_id=%s WHERE mai_code='s1'", w["shop"])
-
-
-# --- Block B -----------------------------------------------------------------
-
-def test_ft5_staff_domain_cannot_select_group(w):
-    expect_error(as_app(w["shop"]), "MA003", "INSERT INTO students(id, group_id) VALUES (%s,%s)", w["shop"], w["g1"])
-
-
-def test_ft5_group_change_only_admin(w):
-    expect_error(as_app(w["a"]), "42501", "UPDATE students SET group_id=%s WHERE id=%s", w["g2"], w["a"])
-
-
-def test_ft6_app_cannot_write_balance(w):
-    expect_error(as_app(w["a"]), "42501", "UPDATE balances SET value=100 WHERE student_id=%s", w["a"])
-    expect_error(as_app(w["a"]), "42501", "INSERT INTO point_movements(amount, attendance_id) VALUES (5, 1)")
-
-
-# --- Block C/D ---------------------------------------------------------------
-
-def mark(c, lesson, student, group, status):
-    c.execute("""INSERT INTO attendances(lesson_id, group_id, student_id, status) VALUES (%s,%s,%s,%s)
-                 ON CONFLICT (lesson_id, student_id) DO UPDATE SET status = EXCLUDED.status""",
-              (lesson, group, student, status))
-    c.commit()
-
-
-def test_bp5_only_lesson_teacher_marks(w):
-    expect_error(as_app(w["x"]), "MA010",
-                 "INSERT INTO attendances(lesson_id, group_id, student_id, status) VALUES (%s,%s,%s,'present')",
-                 w["today"], w["g1"], w["a"])
-
-
-def test_bp7_window_closed_before_start_and_after_midnight(w):
-    t = as_app(w["teacher"])
-    expect_error(t, "MA011", "INSERT INTO attendances(lesson_id, group_id, student_id, status) VALUES (%s,%s,%s,'present')",
-                 w["tomorrow"], w["g1"], w["a"])
-    expect_error(t, "MA012", "INSERT INTO attendances(lesson_id, group_id, student_id, status) VALUES (%s,%s,%s,'present')",
-                 w["yesterday"], w["g1"], w["a"])
-
-
-def test_bp1_teacher_cannot_mark_himself(w):
-    expect_error(as_app(w["x"]), "MA014",
-                 "INSERT INTO attendances(lesson_id, group_id, student_id, status) VALUES (%s,%s,%s,'present')",
-                 w["x_today"], w["g1"], w["x"])
-
-
-def test_attendance_group_must_be_current(w):
-    expect_error(as_app(w["x"]), "MA013",
-                 "INSERT INTO attendances(lesson_id, group_id, student_id, status) VALUES (%s,%s,%s,'present')",
-                 w["x_today"], w["g2"], w["a"])
-
-
-def test_bp9_bp8_accrual_and_idempotent_resubmit(w):
-    t = as_app(w["teacher"])
-    mark(t, w["today"], w["a"], w["g1"], "present")
-    mark(t, w["today"], w["a"], w["g1"], "present")          # resubmit: no-op
-    assert bal(w, "a") == 1
-    assert one(w["m"], "SELECT count(*) FROM point_movements m JOIN attendances a ON a.id=m.attendance_id "
-                       "WHERE a.student_id=%s", w["a"]) == 1
-    expect_error(t, "23505", "INSERT INTO attendances(lesson_id, group_id, student_id, status) VALUES (%s,%s,%s,'absent')",
-                 w["today"], w["g1"], w["a"])
-
-
-def test_bp22_correction_with_compensation_and_back(w):
-    t = as_app(w["teacher"])
-    # B: present on x's lesson (+1) via teacher x, then spend it, then correction on teacher's lesson
-    mark(as_app(w["x"]), w["x_today"], w["b"], w["g1"], "present")        # B = 1
-    mark(t, w["today"], w["b"], w["g1"], "present")                        # B = 2
-    sb = as_app(w["b"])
-    one(sb, "SELECT purchase(%s,%s,'ABC234',gen_random_uuid())", w["b"], w["p_cap"]); sb.commit()  # price 2 -> B = 0
-    assert bal(w, "b") == 0
-    mark(t, w["today"], w["b"], w["g1"], "absent")                         # B < C: compensation +1
-    assert bal(w, "b") == 0
-    rows = w["m"].execute("""SELECT amount, cancelled_at IS NOT NULL, compensates_id IS NOT NULL
-                             FROM point_movements m JOIN attendances a ON a.id=m.attendance_id
-                             WHERE a.lesson_id=%s AND a.student_id=%s ORDER BY m.id""",
-                          (w["today"], w["b"])).fetchall()
-    assert rows == [(1, True, False), (1, False, True)]
-    assert one(w["m"], "SELECT description FROM v_point_history WHERE student_id=%s AND kind='correction'",
-               w["b"]).startswith("Исправление отметки")
-    mark(t, w["today"], w["b"], w["g1"], "present")                        # back: +1, compensation cancelled
-    assert bal(w, "b") == 0          # earned 2, spent 2: the original state
-    assert one(w["m"], """SELECT count(*) FROM point_movements m JOIN attendances a ON a.id=m.attendance_id
-                          WHERE a.lesson_id=%s AND a.student_id=%s AND m.cancelled_at IS NULL""",
-               w["today"], w["b"]) == 1
-
-
-def test_bp20_admin_corrects_after_midnight(w):
-    m = w["m"]
-    a = conn("admin_test")
-    a.execute("INSERT INTO attendances(lesson_id, group_id, student_id, status) VALUES (%s,%s,%s,'present')",
-              (w["yesterday"], w["g1"], w["a"]))
-    before = bal(w, "a")
-    a.execute("UPDATE attendances SET status='absent' WHERE lesson_id=%s AND student_id=%s", (w["yesterday"], w["a"]))
-    assert bal(w, "a") == before - 1
-    assert one(m, "SELECT count(*) FROM audit_log WHERE table_name='attendances' AND old_value->>'status'='present' "
-                  "AND new_value->>'status'='absent'") >= 1
-
-
-def test_ft9_attendance_and_movement_not_deletable(w):
-    a = conn("admin_test")
-    expect_error(a, "42501", "DELETE FROM attendances")
-    expect_error(a, "42501", "DELETE FROM point_movements")
-    expect_error(w["m"], "MA021", "UPDATE point_movements SET cancelled_at = NULL WHERE cancelled_at IS NOT NULL")
-
-
-def test_marked_lesson_cannot_be_deleted_by_import(w):
-    expect_error(as_app(0), "23503", "DELETE FROM lessons WHERE id=%s", w["today"])
-
-
-def test_lesson_without_group_rejected(w):
-    m = w["m"]
-    with pytest.raises(psycopg.Error) as e:
-        with m.transaction():
-            m.execute("INSERT INTO lessons(lesson_date, kind, teacher_id, subject_id, slot_no) "
-                      "VALUES (current_date + 3, 'lab', %s, %s, 2)", (w["t_rec"], w["subj"]))
-    assert e.value.sqlstate == "MA006"
-
-
-# --- Block E -----------------------------------------------------------------
-
-def test_bp10_bp11_purchase_checks(w):
-    s = as_app(w["a"])
-    m = w["m"]
-    m.execute("UPDATE products SET stock=0 WHERE id=%s", (w["p_cap"],))
-    expect_error(s, "MA043", "SELECT purchase(%s,%s,'BCD345',gen_random_uuid())", w["a"], w["p_cap"])
-    m.execute("UPDATE products SET stock=1, price=1000 WHERE id=%s", (w["p_cap"],))
-    expect_error(s, "MA044", "SELECT purchase(%s,%s,'BCD345',gen_random_uuid())", w["a"], w["p_cap"])
-    expect_error(as_app(w["shop"]), "MA041", "SELECT purchase(%s,%s,'BCD345',gen_random_uuid())", w["shop"], w["p_big"])
-    expect_error(s, "MA040", "SELECT purchase(%s,%s,'BCD345',gen_random_uuid())", w["b"], w["p_big"])
-    expect_error(m, "23514", "UPDATE products SET stock=-1 WHERE id=%s", w["p_big"])
-
-
-def test_bp13_pickup_code_format_and_unique(w):
-    s = as_app(w["a"])
-    expect_error(s, "23514", "SELECT purchase(%s,%s,'ABC10O',gen_random_uuid())", w["a"], w["p_big"])
-    expect_error(s, "23505", "SELECT purchase(%s,%s,'abc234',gen_random_uuid())", w["a"], w["p_big"])
-
-
-def test_bp12_last_item_race(w):
-    """Two students buy the last item at once: exactly one succeeds."""
-    m = w["m"]
-    m.execute("UPDATE products SET stock=1, price=1 WHERE id=%s", (w["p_cap"],))
-    # give both students enough points by admin attendance on yesterday's lesson
-    a = conn("admin_test")
-    for s in ("b", "x"):
-        a.execute("""INSERT INTO attendances(lesson_id, group_id, student_id, status) VALUES (%s,%s,%s,'present')
-                     ON CONFLICT (lesson_id, student_id) DO UPDATE SET status='present'""",
-                  (w["yesterday"], w["g1"], w[s]))
-    results = []
-    barrier = threading.Barrier(2)
-
-    def buy(student, code):
-        c = as_app(w[student])
-        barrier.wait()
-        try:
-            c.execute("SELECT purchase(%s,%s,%s,gen_random_uuid())", (w[student], w["p_cap"], code))
-            c.commit()
-            results.append("ok")
-        except psycopg.Error as e:
-            results.append(e.sqlstate)
-
-    th = [threading.Thread(target=buy, args=("b", "CDE456")), threading.Thread(target=buy, args=("x", "DEF567"))]
-    [t.start() for t in th]
-    [t.join() for t in th]
-    assert sorted(results) == ["MA043", "ok"]
-    assert one(m, "SELECT stock FROM products WHERE id=%s", w["p_cap"]) == 0
-
-
-def order_id(w, code):
-    return one(w["m"], "SELECT id FROM orders WHERE pickup_code=%s", code)
-
-
-def test_bp14_issue_rules(w):
-    oid = order_id(w, "ABC234")                         # B's order
-    expect_error(as_app(w["teacher"]), "MA035",
-                 "INSERT INTO order_events(order_id, event_type, user_id) VALUES (%s,'issued',%s)", oid, w["teacher"])
-    expect_error(as_app(w["shop"]), "MA031",
-                 "INSERT INTO order_events(order_id, event_type, user_id) VALUES (%s,'issued',%s)", oid, w["teacher"])
-    sh = as_app(w["shop"])
-    sh.execute("INSERT INTO order_events(order_id, event_type, user_id) VALUES (%s,'issued',%s)", (oid, w["shop"]))
-    sh.commit()
-    expect_error(sh, "MA032", "INSERT INTO order_events(order_id, event_type, user_id) VALUES (%s,'issued',%s)", oid, w["shop"])
-    expect_error(as_app(w["b"]), "MA032",
-                 "INSERT INTO order_events(order_id, event_type, user_id) VALUES (%s,'cancelled',%s)", oid, w["b"])
-    assert one(w["m"], "SELECT status FROM v_orders WHERE id=%s", oid) == "issued"
-
-
-def test_d9_shop_cannot_issue_own_order(w):
-    m = w["m"]
-    m.execute("INSERT INTO user_roles(user_id, role_id) SELECT %s, id FROM roles WHERE code='shop'", (w["x"],))
-    conn("admin_test").execute("""INSERT INTO attendances(lesson_id, group_id, student_id, status)
-        VALUES (%s,%s,%s,'present') ON CONFLICT (lesson_id, student_id) DO UPDATE SET status='present'""",
-        (w["tomorrow"], w["g1"], w["x"]))
-    m.execute("UPDATE products SET stock=stock+1 WHERE id=%s", (w["p_big"],))
-    sx = as_app(w["x"])
-    oid = one(sx, "SELECT purchase(%s,%s,'MNP678',gen_random_uuid())", w["x"], w["p_big"]); sx.commit()
-    expect_error(sx, "MA036",
-                 "INSERT INTO order_events(order_id, event_type, user_id) VALUES (%s,'issued',%s)", oid, w["x"])
-
-
-def test_bp15_bp17_cancel_returns_points_and_stock(w):
-    s = as_app(w["a"])
-    before_bal, before_stock = bal(w, "a"), one(w["m"], "SELECT stock FROM products WHERE id=%s", w["p_big"])
-    oid = one(s, "SELECT purchase(%s,%s,'EFG678',gen_random_uuid())", w["a"], w["p_big"]); s.commit()
-    assert bal(w, "a") == before_bal - 1
-    s.execute("INSERT INTO order_events(order_id, event_type, user_id) VALUES (%s,'cancelled',%s)", (oid, w["a"]))
-    s.commit()
-    assert bal(w, "a") == before_bal
-    assert one(w["m"], "SELECT stock FROM products WHERE id=%s", w["p_big"]) == before_stock
-    assert one(w["m"], "SELECT cancel_reason FROM v_point_history WHERE id=(SELECT id FROM point_movements WHERE order_id=%s)",
-               oid) == "заказ отменён"
-
-
-def test_bp16_return_within_period_only(w):
-    m = w["m"]
-    conn("admin_test").execute("""INSERT INTO attendances(lesson_id, group_id, student_id, status)
-        VALUES (%s,%s,%s,'present') ON CONFLICT (lesson_id, student_id) DO UPDATE SET status='present'""",
-        (w["x_today"], w["g1"], w["a"]))
-    # Historical order inserted by the migrator: issued 20 days ago.
-    with m.transaction():
-        oid = one(m, "INSERT INTO orders(pickup_code, purchase_price, student_id, product_id, request_id) "
-                     "VALUES ('FGH789', 1, %s, %s, gen_random_uuid()) RETURNING id", w["a"], w["p_big"])
-        m.execute("INSERT INTO order_events(order_id, event_type, occurred_at, user_id) VALUES (%s,'placed', now()-interval '21 days', %s)", (oid, w["a"]))
-        m.execute("INSERT INTO point_movements(amount, order_id, created_at) VALUES (-1, %s, now()-interval '21 days')", (oid,))
-        m.execute("INSERT INTO order_events(order_id, event_type, occurred_at, user_id) VALUES (%s,'issued', now()-interval '20 days', %s)", (oid, w["shop"]))
-    expect_error(as_app(w["shop"]), "MA034",
-                 "INSERT INTO order_events(order_id, event_type, user_id) VALUES (%s,'returned',%s)", oid, w["shop"])
-    # Within the period: order ABC234 was issued today.
-    sh = as_app(w["shop"])
-    sh.execute("INSERT INTO order_events(order_id, event_type, user_id) VALUES (%s,'returned',%s)",
-               (order_id(w, "ABC234"), w["shop"]))
-    sh.commit()
-    assert one(m, "SELECT status FROM v_orders WHERE pickup_code='ABC234'") == "returned"
-
-
-def test_order_immutable_and_complete(w):
-    m = w["m"]
-    expect_error(conn("admin_test"), "42501", "UPDATE orders SET purchase_price=1")
-    with pytest.raises(psycopg.Error) as e:
-        with m.transaction():
-            m.execute("INSERT INTO orders(pickup_code, purchase_price, student_id, product_id, request_id) VALUES ('GHJ234',1,%s,%s,gen_random_uuid())",
-                      (w["a"], w["p_big"]))
-    assert e.value.sqlstate == "MA030"
-
-
-def test_bp23_balance_equals_sum_and_reconcile(w):
-    m = w["m"]
-    assert one(m, """SELECT count(*) FROM balances b WHERE value <> coalesce(
-                      (SELECT sum(amount) FROM v_movements v WHERE v.student_id=b.student_id AND cancelled_at IS NULL),0)""") == 0
-    # Break a balance bypassing triggers (owner session), then reconcile.
-    su = conn("postgres")   # only a superuser can bypass triggers
-    su.execute("SET session_replication_role = replica")
-    su.execute("UPDATE mai.balances SET value = value + 7 WHERE student_id=%s", (w["a"],))
-    rows = conn("mai_app").execute("SELECT * FROM reconcile_balances()").fetchall()
-    assert len(rows) == 1 and rows[0][1] - rows[0][2] == 7
-    assert one(m, "SELECT count(*) FROM m_balance_mismatches") == 1
-
-
-def test_bp19_no_transfer_operation(w):
-    assert one(w["m"], "SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
-                       "WHERE n.nspname='mai' AND p.proname ILIKE '%%transfer%%'") == 0
-
-
-def test_metric_views_compute(w):
-    m = w["m"]
-    for v in ("m_attendance_by_group_month", "m_chronic_absentees", "m_attendance_by_slot", "m_parameter_changes",
-              "m_marking_quality", "m_points_flow", "m_purchasers", "m_pickup_time", "m_sales_by_product",
-              "m_assortment", "m_balance_mismatches", "m_marking_discipline", "m_active_teachers", "m_access_fixes",
-              "v_lessons", "v_orders", "v_point_history", "v_student_attendance"):
-        m.execute(f"SELECT * FROM {v}").fetchall()
-    r = conn("mai_report")
-    r.execute("SELECT * FROM m_points_flow").fetchall()
-    expect_error(r, "42501", "SELECT * FROM users")
-
-
-def test_ts4_purchase_is_idempotent(w):
-    s = as_app(w["a"])
-    m = w["m"]
-    m.execute("UPDATE products SET stock=5, price=1 WHERE id=%s", (w["p_big"],))
-    a = conn("admin_test")
-    for lesson in (w["tomorrow"],):
-        pass
-    before = bal(w, "a")
-    if before < 1:
-        pytest.skip("no points")
-    rid = one(m, "SELECT gen_random_uuid()::text")
-    o1 = one(s, "SELECT purchase(%s,%s,'HJK345',%s::uuid)", w["a"], w["p_big"], rid); s.commit()
-    o2 = one(s, "SELECT purchase(%s,%s,'JKM456',%s::uuid)", w["a"], w["p_big"], rid); s.commit()
-    assert o1 == o2 and bal(w, "a") == before - 1
-    expect_error(as_app(w["b"]), "MA045", "SELECT purchase(%s,%s,'KMN567',%s::uuid)", w["b"], w["p_big"], rid)
-
-
-def test_ft2_deactivation_ends_sessions(w):
-    app = as_app(w["b"])
-    app.execute("INSERT INTO sessions(token_hash, user_id, expires_at) VALUES (sha256('t'::bytea), %s, now()+interval '14 days')", (w["b"],))
-    app.commit()
-    conn("admin_test").execute("UPDATE users SET is_active=false WHERE id=%s", (w["b"],))
-    assert one(w["m"], "SELECT count(*) FROM sessions WHERE user_id=%s", w["b"]) == 0
-
-
-def test_152fz_anonymize_keeps_history(w):
-    a = conn("admin_test")
-    expect_error(a, "MA050", "SELECT anonymize_user(%s)", w["a"])
-    a.execute("UPDATE users SET is_active=false WHERE id=%s", (w["a"],))
-    marks = one(w["m"], "SELECT count(*) FROM attendances WHERE student_id=%s", w["a"])
-    a.execute("SELECT anonymize_user(%s)", (w["a"],))
-    assert one(w["m"], "SELECT full_name FROM users WHERE id=%s", w["a"]) == "Удалённый пользователь"
-    assert one(w["m"], "SELECT email FROM users WHERE id=%s", w["a"]).endswith("@anonymized.invalid")
-    assert one(w["m"], "SELECT count(*) FROM attendances WHERE student_id=%s", w["a"]) == marks
+def connect(user='mai_app'):
+    connection = psycopg.connect(
+        host=os.getenv('DB_HOST', '127.0.0.1'),
+        port=os.getenv('DB_PORT', '5432'),
+        dbname=os.getenv('DB_NAME', 'mai_points'),
+        user=user,
+        autocommit=True,
+    )
+    connection.execute("SET statement_timeout = '10s'")
+    return connection
+
+
+def scalar(connection, query, *parameters):
+    return connection.execute(query, parameters).fetchone()[0]
+
+
+@contextmanager
+def rejected(connection, sqlstate, constraint=None):
+    with pytest.raises(psycopg.Error) as error:
+        with connection.transaction():
+            yield
+    assert error.value.sqlstate == sqlstate, str(error.value)
+    if constraint is not None:
+        assert error.value.diag.constraint_name == constraint
+
+
+@pytest.fixture
+def world():
+    tag = uuid4().hex
+    with connect() as connection:
+        with connection.transaction():
+            faculty = scalar(connection, 'INSERT INTO faculties(name) VALUES (%s) RETURNING id', tag)
+            group = scalar(connection, 'INSERT INTO groups(number,course,faculty_id) VALUES (%s,1,%s) RETURNING id', tag[:25], faculty)
+            users = []
+            for number in range(2):
+                user = scalar(connection, """INSERT INTO users(email,password_hash,full_name,consent_at,consent_version)
+                    VALUES (%s,'fixture-hash','Fictional Person',now(),'v1') RETURNING id""", f'{tag}.{number}@mai.education')
+                connection.execute('INSERT INTO students(id,group_id) VALUES (%s,%s)', (user, group))
+                connection.execute('INSERT INTO balances(student_id) VALUES (%s)', (user,))
+                users.append(user)
+            teacher = scalar(connection, "INSERT INTO teachers(full_name,mai_code) VALUES ('Fictional Teacher',%s) RETURNING id", tag)
+            subject = scalar(connection, 'INSERT INTO subjects(name) VALUES (%s) RETURNING id', tag)
+            lesson = scalar(connection, """INSERT INTO lessons(lesson_date,kind,teacher_id,subject_id,slot_no)
+                VALUES (current_date,'lecture',%s,%s,1) RETURNING id""", teacher, subject)
+            connection.execute('INSERT INTO lesson_groups VALUES (%s,%s)', (lesson, group))
+            attendance = scalar(connection, """INSERT INTO attendances(status,lesson_id,group_id,student_id)
+                VALUES ('present',%s,%s,%s) RETURNING id""", lesson, group, users[0])
+            product = scalar(connection, "INSERT INTO products(name,price,stock) VALUES ('Fixture mug',8,3) RETURNING id")
+    return dict(student=users[0], second=users[1], group=group, teacher=teacher,
+                subject=subject, lesson=lesson, attendance=attendance, product=product)
+
+
+def insert_operation(connection, world, amount=10, key=None):
+    # Test-fixture posting. This helper deliberately has no business checks.
+    connection.execute('SELECT 1 FROM balances WHERE student_id=%s FOR UPDATE', (world['student'],))
+    operation = scalar(connection, """INSERT INTO operations(type,student_id,attendance_id,user_id,idempotency_key)
+        VALUES ('attendance_award',%s,%s,%s,%s) RETURNING id""",
+        world['student'], world['attendance'], world['student'], key or uuid4())
+    connection.execute('INSERT INTO ledger(operation_id,student_id,amount) VALUES (%s,%s,%s)',
+                       (operation, world['student'], amount))
+    return operation
+
+
+def test_only_technical_functions_are_installed():
+    with connect() as connection:
+        names = connection.execute("""SELECT p.proname FROM pg_proc p
+            JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='mai' ORDER BY p.proname""").fetchall()
+    assert names == [('audit_row',), ('deny_modification',), ('ledger_apply',), ('protect_history',)]
+
+
+def test_reference_seed_contains_all_application_roles():
+    with connect() as connection:
+        assert connection.execute('SELECT code FROM roles ORDER BY code').fetchall() == [('admin',), ('shop',), ('teacher',)]
+
+
+def test_ledger_projection_commits_and_rolls_back_with_posting(world):
+    with connect() as connection:
+        with connection.transaction():
+            insert_operation(connection, world)
+        assert scalar(connection, 'SELECT value FROM balances WHERE student_id=%s', world['student']) == 10
+        with pytest.raises(RuntimeError):
+            with connection.transaction():
+                insert_operation(connection, world, 4)
+                raise RuntimeError('fixture rollback')
+        assert scalar(connection, 'SELECT value FROM balances WHERE student_id=%s', world['student']) == 10
+        assert scalar(connection, 'SELECT sum(amount) FROM ledger WHERE student_id=%s', world['student']) == 10
+
+
+def test_posting_in_savepoint_uses_top_level_creation_transaction(world):
+    with connect() as connection:
+        with connection.transaction():
+            with connection.transaction():
+                operation = insert_operation(connection, world)
+            connection.execute('INSERT INTO ledger(operation_id,student_id,amount) VALUES (%s,%s,1)',
+                               (operation, world['student']))
+        assert scalar(connection, 'SELECT value FROM balances WHERE student_id=%s', world['student']) == 11
+
+
+def test_signed_balance_supports_full_compensation(world):
+    with connect() as connection:
+        with connection.transaction():
+            original = insert_operation(connection, world, 10)
+            reversal = scalar(connection, """INSERT INTO operations
+                (type,student_id,attendance_id,user_id,idempotency_key,original_operation_id)
+                VALUES ('attendance_reversal',%s,%s,%s,%s,%s) RETURNING id""",
+                world['student'], world['attendance'], world['student'], uuid4(), original)
+            connection.execute('INSERT INTO ledger(operation_id,student_id,amount) VALUES (%s,%s,-10)',
+                               (reversal, world['student']))
+        # Reconciliation is allowed to repair the projection directly with audit.
+        connection.execute("SELECT set_config('app.reason','reconcile',false)")
+        connection.execute('UPDATE balances SET value=-8 WHERE student_id=%s', (world['student'],))
+        assert scalar(connection, 'SELECT value FROM balances WHERE student_id=%s', world['student']) == -8
+        assert scalar(connection, "SELECT count(*) FROM audit_log WHERE table_name='balances' AND new_value->>'_reason'='reconcile'") >= 1
+
+
+def test_committed_operation_cannot_receive_new_ledger(world):
+    with connect() as connection:
+        with connection.transaction():
+            operation = insert_operation(connection, world)
+        with rejected(connection, '55000'):
+            connection.execute('INSERT INTO ledger(operation_id,student_id,amount) VALUES (%s,%s,1)',
+                               (operation, world['student']))
+
+
+def test_ledger_student_matches_operation_composite_fk(world):
+    with connect() as connection:
+        with connection.transaction():
+            operation = insert_operation(connection, world)
+            with rejected(connection, '23503', 'ledger_operation_id_student_id_fkey'):
+                connection.execute('INSERT INTO ledger(operation_id,student_id,amount) VALUES (%s,%s,1)',
+                                   (operation, world['second']))
+
+
+def test_unique_attendance(world):
+    with connect() as connection:
+        with rejected(connection, '23505', 'attendances_lesson_id_student_id_key'):
+            connection.execute("INSERT INTO attendances(status,lesson_id,group_id,student_id) VALUES ('absent',%s,%s,%s)",
+                               (world['lesson'], world['group'], world['student']))
+
+
+def test_attendance_historical_group_fk(world):
+    with connect() as connection:
+        group = scalar(connection, """INSERT INTO groups(number,course,faculty_id)
+            SELECT %s,1,faculty_id FROM groups WHERE id=%s RETURNING id""", uuid4().hex[:25], world['group'])
+        with rejected(connection, '23503', 'attendances_lesson_id_group_id_fkey'):
+            connection.execute("INSERT INTO attendances(status,lesson_id,group_id,student_id) VALUES ('absent',%s,%s,%s)",
+                               (world['lesson'], group, world['second']))
+
+
+@pytest.mark.parametrize('assignment', ['stock=-1', 'price=0'])
+def test_product_constraints(world, assignment):
+    with connect() as connection:
+        with rejected(connection, '23514', 'products_stock_check' if assignment.startswith('stock') else 'products_price_check'):
+            connection.execute('UPDATE products SET ' + assignment + ' WHERE id=%s', (world['product'],))
+
+
+def test_operation_keys_are_unique_per_actor(world):
+    key = uuid4()
+    with connect() as connection:
+        with connection.transaction():
+            insert_operation(connection, world, key=key)
+            with rejected(connection, '23505', 'operations_user_key'):
+                insert_operation(connection, world, key=key)
+            connection.execute("""INSERT INTO operations(type,student_id,attendance_id,user_id,idempotency_key)
+                VALUES ('attendance_award',%s,%s,%s,%s)""", (world['student'], world['attendance'], world['second'], key))
+
+
+def test_background_operation_key_scope(world):
+    key = uuid4()
+    with connect() as connection:
+        connection.execute("INSERT INTO operations(type,student_id,attendance_id,idempotency_key) VALUES ('attendance_award',%s,%s,%s)",
+                           (world['student'], world['attendance'], key))
+        with rejected(connection, '23505', 'operations_db_key'):
+            connection.execute("INSERT INTO operations(type,student_id,attendance_id,idempotency_key) VALUES ('attendance_award',%s,%s,%s)",
+                               (world['student'], world['attendance'], key))
+
+
+def test_one_compensation_per_original(world):
+    with connect() as connection:
+        with connection.transaction():
+            original = insert_operation(connection, world)
+            query = """INSERT INTO operations(type,student_id,attendance_id,idempotency_key,original_operation_id)
+                VALUES ('attendance_reversal',%s,%s,%s,%s)"""
+            connection.execute(query, (world['student'], world['attendance'], uuid4(), original))
+            with rejected(connection, '23505', 'operations_original_operation_id_key'):
+                connection.execute(query, (world['student'], world['attendance'], uuid4(), original))
+
+
+@pytest.mark.parametrize('table', ['operations', 'ledger', 'orders', 'order_events', 'audit_log'])
+def test_history_dml_is_not_granted(table):
+    with connect() as connection:
+        for privilege in ('UPDATE', 'DELETE', 'TRUNCATE'):
+            assert not scalar(connection, 'SELECT has_table_privilege(current_user,%s,%s)', 'mai.' + table, privilege)
+        with rejected(connection, '42501'):
+            connection.execute('DELETE FROM ' + table)
+
+
+def test_history_trigger_protects_against_owner_updates(world):
+    with connect() as connection:
+        with connection.transaction():
+            operation = insert_operation(connection, world)
+    with connect('mai_migrator') as owner:
+        for query in ('UPDATE operations SET created_at=now() WHERE id=%s', 'DELETE FROM operations WHERE id=%s'):
+            with rejected(owner, '55000'):
+                owner.execute(query, (operation,))
+
+
+def test_transaction_identity_cannot_be_overridden_by_application(world):
+    with connect() as connection:
+        for table in ('lessons', 'operations'):
+            assert not scalar(connection, "SELECT has_column_privilege(current_user,%s,'creation_xid','INSERT')", 'mai.' + table)
+        assert not scalar(connection, "SELECT has_column_privilege(current_user,'mai.operations','db_user','INSERT')")
+
+
+def test_imported_lesson_and_groups_are_immutable(world):
+    with connect() as connection:
+        with rejected(connection, '55000'):
+            connection.execute('INSERT INTO lesson_groups VALUES (%s,%s)', (world['lesson'], world['group']))
+        with rejected(connection, '42501'):
+            connection.execute("UPDATE lessons SET room='Other' WHERE id=%s", (world['lesson'],))
+    with connect('mai_migrator') as owner:
+        with rejected(owner, '55000'):
+            owner.execute("UPDATE lessons SET room='Other' WHERE id=%s", (world['lesson'],))
+
+
+def test_first_submission_time_and_attendance_identity_are_protected(world):
+    with connect() as connection:
+        connection.execute('UPDATE lessons SET attendance_submitted_at=now(),attendance_version=1 WHERE id=%s', (world['lesson'],))
+        connection.execute('UPDATE lessons SET attendance_version=2 WHERE id=%s', (world['lesson'],))
+        with rejected(connection, '55000'):
+            connection.execute('UPDATE lessons SET attendance_submitted_at=NULL WHERE id=%s', (world['lesson'],))
+        connection.execute("UPDATE attendances SET status='absent' WHERE id=%s", (world['attendance'],))
+    with connect('mai_migrator') as owner:
+        with rejected(owner, '55000'):
+            owner.execute('UPDATE attendances SET student_id=%s WHERE id=%s', (world['second'], world['attendance']))
+
+
+def test_audit_filters_personal_values_and_records_changed_fields(world):
+    with connect() as connection:
+        with connection.transaction():
+            connection.execute("SELECT set_config('app.user_id',%s,true)", (str(world['student']),))
+            connection.execute("SELECT set_config('app.reason','profile_correction',true)")
+            connection.execute("UPDATE users SET full_name='Updated Person' WHERE id=%s", (world['student'],))
+        row = connection.execute("""SELECT old_value,new_value,user_id,db_user FROM audit_log
+            WHERE table_name='users' AND record_id=%s ORDER BY id DESC LIMIT 1""", (str(world['student']),)).fetchone()
+        for data in row[:2]:
+            assert not {'email', 'full_name', 'password_hash'} & data.keys()
+        assert 'full_name' in row[1]['_changed_fields']
+        assert row[1]['_reason'] == 'profile_correction'
+        assert row[2:] == (world['student'], 'mai_app')
+        assert 'Updated Person' not in str(row[:2])
+    with connect('mai_migrator') as owner:
+        with owner.transaction():
+            owner.execute("SET LOCAL ROLE mai_owner")
+            owner.execute("UPDATE teachers SET email='private@mai.ru',full_name='Private Teacher' WHERE id=%s", (world['teacher'],))
+        old, new, db_user = owner.execute("""SELECT old_value,new_value,db_user FROM audit_log
+            WHERE table_name='teachers' AND record_id=%s ORDER BY id DESC LIMIT 1""", (str(world['teacher']),)).fetchone()
+        assert not {'email', 'full_name'} & new.keys()
+        assert db_user == 'mai_migrator'
+
+
+def test_audit_failure_rolls_back_business_dml(world):
+    with connect() as connection:
+        with rejected(connection, '23503', 'audit_log_user_id_fkey'):
+            connection.execute("SELECT set_config('app.user_id','-1',true)")
+            connection.execute('UPDATE products SET stock=stock+1 WHERE id=%s', (world['product'],))
+        assert scalar(connection, 'SELECT stock FROM products WHERE id=%s', world['product']) == 3
+
+
+def test_sessions_are_writable_without_secret_audit(world):
+    with connect() as connection:
+        token = bytes.fromhex(uuid4().hex + uuid4().hex)
+        connection.execute("INSERT INTO sessions(token_hash,user_id,expires_at) VALUES (%s,%s,now()+interval '14 days')", (token, world['student']))
+        connection.execute('DELETE FROM sessions WHERE token_hash=%s', (token,))
+        assert scalar(connection, "SELECT count(*) FROM audit_log WHERE table_name='sessions'") == 0
+
+
+def test_auth_codes_retain_budget_without_audit():
+    email = uuid4().hex + '@mai.education'
+    with connect() as connection:
+        connection.execute("""INSERT INTO auth_codes(email,purpose,code_mac,issued_at,expires_at)
+            VALUES (%s,'registration',%s,now(),now()+interval '15 minutes')""", (email, bytes(32)))
+        connection.execute("""UPDATE auth_codes SET consumed_at=issued_at,code_failures=2,
+            failure_window_start=issued_at,failure_window_end=expires_at,window_failures=2 WHERE email=%s""", (email,))
+        connection.execute('UPDATE auth_codes SET consumed_at=NULL,code_failures=0 WHERE email=%s', (email,))
+        assert scalar(connection, 'SELECT window_failures FROM auth_codes WHERE email=%s', email) == 2
+        assert scalar(connection, "SELECT count(*) FROM audit_log WHERE table_name='auth_codes'") == 0
+
+
+@pytest.mark.parametrize('assignment', [
+    "purpose='other'", "email='UPPER@mai.education'", "code_mac=decode('00','hex')",
+    'expires_at=issued_at', "consumed_at=issued_at-interval '1 second'",
+    'code_failures=6', 'window_failures=6',
+    'failure_window_start=issued_at', 'failure_window_end=expires_at', 'window_failures=1',
+])
+def test_auth_codes_reject_invalid_state(assignment):
+    email = uuid4().hex + '@mai.education'
+    with connect() as connection:
+        connection.execute("""INSERT INTO auth_codes(email,purpose,code_mac,issued_at,expires_at)
+            VALUES (%s,'registration',%s,now(),now()+interval '15 minutes')""", (email, bytes(32)))
+        with rejected(connection, '23514'):
+            connection.execute('UPDATE auth_codes SET ' + assignment + ' WHERE email=%s', (email,))
+
+
+def test_order_creation_time_and_revision_projection(world):
+    with connect() as connection:
+        with connection.transaction():
+            order = scalar(connection, """INSERT INTO orders(pickup_code,purchase_price,student_id,product_id)
+                VALUES (%s,8,%s,%s) RETURNING id""", uuid4().hex[:6].upper().translate(str.maketrans('01IL', '23JK')), world['student'], world['product'])
+            created = scalar(connection, 'SELECT created_at FROM orders WHERE id=%s', order)
+            for event, revision in [('placed', 1), ('issued', 2)]:
+                connection.execute('INSERT INTO order_events(order_id,event_type,revision,occurred_at,user_id) VALUES (%s,%s,%s,%s,%s)',
+                                   (order, event, revision, created, world['student']))
+            with rejected(connection, '23505', 'order_events_order_id_revision_key'):
+                connection.execute("INSERT INTO order_events(order_id,event_type,revision,user_id) VALUES (%s,'returned',2,%s)", (order, world['student']))
+        assert scalar(connection, 'SELECT status FROM v_orders WHERE id=%s', order) == 'issued'
+        assert scalar(connection, 'SELECT created_at=placed_at FROM v_orders WHERE id=%s', order)
+
+
+def test_report_role_only_reads_approved_views():
+    with connect('mai_report') as connection:
+        assert scalar(connection, 'SELECT count(*) FROM m_points_flow') >= 1
+        with rejected(connection, '42501'):
+            connection.execute('SELECT * FROM users')
+        with rejected(connection, '42501'):
+            connection.execute('SELECT * FROM auth_codes')
+
+
+def test_bootstrap_role_can_assign_admin(world):
+    with connect('admin_test') as connection:
+        connection.execute("INSERT INTO user_roles(user_id,role_id) SELECT %s,id FROM roles WHERE code='admin'", (world['student'],))
+        assert scalar(connection, 'SELECT count(*) FROM user_roles WHERE user_id=%s', world['student']) == 1
+        with rejected(connection, '42501'):
+            connection.execute('UPDATE users SET is_active=false WHERE id=%s', (world['student'],))
+
+
+def test_audit_insert_delete_never_preserves_teacher_personal_values():
+    with connect('mai_migrator') as owner:
+        teacher = scalar(owner, """INSERT INTO teachers(full_name,email)
+            VALUES ('Private Teacher','private@mai.ru') RETURNING id""")
+        owner.execute('DELETE FROM teachers WHERE id=%s', (teacher,))
+        rows = owner.execute("""SELECT old_value,new_value FROM audit_log
+            WHERE table_name='teachers' AND record_id=%s ORDER BY id""", (str(teacher),)).fetchall()
+        assert len(rows) == 2
+        for old_data, new_data in rows:
+            data = new_data if new_data is not None else old_data
+            assert not {'email', 'full_name'} & data.keys()
+            assert {'email', 'full_name'} <= set(data['_changed_fields'])
+            assert 'private@mai.ru' not in str(data)
+            assert 'Private Teacher' not in str(data)
+
+
+def test_missing_balance_rolls_back_operation_and_ledger(world):
+    with connect('mai_migrator') as owner:
+        owner.execute('DELETE FROM balances WHERE student_id=%s', (world['student'],))
+    with connect() as connection:
+        with rejected(connection, '23503', 'ledger_balance_required'):
+            insert_operation(connection, world)
+        assert scalar(connection, 'SELECT count(*) FROM operations WHERE student_id=%s', world['student']) == 0
+        assert scalar(connection, 'SELECT count(*) FROM ledger WHERE student_id=%s', world['student']) == 0
+
+
+def test_concurrent_postings_keep_projection_equal_to_ledger(world):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def post(slot):
+        with connect() as connection:
+            with connection.transaction():
+                lesson = scalar(connection, """INSERT INTO lessons(lesson_date,kind,teacher_id,subject_id,slot_no)
+                    VALUES (current_date,'lecture',%s,%s,%s) RETURNING id""", world['teacher'], world['subject'], slot)
+                connection.execute('INSERT INTO lesson_groups VALUES (%s,%s)', (lesson, world['group']))
+                attendance = scalar(connection, """INSERT INTO attendances(status,lesson_id,group_id,student_id)
+                    VALUES ('present',%s,%s,%s) RETURNING id""", lesson, world['group'], world['student'])
+                fixture = dict(world, attendance=attendance)
+                return insert_operation(connection, fixture)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        operations = list(pool.map(post, [2, 3]))
+    assert len(set(operations)) == 2
+    with connect() as connection:
+        assert scalar(connection, 'SELECT value FROM balances WHERE student_id=%s', world['student']) == 20
+        assert scalar(connection, 'SELECT sum(amount) FROM ledger WHERE student_id=%s', world['student']) == 20
