@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1810">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="44" font-family="Arial,DejaVu Sans,sans-serif" font-size="46" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">C4 · Развёртывание</text>
+<text x="80" y="110" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="normal" fill="#52687e" dominant-baseline="text-before-edge">МВП 0 · 15.11.2026 · бизнес-сценарии Go · отдельный административный API</text>
+<polyline points="672.5,450 672.5,525.0 1300.0,525.0 1300.0,600" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1292.1706203859978,583.7919521576518 1300.0,600 1307.8293796140022,583.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="798.25" y="490.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="806.25" y="495.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">HTTPS :443</text>
+<polyline points="1927.5,450 1927.5,525.0 1300.0,525.0 1300.0,600" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1292.1706203859978,583.7919521576518 1300.0,600 1307.8293796140022,583.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1425.75" y="490.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1433.75" y="495.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">HTTPS, Bearer</text>
+<polyline points="1300.0,850 1300.0,925.0 672.5,925.0 672.5,1000" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="664.6706203859978,983.7919521576518 672.5,1000 680.3293796140022,983.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="798.25" y="890.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="806.25" y="895.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">HTTP :8080</text>
+<polyline points="672.5,1250 672.5,1325.0 463.3333333333333,1325.0 463.3333333333333,1400" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="455.50395371933115,1383.7919521576518 463.3333333333333,1400 471.1627129473355,1383.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="379.91666666666663" y="1290.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="387.91666666666663" y="1295.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">SQL :5432, mai_app</text>
+<polyline points="1927.5,1250 1927.5,1325.0 463.3333333333333,1325.0 463.3333333333333,1400" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="455.50395371933115,1383.7919521576518 463.3333333333333,1400 471.1627129473355,1383.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1007.4166666666667" y="1290.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1015.4166666666667" y="1295.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">SQL, mai_app</text>
+<polyline points="672.5,1250 672.5,1325.0 1300.0,1325.0 1300.0,1400" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1292.1706203859978,1383.7919521576518 1300.0,1400 1307.8293796140022,1383.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="798.25" y="1290.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="806.25" y="1295.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Фото и логи</text>
+<polyline points="2136.6666666666665,1650 2136.6666666666665,1745 463.3333333333333,1745 463.3333333333333,1650" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="471.1627129473355,1666.2080478423482 463.3333333333333,1650 455.50395371933115,1666.2080478423482" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1142.0" y="1665" width="316" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1150.0" y="1670" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Миграции и seed</text>
+<rect x="80.0" y="200" width="1185.0" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="224" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Клиентское приложение</text>
+<text x="105.0" y="272" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Kotlin/Wasm, кабинеты пользователей, REST API</text>
+<rect x="1335.0" y="200" width="1185.0" height="250" fill="#e6eefc" stroke="#cad5e1" stroke-width="2"/>
+<text x="1360.0" y="224" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Администратор системы</text>
+<text x="1360.0" y="272" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Личная сессия, отдельные административные маршруты</text>
+<rect x="80.0" y="600" width="2440.0" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="624" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">proxy · Caddy 2</text>
+<text x="105.0" y="672" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">HTTPS :443, статика клиента, /api/* → api:8080</text>
+<rect x="80.0" y="1000" width="1185.0" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="1024" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">API-сервер Go</text>
+<text x="105.0" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Права, бизнес-сценарии, транзакции, общая логика проведения</text>
+<rect x="1335.0" y="1000" width="1185.0" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="1360.0" y="1024" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Worker Go</text>
+<text x="1360.0" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Импорт в 03:00, сверка раз в час, транзакция на студента</text>
+<rect x="80.0" y="1400" width="766.6666666666666" height="250" fill="#fff1de" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="1424" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">PostgreSQL 16</text>
+<text x="105.0" y="1472" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">mai_points · ограничения, ledger, проекция balances,</text>
+<text x="105.0" y="1505" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">аудит</text>
+<rect x="916.6666666666666" y="1400" width="766.6666666666666" height="250" fill="#fff1de" stroke="#cad5e1" stroke-width="2"/>
+<text x="941.6666666666666" y="1424" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">S3 / MinIO и логи</text>
+<text x="941.6666666666666" y="1472" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Фото: объекты MinIO; JSON-логи в отдельном томе</text>
+<rect x="1753.3333333333333" y="1400" width="766.6666666666666" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="1778.3333333333333" y="1424" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Техническое обслуживание</text>
+<text x="1778.3333333333333" y="1472" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">migrate, demo seed, секреты, технический доступ</text>
+<text x="80" y="1748" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="normal" fill="#52687e" dominant-baseline="text-before-edge">PostgreSQL обеспечивает целостность и аудит · права и переходы проверяются сервисами Go</text>
+</svg>

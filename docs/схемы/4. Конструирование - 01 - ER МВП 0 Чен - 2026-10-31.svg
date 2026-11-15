@@ -1,0 +1,518 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="6200" height="3800" viewBox="0 0 6200 3800">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="45" font-family="Arial,DejaVu Sans,sans-serif" font-size="48" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">ER-диаграмма МВП 0 v2.1 — нотация Чена</text>
+<text x="70" y="118" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#5c6670">22 таблицы из миграций · 15.11.2026 · мощности связей и технические ограничения</text>
+<polyline points="745,2277.5 1070,2277.5 1070,1683.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="1070,1747.0 1070,1095.0 745,1095.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="960,1715.0 1070,1683.0 1180,1715.0 1070,1747.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="1017.0078125" y="1704.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">имеет роль</text>
+<text x="776.5" y="2268.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<text x="775.5" y="1086.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..M</text>
+<polyline points="745,2300.5 1094,2300.5 1094,2613.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="1094,2677.0 1094,2955.0 745,2955.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="984,2645.0 1094,2613.0 1204,2645.0 1094,2677.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="1050.5078125" y="2634.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">изменяет</text>
+<text x="778.0" y="2291.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..1</text>
+<text x="776.5" y="2946.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="745,2323.5 1118,2323.5 1118,1515 1655.0,1515" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="1875.0,1515 2412,1515 2412,1715.0 2785,1715.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="1655.0,1515 1765.0,1483 1875.0,1515 1765.0,1547" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="1733.5" y="1504" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">связан</text>
+<text x="778.0" y="2314.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..1</text>
+<text x="2722.0" y="1706.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..1</text>
+<polyline points="745,2346.5 1142,2346.5 1142,1993.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="1142,2057.0 1142,1715.0 1555,1715.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="1032,2025.0 1142,1993.0 1252,2025.0 1142,2057.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="1099.0078125" y="2014.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">является</text>
+<text x="788.0" y="2337.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="1492.0" y="1706.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..1</text>
+<polyline points="1975,475.0 2300,475.0 2300,753.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="2300,817.0 2300,1072.0 1975,1072.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2190,785.0 2300,753.0 2410,785.0 2300,817.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2256.0078125" y="774.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">включает</text>
+<text x="2018.0" y="466.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="2006.5" y="1063.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="1975,1095.0 2324,1095.0 2324,1373.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="2324,1437.0 2324,1657.5 1975,1657.5" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2214,1405.0 2324,1373.0 2434,1405.0 2324,1437.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2285.0" y="1394.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">учится в</text>
+<text x="2018.0" y="1086.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="2006.5" y="1648.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="1975,1680.5 2348,1680.5 2348,1993.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="2348,2057.0 2348,2335.0 1975,2335.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2238,2025.0 2348,1993.0 2458,2025.0 2348,2057.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2284.0078125" y="2014.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">имеет баланс</text>
+<text x="2018.0" y="1671.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="2018.0" y="2326.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<polyline points="3205,1715.0 3602,1715.0 3602,1993.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="3602,2057.0 3602,2300.5 3205,2300.5" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="3492,2025.0 3602,1993.0 3712,2025.0 3602,2057.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="3575.0" y="2014.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">ведёт</text>
+<text x="3248.0" y="1706.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3236.5" y="2291.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="3205,475.0 3530,475.0 3530,1373.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="3530,1437.0 3530,2323.5 3205,2323.5" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="3420,1405.0 3530,1373.0 3640,1405.0 3530,1437.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="3471.5078125" y="1394.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">по предмету</text>
+<text x="3248.0" y="466.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3236.5" y="2314.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="3205,1095.0 3554,1095.0 3554,1683.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="3554,1747.0 3554,2346.5 3205,2346.5" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="3444,1715.0 3554,1683.0 3664,1715.0 3554,1747.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="3519.0" y="1704.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">в слоте</text>
+<text x="3248.0" y="1086.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3236.5" y="2337.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="3205,2369.5 3578,2369.5 3578,2613.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="3578,2677.0 3578,2943.5 3205,2943.5" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="3468,2645.0 3578,2613.0 3688,2645.0 3578,2677.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="3534.0" y="2634.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">содержит</text>
+<text x="3248.0" y="2360.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3236.5" y="2934.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1..N</text>
+<polyline points="1975,1118.0 2372,1118.0 2372,1893.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="2372,1957.0 2372,2955.0 2785,2955.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2262,1925.0 2372,1893.0 2482,1925.0 2372,1957.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2326.5078125" y="1914.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">участвует</text>
+<text x="2018.0" y="1109.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="2720.5" y="2946.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="3205,2966.5 3530,2966.5 3530,1583.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="3530,1647.0 3530,463.5 4015,463.5" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="3420,1615.0 3530,1583.0 3640,1615.0 3530,1647.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="3476.515625" y="1604.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">отмечается</text>
+<text x="3248.0" y="2957.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3950.5" y="454.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="1975,1703.5 2324,1703.5 2324,275 2885.0,275" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="3105.0,275 3666,275 3666,486.5 4015,486.5" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2885.0,275 2995.0,243 3105.0,275 2995.0,307" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2950.0078125" y="264" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">посещает</text>
+<text x="2018.0" y="1694.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3950.5" y="477.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="1975,1726.5 2348,1726.5 2348,1515 2885.0,1515" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="3105.0,1515 3642,1515 3642,2335.0 4015,2335.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2885.0,1515 2995.0,1483 3105.0,1515 2995.0,1547" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2942.0078125" y="1504" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">оформляет</text>
+<text x="2018.0" y="1717.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3950.5" y="2326.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="5245,2335.0 4848,2335.0 4848,2303.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="4848,2367.0 4848,2312.0 4435,2312.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="4738,2335.0 4848,2303.0 4958,2335.0 4848,2367.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="4788.5" y="2324.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">товар заказа</text>
+<text x="5192.0" y="2326.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="4466.5" y="2303.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="4435,2335.0 4760,2335.0 4760,2613.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="4760,2677.0 4760,2955.0 4435,2955.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="4650,2645.0 4760,2613.0 4870,2645.0 4760,2677.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="4690.5078125" y="2634.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">имеет событие</text>
+<text x="4478.0" y="2326.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="4466.5" y="2946.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1..N</text>
+<polyline points="745,2369.5 1094,2369.5 1094,2135 2270.0,2135" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="2490.0,2135 3666,2135 3666,2955.0 4015,2955.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2270.0,2135 2380.0,2103 2490.0,2135 2380.0,2167" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2329.5078125" y="2124" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">выполняет</text>
+<text x="788.0" y="2360.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3950.5" y="2946.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="4435,475.0 4808,475.0 4808,753.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="4808,817.0 4808,1049.0 4435,1049.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="4698,785.0 4808,753.0 4918,785.0 4808,817.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="4759.0" y="774.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">основание</text>
+<text x="4468.0" y="466.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..1</text>
+<text x="4466.5" y="1040.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="4435,2358.0 4832,2358.0 4832,1683.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="4832,1747.0 4832,1072.0 4435,1072.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="4722,1715.0 4832,1683.0 4942,1715.0 4832,1747.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="4783.0" y="1704.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">основание</text>
+<text x="4468.0" y="2349.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..1</text>
+<text x="4466.5" y="1063.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1..N</text>
+<polyline points="1975,1749.5 2300,1749.5 2300,895 2885.0,895" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="3105.0,895 3690,895 3690,1083.5 4015,1083.5" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2885.0,895 2995.0,863 3105.0,895 2995.0,927" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2941.5078125" y="884" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">получатель</text>
+<text x="2018.0" y="1740.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3950.5" y="1074.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="745,2392.5 1094,2392.5 1094,895 2270.0,895" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="2490.0,895 3666,895 3666,1106.5 4015,1106.5" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2270.0,895 2380.0,863 2490.0,895 2380.0,927" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2320.5078125" y="884" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">исполнитель</text>
+<text x="778.0" y="2383.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..1</text>
+<text x="3950.5" y="1097.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="4435,1095.0 4808,1095.0 4808,1373.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="4808,1437.0 4808,1715.0 4435,1715.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="4698,1405.0 4808,1373.0 4918,1405.0 4808,1437.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="4764.0" y="1394.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">содержит</text>
+<text x="4478.0" y="1086.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="4466.5" y="1706.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1..N</text>
+<polyline points="1975,1772.5 2372,1772.5 2372,1515 2573.5,1515" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="2793.5,1515 3618,1515 3618,1715.0 4015,1715.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="2573.5,1515 2683.5,1483 2793.5,1515 2683.5,1547" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2609.5" y="1504" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">движение счёта</text>
+<text x="2018.0" y="1763.5" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">1</text>
+<text x="3950.5" y="1706.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..N</text>
+<polyline points="4435,1118.0 4835,1118.0 4835,1063.0" fill="none" stroke="#66717d" stroke-width="2"/>
+<polyline points="4835,1127.0 4835,1025 4325,1025" fill="none" stroke="#66717d" stroke-width="2"/>
+<polygon points="4725,1095.0 4835,1063.0 4945,1095.0 4835,1127.0" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="4770.5078125" y="1084.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#714a13">компенсирует</text>
+<text x="4468.0" y="1109.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..1</text>
+<text x="4358.0" y="1016" font-family="Arial,DejaVu Sans,sans-serif" font-size="18" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#ba2737">0..1</text>
+<polyline points="535,545 205,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="205.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="183.5" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">code</text>
+<polyline points="183.5,639 226.5,639" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="535,545 535,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="535.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="511.5" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">value</text>
+<rect x="325" y="405" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="465.0" y="461" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Параметр</text>
+<polyline points="535,1165 205,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="205.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="197.5" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="197.5,1259 212.5,1259" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="535,1165 535,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="535.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="513.5" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">code</text>
+<polyline points="535,1165 865,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="865.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="840.0" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">name</text>
+<rect x="325" y="1025" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="498.515625" y="1081" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Роль</text>
+<polyline points="535,2405 205,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="205.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="197.5" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="197.5,2499 212.5,2499" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="535,2405 535,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="535.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="511.5" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">email</text>
+<polyline points="535,2405 865,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="865.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="795.5" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">password_hash</text>
+<polyline points="535,2405 205,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="205.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="162.0" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">full_name</text>
+<polyline points="535,2405 535,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="535.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="496.5" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">is_active</text>
+<polyline points="535,2405 865,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="865.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="817.5" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">created_at</text>
+<polyline points="535,2405 205,2628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="205.0" cy="2629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="97.0" y="2617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">must_change_password</text>
+<polyline points="535,2405 535,2628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="535.0" cy="2629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="477.5" y="2617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">consent_at ?</text>
+<polyline points="535,2405 865,2628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="865.0" cy="2629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="784.0" y="2617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">consent_version ?</text>
+<rect x="325" y="2265" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="431.515625" y="2321" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Пользователь</text>
+<polyline points="535,3025 205,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="205.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="197.5" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="197.5,3119 212.5,3119" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="535,3025 535,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="535.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="483.0" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">table_name</text>
+<polyline points="535,3025 865,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="865.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="823.5" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">record_id</text>
+<polyline points="535,3025 205,3178" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="205.0" cy="3179.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="154.5" y="3167" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">old_value ?</text>
+<polyline points="535,3025 535,3178" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="535.0" cy="3179.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="479.5" y="3167" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">new_value ?</text>
+<polyline points="535,3025 865,3178" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="865.0" cy="3179.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="813.0" y="3167" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">changed_at</text>
+<polyline points="535,3025 205,3248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="205.0" cy="3249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="169.0" y="3237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">db_user</text>
+<rect x="325" y="2885" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="417.5" y="2941" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Запись журнала</text>
+<polyline points="1765,545 1435,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="1435.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="1427.5" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="1427.5,639 1442.5,639" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="1765,545 1765,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="1765.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="1740.0" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">name</text>
+<polyline points="1765,545 2095,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2095.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2043.5" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">mai_code ?</text>
+<rect x="1555" y="405" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="1689.0234375" y="461" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Факультет</text>
+<polyline points="1765,1165 1435,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="1435.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="1427.5" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="1427.5,1259 1442.5,1259" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="1765,1165 1765,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="1765.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="1731.0" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">number</text>
+<polyline points="1765,1165 2095,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2095.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2065.0" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">course</text>
+<rect x="1555" y="1025" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="1714.0078125" y="1081" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Группа</text>
+<polyline points="1765,1785 1435,1868" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="1435.0" cy="1869.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="1427.5" y="1857" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="1427.5,1879 1442.5,1879" fill="none" stroke="#182638" stroke-width="1"/>
+<rect x="1555" y="1645" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="1706.5" y="1701" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Студент</text>
+<polyline points="1765,2405 1435,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="1435.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="1389.0" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">student_id</text>
+<polyline points="1389.0,2499 1481.0,2499" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="1765,2405 1765,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="1765.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="1741.5" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">value</text>
+<polyline points="1765,2405 2095,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2095.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2045.0" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">updated_at</text>
+<polyline points="1765,2405 1435,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="1435.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="1375.5" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">checked_at ?</text>
+<rect x="1555" y="2265" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="1712.5" y="2321" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Баланс</text>
+<polyline points="2995,545 2665,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2665.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2657.5" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="2657.5,639 2672.5,639" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="2995,545 2995,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2995.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2970.0" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">name</text>
+<rect x="2785" y="405" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="2933.0" y="461" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Предмет</text>
+<polyline points="2995,1165 2665,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2665.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2633.0" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">slot_no</text>
+<polyline points="2633.0,1259 2697.0,1259" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="2995,1165 2995,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2995.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2956.0" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">starts_at</text>
+<polyline points="2995,1165 3325,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3325.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3289.5" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">ends_at</text>
+<rect x="2785" y="1025" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="2959.5" y="1081" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Пара</text>
+<polyline points="2995,1785 2665,1868" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2665.0" cy="1869.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2657.5" y="1857" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="2657.5,1879 2672.5,1879" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="2995,1785 2995,1868" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2995.0" cy="1869.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2952.0" y="1857" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">full_name</text>
+<polyline points="2995,1785 3325,1868" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3325.0" cy="1869.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3293.0" y="1857" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">email ?</text>
+<polyline points="2995,1785 2665,1938" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2665.0" cy="1939.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2613.5" y="1927" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">mai_code ?</text>
+<rect x="2785" y="1645" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="2882.5" y="1701" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Преподаватель</text>
+<polyline points="2995,2405 2665,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2665.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2657.5" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="2657.5,2499 2672.5,2499" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="2995,2405 2995,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2995.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2941.5" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">lesson_date</text>
+<polyline points="2995,2405 3325,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3325.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3307.0" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">kind</text>
+<polyline points="2995,2405 2665,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2665.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2633.5" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">room ?</text>
+<polyline points="2995,2405 2995,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2995.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2943.5" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">mai_code ?</text>
+<polyline points="2995,2405 3325,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3325.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3224.5" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="17" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">attendance_submitted_at ?</text>
+<polyline points="2995,2405 2665,2628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2665.0" cy="2629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2578.0" y="2617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">attendance_version</text>
+<polyline points="2995,2405 2995,2628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2995.0" cy="2629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2941.5" y="2617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">creation_xid</text>
+<rect x="2785" y="2265" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="2936.5" y="2321" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Занятие</text>
+<polyline points="2995,3025 2665,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2665.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2623.5" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">lesson_id</text>
+<polyline points="2623.5,3119 2706.5,3119" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="2995,3025 2995,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="2995.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="2956.5" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">group_id</text>
+<polyline points="2956.5,3119 3033.5,3119" fill="none" stroke="#182638" stroke-width="1"/>
+<rect x="2785" y="2885" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<polygon points="2800,2955 2995,2918 3190,2955 2995,2992" fill="#fff4dd" stroke="#c08014" stroke-width="2"/>
+<text x="2883.5078125" y="2943" font-family="Arial,DejaVu Sans,sans-serif" font-size="24" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Группа на занятии</text>
+<polyline points="4225,545 3895,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3895.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3887.5" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="3887.5,639 3902.5,639" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="4225,545 4225,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4225.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4198.0" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">status</text>
+<polyline points="4225,545 4555,628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4555.0" cy="629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4507.5" y="617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">marked_at</text>
+<rect x="4015" y="405" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="4143.5" y="461" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Посещение</text>
+<polyline points="4225,1165 3895,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3895.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3887.5" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="3887.5,1259 3902.5,1259" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="4225,1165 4225,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4225.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4206.0" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">type</text>
+<polyline points="4225,1165 4555,1248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4555.0" cy="1249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4519.0" y="1237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">db_user</text>
+<polyline points="4225,1165 3895,1318" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3895.0" cy="1319.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3817.5" y="1307" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">idempotency_key</text>
+<polyline points="4225,1165 4225,1318" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4225.0" cy="1319.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4177.5" y="1307" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">created_at</text>
+<polyline points="4225,1165 4555,1318" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4555.0" cy="1319.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4501.5" y="1307" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">creation_xid</text>
+<rect x="4015" y="1025" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="4096.0" y="1081" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Операция баллов</text>
+<polyline points="4225,1785 3895,1868" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3895.0" cy="1869.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3887.5" y="1857" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="3887.5,1879 3902.5,1879" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="4225,1785 4225,1868" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4225.0" cy="1869.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4191.5" y="1857" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">amount</text>
+<polyline points="4225,1785 4555,1868" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4555.0" cy="1869.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4507.5" y="1857" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">created_at</text>
+<rect x="4015" y="1645" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="4095.0" y="1701" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Движение баллов</text>
+<polyline points="4225,2405 3895,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3895.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3887.5" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="3887.5,2499 3902.5,2499" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="4225,2405 4225,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4225.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4169.5" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">pickup_code</text>
+<polyline points="4225,2405 4555,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4555.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4487.0" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">purchase_price</text>
+<polyline points="4225,2405 3895,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3895.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3847.5" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">created_at</text>
+<rect x="4015" y="2265" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="4185.5" y="2321" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Заказ</text>
+<polyline points="4225,3025 3895,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3895.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3887.5" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="3887.5,3119 3902.5,3119" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="4225,3025 4225,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4225.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4176.0" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">event_type</text>
+<polyline points="4225,3025 4555,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="4555.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="4521.0" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">revision</text>
+<polyline points="4225,3025 3895,3178" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="3895.0" cy="3179.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="3842.0" y="3167" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">occurred_at</text>
+<rect x="4015" y="2885" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="4110.5" y="2941" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Событие заказа</text>
+<polyline points="5455,2405 5125,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5125.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5117.5" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">id</text>
+<polyline points="5117.5,2499 5132.5,2499" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="5455,2405 5455,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5455.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5430.0" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">name</text>
+<polyline points="5455,2405 5785,2488" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5785.0" cy="2489.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5737.0" y="2477" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">description</text>
+<polyline points="5455,2405 5125,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5125.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5075.0" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">photo_path</text>
+<polyline points="5455,2405 5455,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5455.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5433.5" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">price</text>
+<polyline points="5455,2405 5785,2558" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5785.0" cy="2559.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5761.5" y="2547" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">stock</text>
+<polyline points="5455,2405 5125,2628" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5125.0" cy="2629.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5090.5" y="2617" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">on_sale</text>
+<rect x="5245" y="2265" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="5411.015625" y="2321" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Товар</text>
+<polyline points="5455,3025 5125,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5125.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5101.5" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">email</text>
+<polyline points="5101.5,3119 5148.5,3119" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="5455,3025 5455,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5455.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5419.0" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="underline" dominant-baseline="text-before-edge" fill="#182638">purpose</text>
+<polyline points="5419.0,3119 5491.0,3119" fill="none" stroke="#182638" stroke-width="1"/>
+<polyline points="5455,3025 5785,3108" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5785.0" cy="3109.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5739.0" y="3097" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">code_mac</text>
+<polyline points="5455,3025 5125,3178" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5125.0" cy="3179.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5082.5" y="3167" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">issued_at</text>
+<polyline points="5455,3025 5455,3178" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5455.0" cy="3179.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5409.0" y="3167" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">expires_at</text>
+<polyline points="5455,3025 5785,3178" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5785.0" cy="3179.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5716.5" y="3167" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">consumed_at ?</text>
+<polyline points="5455,3025 5125,3248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5125.0" cy="3249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5066.0" y="3237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">code_failures</text>
+<polyline points="5455,3025 5455,3248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5455.0" cy="3249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5356.0" y="3237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">failure_window_start ?</text>
+<polyline points="5455,3025 5785,3248" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5785.0" cy="3249.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5689.5" y="3237" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">failure_window_end ?</text>
+<polyline points="5455,3025 5125,3318" fill="none" stroke="#9a9a9a" stroke-width="1"/>
+<ellipse cx="5125.0" cy="3319.0" rx="156.0" ry="24.0" fill="white" stroke="#777777" stroke-width="2"/>
+<text x="5055.0" y="3307" font-family="Arial,DejaVu Sans,sans-serif" font-size="20" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">window_failures</text>
+<rect x="5245" y="2885" width="420" height="140" fill="#e8efff" stroke="#2157a0" stroke-width="2"/>
+<text x="5351.0078125" y="2941" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Почтовый код</text>
+<rect x="5045" y="230" width="940" height="1340" fill="#fafbfc" stroke="#bcc5cf" stroke-width="2"/>
+<text x="5075" y="260" font-family="Arial,DejaVu Sans,sans-serif" font-size="34" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Обозначения</text>
+<text x="5075" y="338" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Прямоугольник — сущность.</text>
+<text x="5075" y="376" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Ромб — связь.</text>
+<text x="5075" y="414" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Овал — атрибут, ключ подчёркнут.</text>
+<text x="5075" y="452" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">? — необязательный атрибут.</text>
+<text x="5075" y="490" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">1 — ровно один, 0..1 — необязательно.</text>
+<text x="5075" y="528" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">0..N — ноль или много, 1..N — один или много.</text>
+<text x="5075" y="566" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638"></text>
+<text x="5075" y="604" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Число у сущности показывает, сколько её</text>
+<text x="5075" y="642" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">экземпляров связано с одним экземпляром</text>
+<text x="5075" y="680" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">сущности на другом конце связи.</text>
+<text x="5075" y="718" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638"></text>
+<text x="5075" y="756" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Группа на занятии — ассоциативная сущность.</text>
+<text x="5075" y="794" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Связь «имеет роль» хранит assigned_at.</text>
+<text x="5075" y="832" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Её физическая таблица — user_roles.</text>
+<text x="5075" y="870" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638"></text>
+<text x="5075" y="908" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">У операции ровно одно основание.</text>
+<text x="5075" y="946" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Тип операции определяет вид основания.</text>
+<text x="5075" y="984" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Операция и все движения — одному студенту.</text>
+<text x="5075" y="1022" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Компенсация полностью обращает оригинал.</text>
+<text x="5075" y="1060" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">История сохраняется, баланс — сумма ledger.</text>
+<text x="5075" y="1098" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638"></text>
+<text x="5075" y="1136" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">db_user сохраняет PostgreSQL-логин.</text>
+<text x="5075" y="1174" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Пользователь приложения может отсутствовать.</text>
+<text x="5075" y="1212" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Сессии показаны на табличной диаграмме.</text>
+<text x="5075" y="1250" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638"></text>
+<text x="5075" y="1288" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Защита изменений посещаемости — ревизия.</text>
+<text x="5075" y="1326" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Порядок событий заказа — revision.</text>
+<text x="5075" y="1364" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">П-1 действует сразу после сохранения.</text>
+<text x="5075" y="1402" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Новые источники добавляются миграциями.</text>
+<rect x="65" y="3440" width="6030" height="260" fill="#fafbfc" stroke="#bcc5cf" stroke-width="2"/>
+<text x="95" y="3470" font-family="Arial,DejaVu Sans,sans-serif" font-size="30" font-weight="bold" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Проведение операций</text>
+<text x="95" y="3530" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Начисление и покупка создают исходную операцию. Отмена и возврат создают отдельную компенсирующую операцию со ссылкой на оригинал.</text>
+<text x="95" y="3580" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Все изменения фиксируются одной транзакцией. Балансы блокируются до записи движений. Воркер сверяет проекцию с ledger раз в час.</text>
+<text x="95" y="3630" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="normal" text-decoration="none" dominant-baseline="text-before-edge" fill="#182638">Точные типы, внешние ключи, составные ограничения и технические таблицы приведены в табличной ER и SQL-миграциях.</text>
+</svg>

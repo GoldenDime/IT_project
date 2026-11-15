@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1410">
+<rect width="100%" height="100%" fill="white"/>
+<text x="80" y="44" font-family="Arial,DejaVu Sans,sans-serif" font-size="46" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Контекстная диаграмма · МВП 0</text>
+<text x="80" y="110" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="normal" fill="#52687e" dominant-baseline="text-before-edge">МВП 0 · 15.11.2026 · бизнес-сценарии Go · отдельный административный API</text>
+<polyline points="463.3333333333333,450 463.3333333333333,525.0 1300.0,525.0 1300.0,600" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1292.1706203859978,583.7919521576518 1300.0,600 1307.8293796140022,583.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="693.6666666666666" y="490.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="701.6666666666666" y="495.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">HTTPS, КД 1–21</text>
+<polyline points="1300.0,450 1300.0,525.0 1300.0,525.0 1300.0,600" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1292.1706203859978,583.7919521576518 1300.0,600 1307.8293796140022,583.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1112.0" y="490.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1120.0" y="495.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Admin API, КД 22–28</text>
+<polyline points="2136.6666666666665,450 2136.6666666666665,525.0 1300.0,525.0 1300.0,600" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1292.1706203859978,583.7919521576518 1300.0,600 1307.8293796140022,583.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1530.3333333333333" y="490.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1538.3333333333333" y="495.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Решения, КД 31</text>
+<polyline points="1300.0,850 1300.0,925.0 672.5,925.0 672.5,1000" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="664.6706203859978,983.7919521576518 672.5,1000 680.3293796140022,983.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="798.25" y="890.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="806.25" y="895.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Расписание, КД 29</text>
+<polyline points="1300.0,850 1300.0,925.0 1927.5,925.0 1927.5,1000" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="1919.6706203859978,983.7919521576518 1927.5,1000 1935.3293796140022,983.7919521576518" stroke="#64788e" stroke-width="3" fill="none"/>
+<rect x="1425.75" y="890.0" width="376" height="37" fill="#ffffff" stroke="#ffffff" stroke-width="2"/>
+<text x="1433.75" y="895.0" font-family="Arial,DejaVu Sans,sans-serif" font-size="23" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Письмо, КД 30</text>
+<rect x="80.0" y="200" width="766.6666666666666" height="250" fill="#f0f3f7" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="224" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Студент · преподаватель · магазин</text>
+<text x="105.0" y="272" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Пользовательские кабинеты, сессия, собственные</text>
+<text x="105.0" y="305" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">данные</text>
+<rect x="916.6666666666666" y="200" width="766.6666666666666" height="250" fill="#e6eefc" stroke="#cad5e1" stroke-width="2"/>
+<text x="941.6666666666666" y="224" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Администратор системы</text>
+<text x="941.6666666666666" y="272" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Личная сессия, отдельные административные</text>
+<text x="941.6666666666666" y="305" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">маршруты</text>
+<rect x="1753.3333333333333" y="200" width="766.6666666666666" height="250" fill="#f0f3f7" stroke="#cad5e1" stroke-width="2"/>
+<text x="1778.3333333333333" y="224" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Администрация МАИ</text>
+<text x="1778.3333333333333" y="272" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Решения о ставке П-1 и сроке возврата П-3</text>
+<rect x="80.0" y="600" width="2440.0" height="250" fill="#e9f2fc" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="624" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Система баллов МАИ</text>
+<text x="105.0" y="672" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Учёт посещаемости, баллы и магазин, пользовательский и административный доступ</text>
+<rect x="80.0" y="1000" width="1185.0" height="250" fill="#edf4ee" stroke="#cad5e1" stroke-width="2"/>
+<text x="105.0" y="1024" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Расписание МАИ</text>
+<text x="105.0" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">HTTPS, только чтение, GUID преподавателя</text>
+<rect x="1335.0" y="1000" width="1185.0" height="250" fill="#edf4ee" stroke="#cad5e1" stroke-width="2"/>
+<text x="1360.0" y="1024" font-family="Arial,DejaVu Sans,sans-serif" font-size="31" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Почта МАИ</text>
+<text x="1360.0" y="1072" font-family="Arial,DejaVu Sans,sans-serif" font-size="27" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">SMTP, коды регистрации и сброса пароля</text>
+<text x="80" y="1348" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="normal" fill="#52687e" dominant-baseline="text-before-edge">PostgreSQL обеспечивает целостность и аудит · права и переходы проверяются сервисами Go</text>
+</svg>

@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="3330">
+<rect width="100%" height="100%" fill="white"/>
+<text x="70" y="40" font-family="Arial,DejaVu Sans,sans-serif" font-size="46" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">UML · Варианты использования МВП 0</text>
+<text x="70" y="110" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Администратор работает через API · бизнес-сценарии выполняются общими сервисами Go</text>
+<rect x="470" y="180" width="2060" height="3030" fill="#ffffff" stroke="#64788e" stroke-width="2"/>
+<text x="500" y="195" font-family="Arial,DejaVu Sans,sans-serif" font-size="30" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Система баллов МАИ</text>
+<circle cx="210" cy="297" r="20" stroke="#314b65" fill="white" stroke-width="3"/>
+<polyline points="210,317 210,380" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="165,340 255,340" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,380 170,425" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,380 250,425" stroke="#64788e" stroke-width="3" fill="none"/>
+<text x="60" y="445" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Пользователь</text>
+<polyline points="300,345 430,345 430,235 810,235 810,265" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="345" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="784.5" y="309" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-1</text>
+<text x="677.5078125" y="345" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Зарегистрироваться</text>
+<polyline points="300,345 430,345 430,235 1460,235 1460,265" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="1465" cy="345" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="1434.5" y="309" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-2</text>
+<text x="1366.5078125" y="345" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Отправить код</text>
+<polyline points="300,345 430,345 430,235 2110,235 2110,265" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="2115" cy="345" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="2084.5" y="309" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-3</text>
+<text x="2075.0" y="345" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Войти</text>
+<circle cx="210" cy="597" r="20" stroke="#314b65" fill="white" stroke-width="3"/>
+<polyline points="210,617 210,680" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="165,640 255,640" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,680 170,725" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,680 250,725" stroke="#64788e" stroke-width="3" fill="none"/>
+<text x="60" y="745" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Студент</text>
+<polyline points="300,645 430,645 430,535 810,535 810,565" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="645" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="784.5" y="609" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-4</text>
+<text x="708.0078125" y="645" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Выбрать группу</text>
+<polyline points="300,645 430,645 430,535 1460,535 1460,565" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="1465" cy="645" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="1434.5" y="609" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-5</text>
+<text x="1345.5" y="645" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Баланс и история</text>
+<polyline points="300,645 430,645 430,535 2110,535 2110,565" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="2115" cy="645" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="2084.5" y="609" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-6</text>
+<text x="2013.5" y="645" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Посещаемость</text>
+<polyline points="300,645 430,645 430,755 810,755 810,785" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="865" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="784.5" y="829" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-7</text>
+<text x="759.0" y="865" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Витрина</text>
+<polyline points="300,645 430,645 430,755 1460,755 1460,785" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="1465" cy="865" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="1434.5" y="829" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-8</text>
+<text x="1377.0" y="865" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Купить товар</text>
+<polyline points="300,645 430,645 430,755 2110,755 2110,785" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="2115" cy="865" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="2084.5" y="829" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-9</text>
+<text x="2030.9921875" y="865" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Свои заказы</text>
+<polyline points="300,645 430,645 430,975 810,975 810,1005" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="1085" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="777.5" y="1049" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-10</text>
+<text x="709.4921875" y="1085" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Отменить заказ</text>
+<circle cx="210" cy="1337" r="20" stroke="#314b65" fill="white" stroke-width="3"/>
+<polyline points="210,1357 210,1420" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="165,1380 255,1380" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,1420 170,1465" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,1420 250,1465" stroke="#64788e" stroke-width="3" fill="none"/>
+<text x="60" y="1485" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Преподаватель</text>
+<polyline points="300,1385 430,1385 430,1275 810,1275 810,1305" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="1385" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="777.5078125" y="1349" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-11</text>
+<text x="698.0" y="1385" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Своё расписание</text>
+<polyline points="300,1385 430,1385 430,1275 1460,1275 1460,1305" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="1465" cy="1385" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="1427.5" y="1349" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-12</text>
+<text x="1297.5078125" y="1385" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Отметить посещаемость</text>
+<polyline points="300,1385 430,1385 430,1275 2110,1275 2110,1305" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="2115" cy="1385" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="2077.5" y="1349" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-13</text>
+<text x="1939.0" y="1385" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Исправить в день занятия</text>
+<circle cx="210" cy="1637" r="20" stroke="#314b65" fill="white" stroke-width="3"/>
+<polyline points="210,1657 210,1720" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="165,1680 255,1680" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,1720 170,1765" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,1720 250,1765" stroke="#64788e" stroke-width="3" fill="none"/>
+<text x="60" y="1785" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Магазин</text>
+<polyline points="300,1685 430,1685 430,1575 810,1575 810,1605" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="1685" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="777.5" y="1649" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-15</text>
+<text x="720.5" y="1685" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Вести каталог</text>
+<polyline points="300,1685 430,1685 430,1575 1460,1575 1460,1605" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="1465" cy="1685" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="1427.5" y="1649" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-16</text>
+<text x="1330.0" y="1685" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Найти заказ по коду</text>
+<polyline points="300,1685 430,1685 430,1575 2110,1575 2110,1605" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="2115" cy="1685" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="2077.5" y="1649" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-17</text>
+<text x="2025.0" y="1685" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Выдать заказ</text>
+<polyline points="300,1685 430,1685 430,1795 810,1795 810,1825" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="1905" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="777.5" y="1869" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-18</text>
+<text x="702.5078125" y="1905" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Принять возврат</text>
+<circle cx="210" cy="2157" r="20" stroke="#314b65" fill="white" stroke-width="3"/>
+<polyline points="210,2177 210,2240" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="165,2200 255,2200" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,2240 170,2285" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,2240 250,2285" stroke="#64788e" stroke-width="3" fill="none"/>
+<text x="60" y="2305" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Администратор</text>
+<polyline points="300,2205 430,2205 430,2095 810,2095 810,2125" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="2205" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="777.5" y="2169" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-19</text>
+<text x="708.515625" y="2205" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Назначить роль</text>
+<polyline points="300,2205 430,2205 430,2095 1460,2095 1460,2125" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="1465" cy="2205" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="1427.5" y="2169" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-20</text>
+<text x="1321.0078125" y="2205" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Изменить параметры</text>
+<polyline points="300,2205 430,2205 430,2095 2110,2095 2110,2125" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="2115" cy="2205" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="2077.5" y="2169" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-21</text>
+<text x="1988.5" y="2205" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Исправить данные</text>
+<polyline points="300,2205 430,2205 430,2315 810,2315 810,2345" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="2425" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="777.5" y="2389" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-22</text>
+<text x="707.5234375" y="2425" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Смотреть аудит</text>
+<polyline points="300,2205 430,2205 430,2315 1460,2315 1460,2345" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="1465" cy="2425" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="1427.5" y="2389" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-23</text>
+<text x="1275.5390625" y="2425" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Подключить преподавателя</text>
+<polyline points="300,2205 430,2205 430,2315 2110,2315 2110,2345" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="2115" cy="2425" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="2077.5" y="2389" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-24</text>
+<text x="1994.0078125" y="2425" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Запустить импорт</text>
+<circle cx="210" cy="2677" r="20" stroke="#314b65" fill="white" stroke-width="3"/>
+<polyline points="210,2697 210,2760" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="165,2720 255,2720" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,2760 170,2805" stroke="#64788e" stroke-width="3" fill="none"/>
+<polyline points="210,2760 250,2805" stroke="#64788e" stroke-width="3" fill="none"/>
+<text x="60" y="2825" font-family="Arial,DejaVu Sans,sans-serif" font-size="28" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">Таймер</text>
+<polyline points="300,2725 430,2725 430,2615 810,2615 810,2645" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="815" cy="2725" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="777.5" y="2689" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-24</text>
+<text x="712.5078125" y="2725" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Импорт в 03:00</text>
+<polyline points="300,2725 430,2725 430,2615 1460,2615 1460,2645" stroke="#64788e" stroke-width="3" fill="none"/>
+<ellipse cx="1465" cy="2725" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="1427.5" y="2689" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-25</text>
+<text x="1351.4921875" y="2725" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Сверка раз в час</text>
+<ellipse cx="815" cy="3025" rx="285" ry="80" fill="#e9f2fc" stroke="#6988a6" stroke-width="2"/>
+<text x="777.5" y="2989" font-family="Arial,DejaVu Sans,sans-serif" font-size="26" font-weight="bold" fill="#172d45" dominant-baseline="text-before-edge">ВИ-14</text>
+<text x="600.0234375" y="3025" font-family="Arial,DejaVu Sans,sans-serif" font-size="29" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Начислить или отменить баллы</text>
+<text x="70" y="3245" font-family="Arial,DejaVu Sans,sans-serif" font-size="25" font-weight="normal" fill="#172d45" dominant-baseline="text-before-edge">Включения и расширения, внешняя почта и источник расписания раскрыты в описании ВИ и потоках КД.</text>
+</svg>

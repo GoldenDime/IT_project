@@ -1,179 +1,127 @@
--- Demo and test data set (fictional people only). Run by mai_migrator on an
--- empty DB after migrations and 0001_reference.sql:
---   psql -v demo_hash="'<hash of the demo password made by the server tool>'" -f demo.sql
--- Everything is relative to current_date, so the demo always has «today»,
--- the past two weeks with marks and the next two weeks of schedule.
+-- Fictional fixture snapshots for a clean database, executed as mai_migrator.
+-- This seed does not implement reusable business scenarios.
+-- Provide demo_hash from the Go password hasher before testing login.
 SET search_path = mai;
 \if :{?demo_hash}
 \else
-\set demo_hash '\'demo-hash-replace-me\''
+\set demo_hash 'demo-hash-replace-before-login'
 \endif
-SELECT set_config('demo.hash', :demo_hash, false);
-
+BEGIN;
+SET LOCAL ROLE mai_owner;
+SELECT set_config('demo.hash', :'demo_hash', true);
 DO $$
 DECLARE
-    v_hash text := current_setting('demo.hash');
-    surnames text[] := ARRAY['Аксенов','Белова','Волков','Громова','Дорохов','Егорова','Жуков','Зайцева',
-                             'Ильин','Карпова','Лебедев','Морозова','Никитин','Орлова','Павлов'];
-    names    text[] := ARRAY['Артём','Мария','Даниил','Софья','Илья','Анна','Максим','Ева',
-                             'Кирилл','Полина','Матвей','Алиса','Тимур','Вера','Глеб'];
-    surnames2 text[] := ARRAY['Соловьёв','Медведева','Киселёв','Фролова','Яковлев','Гусева','Тарасов','Белякова',
-                              'Комаров','Виноградова','Шубин','Мельникова','Ершов','Наумова','Котов'];
-    names2   text[] := ARRAY['Егор','Дарья','Никита','Ксения','Фёдор','Ульяна','Лев','Мила',
-                             'Роман','Таисия','Марк','Злата','Савва','Арина','Остап'];
-    -- arrays are aligned by gender: odd index male, even index female
-    f3 int; f8 int; g int; i int; d date; s int; sid bigint; lid bigint;
-    groups_ids int[] := '{}';
-    t_ids int[] := '{}';
-    subj int[] := '{}';
-    u bigint;
+    faculty integer;
+    demo_group integer;
+    teacher_id integer;
+    subject_id integer;
+    account bigint;
+    student bigint;
+    lesson bigint;
+    attendance bigint;
+    operation bigint;
+    purchase_operation bigint;
+    day date;
+    group_no integer;
+    student_no integer;
+    slot smallint;
+    student_ids bigint[] := '{}';
+    product integer;
+    order_id bigint;
+    shop bigint;
+    buyer bigint;
+    state integer;
+    mark_status attendance_status;
+    placed_at timestamptz;
 BEGIN
-    -- University structure (normally from the schedule import).
-    INSERT INTO faculties (name, mai_code) VALUES ('Институт №3 «Системы управления»', '3') RETURNING id INTO f3;
-    INSERT INTO faculties (name, mai_code) VALUES ('Институт №8 «Информационные технологии»', '8') RETURNING id INTO f8;
-    FOR i IN 1..4 LOOP
-        INSERT INTO groups (number, course, faculty_id)
-        VALUES (CASE WHEN i <= 2 THEN 'М8О-1' ELSE 'М3О-2' END || lpad(i::text, 2, '0') || 'БВ-' ||
-                CASE WHEN i <= 2 THEN '26' ELSE '25' END,
-                CASE WHEN i <= 2 THEN 1 ELSE 2 END,
-                CASE WHEN i <= 2 THEN f8 ELSE f3 END)
-        RETURNING id INTO g;
-        groups_ids := groups_ids || g;
-    END LOOP;
-    INSERT INTO subjects (name) VALUES ('Математический анализ'), ('Базы данных'), ('Физика'),
-                                       ('Иностранный язык'), ('Программирование');
-    SELECT array_agg(id ORDER BY id) INTO subj FROM subjects;
-
-    -- Teacher records: with e-mail (rule 1), without e-mail (rule 2),
-    -- two namesakes with MAI codes (rule 3: manual linking), one without account.
-    INSERT INTO teachers (full_name, email) VALUES ('Соколов Андрей Викторович', 'sokolov.demo@mai.ru');
-    INSERT INTO teachers (full_name) VALUES ('Кузнецова Елена Павловна');
-    INSERT INTO teachers (full_name, mai_code) VALUES ('Попов Сергей Иванович', 'demo-t1'), ('Попов Сергей Иванович', 'demo-t2');
-    INSERT INTO teachers (full_name) VALUES ('Фёдорова Ольга Николаевна');
-    SELECT array_agg(id ORDER BY id) INTO t_ids FROM teachers;
-
-    -- Users. Teachers and shop staff on mai.ru, students on mai.education.
-    INSERT INTO users (email, password_hash, full_name, consent_version) VALUES
-        ('sokolov.demo@mai.ru',  v_hash, 'Соколов Андрей Викторович', 'v1'),
-        ('kuznetsova.demo@mai.ru', v_hash, 'Кузнецова Елена Павловна', 'v1'),
-        ('popov.demo@mai.ru',    v_hash, 'Попов Сергей Иванович', 'v1'),
-        ('shop1.demo@mai.ru',    v_hash, 'Миронова Дарья Олеговна', 'v1'),
-        ('shop2.demo@mai.ru',    v_hash, 'Тихонов Роман Ильич', 'v1'),
-        ('newcomer.demo@mai.ru', v_hash, 'Романова Ирина Сергеевна', 'v1');   -- no role yet
-    INSERT INTO user_roles (user_id, role_id)
-    SELECT u.id, r.id FROM users u, roles r
-     WHERE (u.email IN ('sokolov.demo@mai.ru', 'kuznetsova.demo@mai.ru', 'popov.demo@mai.ru') AND r.code = 'teacher')
-        OR (u.email IN ('shop1.demo@mai.ru', 'shop2.demo@mai.ru') AND r.code = 'shop');
-    -- Popov stays unlinked (two namesakes): the administrator links him manually.
-    UPDATE teachers SET user_id = (SELECT id FROM users WHERE email = 'popov.demo@mai.ru')
-     WHERE mai_code = 'demo-t1';
-
-    -- 15 students per group; one student also has the shop role.
-    FOR g IN 1..4 LOOP
-        FOR i IN 1..15 LOOP
-            INSERT INTO users (email, password_hash, full_name, created_at, consent_version)
-            VALUES (format('student%s%s.demo@mai.education', g, lpad(i::text, 2, '0')), v_hash,
-                    CASE WHEN g <= 2 THEN surnames[i] ELSE surnames2[i] END || ' ' ||
-                    CASE WHEN g % 2 = 1 THEN names[i] ELSE names2[i] END,
-                    now() - interval '20 days' + (i || ' hours')::interval, 'v1')
-            RETURNING id INTO u;
-            INSERT INTO students (id, group_id) VALUES (u, groups_ids[g]);
+    INSERT INTO faculties(name, mai_code) VALUES ('Demo institute', 'demo-8') RETURNING id INTO faculty;
+    INSERT INTO subjects(name) VALUES ('Demo databases') RETURNING id INTO subject_id;
+    FOR group_no IN 1..4 LOOP
+        INSERT INTO groups(number, course, faculty_id)
+        VALUES ('DEMO-1' || lpad(group_no::text, 2, '0') || '-26', 1, faculty) RETURNING id INTO demo_group;
+        INSERT INTO users(email, password_hash, full_name, consent_at, consent_version)
+        VALUES ('teacher' || group_no || '.demo@mai.ru', current_setting('demo.hash'), 'Demo Teacher', now(), 'v1')
+        RETURNING id INTO account;
+        INSERT INTO user_roles(user_id, role_id) SELECT account, id FROM roles WHERE code = 'teacher';
+        INSERT INTO teachers(full_name, mai_code, user_id)
+        VALUES ('Demo Teacher', 'demo-t' || group_no, account) RETURNING id INTO teacher_id;
+        FOR student_no IN 1..15 LOOP
+            INSERT INTO users(email, password_hash, full_name, consent_at, consent_version)
+            VALUES (format('student%s-%s.demo@mai.education', group_no, student_no),
+                    current_setting('demo.hash'), 'Demo Student', now(), 'v1') RETURNING id INTO student;
+            INSERT INTO students VALUES (student, demo_group);
+            INSERT INTO balances(student_id) VALUES (student);
+            student_ids := student_ids || student;
+        END LOOP;
+        FOR day IN SELECT generate_series(current_date - 14, current_date + 13, interval '1 day')::date LOOP
+            CONTINUE WHEN extract(isodow FROM day) = 7;
+            FOR slot IN 1..3 LOOP
+                INSERT INTO lessons(lesson_date, kind, teacher_id, subject_id, slot_no)
+                VALUES (day, 'practice', teacher_id, subject_id, slot) RETURNING id INTO lesson;
+                INSERT INTO lesson_groups VALUES (lesson, demo_group);
+                IF day < current_date THEN
+                    PERFORM set_config('app.user_id', account::text, true);
+                    FOR student IN SELECT id FROM students WHERE group_id = demo_group ORDER BY id LOOP
+                        mark_status := CASE WHEN (student + lesson) % 7 = 0 THEN 'absent' ELSE 'present' END;
+                        INSERT INTO attendances(status, lesson_id, group_id, student_id)
+                        VALUES (mark_status, lesson, demo_group, student) RETURNING id INTO attendance;
+                        IF mark_status = 'present' THEN
+                            PERFORM 1 FROM balances WHERE student_id = student FOR UPDATE;
+                            INSERT INTO operations(type, student_id, attendance_id, user_id, idempotency_key)
+                            VALUES ('attendance_award', student, attendance, account, gen_random_uuid())
+                            RETURNING id INTO operation;
+                            INSERT INTO ledger(operation_id, student_id, amount) VALUES (operation, student, 1);
+                        END IF;
+                    END LOOP;
+                    UPDATE lessons SET attendance_submitted_at = day + interval '12 hours', attendance_version = 1
+                     WHERE id = lesson;
+                END IF;
+            END LOOP;
         END LOOP;
     END LOOP;
-    INSERT INTO user_roles (user_id, role_id)
-    SELECT u.id, r.id FROM users u, roles r WHERE u.email = 'student101.demo@mai.education' AND r.code = 'shop';
-
-    -- Schedule: past 14 days and next 14 days, Monday to Saturday.
-    -- Groups 1+2 share a lecture (slot 1) and have practice separately (slot 2, 3);
-    -- groups 3+4 the same in slots 3..5.
-    FOR d IN SELECT generate_series(current_date - 14, current_date + 14, interval '1 day')::date LOOP
-        CONTINUE WHEN extract(isodow FROM d) = 7;
-        -- joint lecture for groups 1, 2
-        INSERT INTO lessons (lesson_date, kind, room, teacher_id, subject_id, slot_no)
-        VALUES (d, 'lecture', 'ГУК-101', t_ids[1], subj[1 + extract(doy FROM d)::int % 2], 1) RETURNING id INTO lid;
-        INSERT INTO lesson_groups VALUES (lid, groups_ids[1]), (lid, groups_ids[2]);
-        INSERT INTO lessons (lesson_date, kind, room, teacher_id, subject_id, slot_no)
-        VALUES (d, 'practice', '3-305', t_ids[2], subj[3], 2) RETURNING id INTO lid;
-        INSERT INTO lesson_groups VALUES (lid, groups_ids[1]);
-        INSERT INTO lessons (lesson_date, kind, room, teacher_id, subject_id, slot_no)
-        VALUES (d, 'lab', '3-310', t_ids[2], subj[2], 3) RETURNING id INTO lid;
-        INSERT INTO lesson_groups VALUES (lid, groups_ids[2]);
-        -- groups 3, 4
-        INSERT INTO lessons (lesson_date, kind, room, teacher_id, subject_id, slot_no)
-        VALUES (d, 'lecture', 'ГУК-202', t_ids[3], subj[5], 4) RETURNING id INTO lid;
-        INSERT INTO lesson_groups VALUES (lid, groups_ids[3]), (lid, groups_ids[4]);
-        INSERT INTO lessons (lesson_date, kind, room, teacher_id, subject_id, slot_no)
-        VALUES (d, 'practice', '4-112', t_ids[5], subj[4], 5) RETURNING id INTO lid;
-        INSERT INTO lesson_groups VALUES (lid, groups_ids[3]), (lid, groups_ids[4]);
-    END LOOP;
-
-    -- Marks for past days (by the migrator, so the midnight lock does not apply).
-    -- About 85 % present, deterministic; student 15 of every group is a chronic absentee.
-    INSERT INTO attendances (lesson_id, group_id, student_id, status, marked_at)
-    SELECT lg.lesson_id, lg.group_id, st.id,
-           CASE WHEN u.email LIKE 'student_15.demo%' AND (st.id + le.id) % 3 <> 0 THEN 'absent'
-                WHEN (st.id * 7 + le.id * 13) % 100 < 85 THEN 'present'
-                ELSE 'absent' END::attendance_status,
-           msk(le.lesson_date, ts.starts_at) + interval '12 minutes'
-      FROM lessons le
-      JOIN time_slots ts ON ts.slot_no = le.slot_no
-      JOIN lesson_groups lg ON lg.lesson_id = le.id
-      JOIN students st ON st.group_id = lg.group_id
-      JOIN users u ON u.id = st.id
-     WHERE le.lesson_date < current_date
-     ORDER BY st.id;
-
-    -- A few corrections «present -> absent» the same day (cancelled accruals).
-    UPDATE attendances a SET status = 'absent', marked_at = a.marked_at + interval '1 hour'
-     WHERE a.status = 'present' AND a.id % 97 = 0;
-
-    -- Catalogue.
-    INSERT INTO products (name, description, price, stock, on_sale) VALUES
-        ('Значок МАИ',       'Металлический значок с логотипом', 5,  100, true),
-        ('Кружка МАИ',       'Керамическая кружка 350 мл',       15, 20,  true),
-        ('Тетрадь МАИ',      'Тетрадь А5, 48 листов',            3,  0,   true),   -- out of stock
-        ('Худи МАИ',         'Худи с вышивкой, размеры S–XL',    60, 1,   true),   -- the last one
-        ('Термос МАИ',       'Термос 0,5 л',                     40, 5,   false),  -- off sale
-        ('Шоппер МАИ',       'Сумка из хлопка',                  10, 30,  true);
-END $$;
-
--- Orders in every state, with historical times (inserted directly by the
--- migrator; purchase() is used for «now»). Each block is one transaction so
--- the deferred «order is complete» check passes.
-CREATE TEMP TABLE demo_orders (code text, student_email text, product text, placed_ago interval,
-                               issued_ago interval, final_type order_event_type, final_ago interval);
-INSERT INTO demo_orders VALUES
-    ('DEMA23', 'student101.demo@mai.education', 'Значок МАИ',  '12 days', NULL,      NULL,        NULL),      -- placed
-    ('DEMB34', 'student102.demo@mai.education', 'Значок МАИ',  '10 days', '9 days',  NULL,        NULL),      -- issued, return possible
-    ('DEMC45', 'student103.demo@mai.education', 'Шоппер МАИ',  '8 days',  NULL,      'cancelled', '7 days'),  -- cancelled
-    ('DEMD56', 'student201.demo@mai.education', 'Значок МАИ',  '13 days', '12 days', 'returned',  '2 days'),  -- returned
-    ('DEME67', 'student202.demo@mai.education', 'Шоппер МАИ',  '14 days', '14 days', NULL,        NULL),      -- issued, period almost over
-    ('DEMF78', 'student301.demo@mai.education', 'Значок МАИ',  '3 days',  '2 days',  NULL,        NULL);
-
-DO $$
-DECLARE
-    r demo_orders%ROWTYPE; o bigint; st bigint; pr products%ROWTYPE; shop bigint;
-BEGIN
-    SELECT id INTO shop FROM users WHERE email = 'shop1.demo@mai.ru';
-    FOR r IN SELECT * FROM demo_orders LOOP
-        SELECT id INTO st FROM users WHERE email = r.student_email;
-        SELECT * INTO pr FROM products WHERE name = r.product;
-        INSERT INTO orders (pickup_code, purchase_price, student_id, product_id, request_id)
-        VALUES (r.code, pr.price, st, pr.id, gen_random_uuid()) RETURNING id INTO o;
-        INSERT INTO order_events (order_id, event_type, occurred_at, user_id) VALUES (o, 'placed', now() - r.placed_ago, st);
-        INSERT INTO point_movements (amount, created_at, order_id) VALUES (-pr.price, now() - r.placed_ago, o);
-        UPDATE products SET stock = stock - 1 WHERE id = pr.id;
-        IF r.issued_ago IS NOT NULL THEN
-            INSERT INTO order_events (order_id, event_type, occurred_at, user_id) VALUES (o, 'issued', now() - r.issued_ago, shop);
+    PERFORM set_config('app.user_id', '', true);
+    INSERT INTO users(email, password_hash, full_name, must_change_password)
+    VALUES ('pending.demo@mai.ru', current_setting('demo.hash'), 'Pending Demo Teacher', true)
+    RETURNING id INTO account;
+    INSERT INTO user_roles(user_id, role_id) SELECT account, id FROM roles WHERE code = 'teacher';
+    INSERT INTO teachers(full_name, mai_code, user_id) VALUES ('Pending Demo Teacher', 'demo-pending', account);
+    INSERT INTO users(email, password_hash, full_name, consent_at, consent_version)
+    VALUES ('shop.demo@mai.ru', current_setting('demo.hash'), 'Demo Shop Employee', now(), 'v1') RETURNING id INTO shop;
+    INSERT INTO user_roles(user_id, role_id) SELECT shop, id FROM roles WHERE code = 'shop';
+    INSERT INTO products(name, description, price, stock) VALUES ('Demo mug', 'Fictional merchandise', 8, 30)
+    RETURNING id INTO product;
+    FOR state IN 1..4 LOOP
+        buyer := student_ids[state];
+        placed_at := clock_timestamp();
+        PERFORM set_config('app.user_id', buyer::text, true);
+        PERFORM 1 FROM balances WHERE student_id = buyer FOR UPDATE;
+        INSERT INTO orders(pickup_code, purchase_price, student_id, product_id, created_at)
+        VALUES ('DEMA2' || (state + 1)::text, 8, buyer, product, placed_at) RETURNING id INTO order_id;
+        INSERT INTO order_events(order_id, event_type, revision, user_id, occurred_at)
+        VALUES (order_id, 'placed', 1, buyer, placed_at);
+        INSERT INTO operations(type, student_id, order_id, user_id, idempotency_key)
+        VALUES ('order_purchase', buyer, order_id, buyer, gen_random_uuid()) RETURNING id INTO purchase_operation;
+        INSERT INTO ledger(operation_id, student_id, amount) VALUES (purchase_operation, buyer, -8);
+        UPDATE products SET stock = stock - 1 WHERE id = product;
+        IF state IN (2, 4) THEN
+            PERFORM set_config('app.user_id', shop::text, true);
+            INSERT INTO order_events(order_id, event_type, revision, user_id) VALUES (order_id, 'issued', 2, shop);
         END IF;
-        IF r.final_type IS NOT NULL THEN
-            INSERT INTO order_events (order_id, event_type, occurred_at, user_id)
-            VALUES (o, r.final_type, now() - r.final_ago, CASE WHEN r.final_type = 'cancelled' THEN st ELSE shop END);
+        IF state IN (3, 4) THEN
+            INSERT INTO order_events(order_id, event_type, revision, user_id)
+            VALUES (order_id, CASE WHEN state = 3 THEN 'cancelled' ELSE 'returned' END::order_event_type,
+                    CASE WHEN state = 3 THEN 2 ELSE 3 END, CASE WHEN state = 3 THEN buyer ELSE shop END);
+            INSERT INTO operations(type, student_id, order_id, user_id, idempotency_key, original_operation_id)
+            VALUES (CASE WHEN state = 3 THEN 'order_cancel' ELSE 'order_refund' END::operation_type,
+                    buyer, order_id, CASE WHEN state = 3 THEN buyer ELSE shop END, gen_random_uuid(), purchase_operation)
+            RETURNING id INTO operation;
+            INSERT INTO ledger(operation_id, student_id, amount) VALUES (operation, buyer, 8);
+            UPDATE products SET stock = stock + 1 WHERE id = product;
         END IF;
     END LOOP;
 END $$;
-
+COMMIT;
 SELECT 'demo loaded' AS status,
-       (SELECT count(*) FROM students) AS students, (SELECT count(*) FROM lessons) AS lessons,
-       (SELECT count(*) FROM attendances) AS marks, (SELECT count(*) FROM orders) AS orders,
-       (SELECT count(*) FROM reconcile_balances()) AS balance_mismatches;
+       (SELECT count(*) FROM mai.students) AS students,
+       (SELECT count(*) FROM mai.lessons) AS lessons,
+       (SELECT count(*) FROM mai.operations) AS operations;
