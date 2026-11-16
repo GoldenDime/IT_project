@@ -389,3 +389,14 @@ def test_concurrent_postings_keep_projection_equal_to_ledger(world):
     with connect() as connection:
         assert scalar(connection, 'SELECT value FROM balances WHERE student_id=%s', world['student']) == 20
         assert scalar(connection, 'SELECT sum(amount) FROM ledger WHERE student_id=%s', world['student']) == 20
+
+
+def test_parameter_change_records_existing_administrator(world):
+    with connect() as connection:
+        with connection.transaction():
+            connection.execute("UPDATE parameters SET value = value, updated_by = %s, updated_at = now() "
+                               "WHERE code = 'return_days'", (world['student'],))
+            assert scalar(connection, "SELECT updated_by FROM parameters WHERE code = 'return_days'") == world['student']
+            connection.execute("UPDATE parameters SET updated_by = NULL WHERE code = 'return_days'")
+        with rejected(connection, '23503', 'parameters_updated_by_fkey'):
+            connection.execute("UPDATE parameters SET updated_by = -1 WHERE code = 'return_days'")
