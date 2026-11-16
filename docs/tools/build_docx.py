@@ -15,7 +15,9 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 SRC, OUT = sys.argv[1], sys.argv[2]
-PAGES = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 else {}
+PAGES = json.load(open(sys.argv[3], encoding="utf-8")) if len(sys.argv) > 3 and sys.argv[3] != "-" else {}
+import os
+SUMMARY = os.environ.get("DOC_KIND") == "summary"
 
 FONT = "Times New Roman"
 SIZE = Pt(14)
@@ -185,8 +187,8 @@ tl("Федеральное государственное бюджетное о�
 tl("«МОСКОВСКИЙ АВИАЦИОННЫЙ ИНСТИТУТ")
 tl("(национальный исследовательский университет)»")
 tl("(МАИ)")
-tl("ПОЯСНИТЕЛЬНАЯ ЗАПИСКА", bold=True, before=150)
-tl("к эскизному и техническому проекту", before=6)
+tl("ТЕЗИСЫ К ЗАЩИТЕ ПРОЕКТА" if SUMMARY else "ПОЯСНИТЕЛЬНАЯ ЗАПИСКА", bold=True, before=150)
+tl("краткое изложение пояснительной записки" if SUMMARY else "к эскизному и техническому проекту", before=6)
 tl("БАЛЬНАЯ СИСТЕМА МОТИВАЦИИ СТУДЕНТОВ", bold=True, before=24)
 tl("по дисциплинам «IT проекты» и «Базы данных»", before=6)
 for i, line in enumerate(["Руководитель ____________________ [ФИО]",
@@ -256,8 +258,8 @@ while i < len(L):
             out.append({"t": "appendix", "letter": "А", "title": s.split(".", 1)[1].strip()})
             in_sources = False
             i += 1; continue
-        m1 = re.match(r"^([1-7])\. (.+)$", s)
-        if m1 and m1.group(2) in H1_TITLES:
+        m1 = re.match(r"^(\d+)\. (.+)$", s)
+        if m1 and (m1.group(2) in H1_TITLES or (SUMMARY and len(s) < 100)):
             out.append({"t": "h", "lvl": 1, "text": f"{m1.group(1)} {m1.group(2)}"}); i += 1; continue
         m3 = re.match(r"^(\d+\.\d+\.\d+[а-я]?)\. (.+)$", s)
         if m3 and len(s) < 140:
@@ -325,10 +327,13 @@ for b in out:
     blocks.append(b)
 
 # ---------- reorder: Реферат first, then Содержание, then the rest ----------
-ref_start = next(k for k, b in enumerate(blocks) if b["t"] == "struct" and b["text"] == "РЕФЕРАТ")
-ref_end = next(k for k, b in enumerate(blocks) if k > ref_start and b["t"] in ("struct", "h"))
-referat = blocks[ref_start:ref_end]
-rest = blocks[:ref_start] + blocks[ref_end:]
+ref_start = next((k for k, b in enumerate(blocks) if b["t"] == "struct" and b["text"] == "РЕФЕРАТ"), None)
+if ref_start is None:
+    referat, rest = [], blocks
+else:
+    ref_end = next(k for k, b in enumerate(blocks) if k > ref_start and b["t"] in ("struct", "h"))
+    referat = blocks[ref_start:ref_end]
+    rest = blocks[:ref_start] + blocks[ref_end:]
 
 total = PAGES.get("__total__")
 for b in referat:
