@@ -1,7 +1,7 @@
 from lib import *
 import sys
 import html as H
-d = D(2400, 1700, "C4, развёртывание. «Бальная система мотивации студентов» (МВП 0): основной вариант — localhost, docker compose")
+d = D(2400, 1700, "C4, развёртывание. «Балльная система мотивации студентов» (МВП 0): основной вариант — localhost, docker compose")
 def node(x,y,w,h,label,sub,fill="#f4f7fb"):
     NODES.insert(0,f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border:3px solid #555;border-radius:10px;background:{fill}"><div style="position:absolute;left:14px;top:8px;font-size:18px;font-weight:bold;color:#222">{H.escape(label)}</div><div style="position:absolute;left:14px;top:32px;right:14px;font-size:14px;color:#444">[{H.escape(sub)}]</div></div>')
 NODES=[]
