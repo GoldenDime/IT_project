@@ -475,7 +475,7 @@ for p in entries:
     anchor.addprevious(p._p)
 anchor.getparent().remove(anchor)
 
-doc.core_properties.title = "Пояснительная записка. Бальная система мотивации студентов"
+doc.core_properties.title = "Пояснительная записка. Балльная система мотивации студентов"
 doc.core_properties.author = "Команда проекта"
 doc.save(OUT)
 json.dump([name for _, _, name in toc], open(OUT + ".toc.json", "w"), ensure_ascii=False)
