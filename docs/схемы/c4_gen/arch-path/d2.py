@@ -25,7 +25,7 @@ d.over.append(f'<div class="subtitle" style="left:{M + 2}px;top:90px;font-size:2
               '<b>Бальная система мотивации студентов</b> · МВП 0 · локальная (детальная) схема: демо-стенд на одном узле, '
               'docker compose; узлы, сервисы, компоненты, порты, таблицы и правила базы данных; цветные кружки — шаги пути 0–12</div>')
 d.over.append(f'<div class="stamp" style="right:{M}px;top:36px;font-size:16px;text-align:right;line-height:1.45">'
-              'Нотация C4: развёртывание, компоненты и сценарий<br>Версия 1.0 · 13.11.2026</div>')
+              'Нотация C4: развёртывание, компоненты и сценарий<br>Версия 2.0 · 16.11.2026</div>')
 
 # ------------------------------------------------------------------ geometry
 R1Y, R1H = 420, 800                 # row 1: client, proxy, api, db
@@ -51,23 +51,23 @@ d.text(1170, HOSTY + 17, 'Каталоги узла, подключённые в
 # ------------------------------------------------------------------ client
 CX, CW = 460, 506
 client = d.container('client', CX, R1Y, CW, R1H, 'Клиентское приложение',
-                     '[Kotlin, Compose Multiplatform · веб, Kotlin/Wasm]', ico='app-window', hd=92, nm=24, tp=14.5)
+                     '[Kotlin/Wasm, Compose Multiplatform · в браузере]', ico='app-window', hd=92, nm=24, tp=14.5)
 cx, cw = CX + 18, CW - 36
 ch = stack(cx, R1Y + 96, cw, [124, 132, 150, 132, 96], 12)
 d.chip('scr-common', *ch[0], 'Общие экраны',
-       'регистрация: почта → код из письма → пароль, ФИО, согласие на обработку ПДн · вход · выбор факультета, курса и группы · «роль ещё не назначена»',
+       'регистрация: почта → код из письма → пароль, ФИО, согласие · вход · сброс пароля по коду · первый вход преподавателя: смена пароля и согласие · выбор группы',
        steps=(2, 3, 4), st=14.8, pad='8px 14px')
 c_t = d.chip('scr-teacher', *ch[1], 'Кабинет преподавателя',
-             'занятия на выбранный день · список групп занятия: «присутствовал» или «пропуск» · отправка · исправление до 23:59',
+             'занятия на выбранный день · пустой список групп занятия, «отметить всех» · отправка с ревизией ведомости · исправление до 23:59',
              steps=(5, 6), st=14.8, pad='8px 14px')
 c_s = d.chip('scr-student', *ch[2], 'Кабинет студента',
-             'баланс и история движений · посещаемость · витрина · покупка · мои заказы с кодом выдачи · отмена заказа до выдачи',
+             'доступные баллы, задолженность, история операций · посещаемость · витрина · покупка по показанной цене · мои заказы с кодом · отмена до выдачи',
              steps=(7, 9, 11), st=14.8, pad='8px 14px')
 c_m = d.chip('scr-shop', *ch[3], 'Кабинет сотрудника магазина',
              'каталог: название, описание, фото, цена, остаток · поиск заказа по коду · выдача · возврат в течение 14 дней',
              steps=(8, 10, 11), st=14.8, pad='8px 14px')
 d.chip('scr-api', *ch[4], 'Обращение к API',
-       f'{c("/api/v1")} · {c("Authorization: Bearer ‹токен›")}<br>токен сессии в {c("localStorage")}, 14 дней · покупка с {c("request_id")}: повтор не создаёт второй заказ',
+       f'{c("/api/v1")} · {c("Authorization: Bearer ‹токен›")}<br>токен сессии 14 дней · операции с ключом идемпотентности (UUID): повтор не проводится дважды',
        cls='ghost', tt=15, st=13.5, pad='6px 14px')
 
 # ------------------------------------------------------------------ people
@@ -163,22 +163,22 @@ aux = rx + RW_ + CG
 mx = aux + AUW + CG
 dbx = mx + MW + CG
 comp('router', rx, CY0, RW_, CH0, 'HTTP-маршру&shy;тизатор', 'chi v5', [
-    f'префикс {c("/api/v1")}', f'{c("request_id")} каждому запросу', 'восстановление после сбоя обработчика', 'журнал запросов',
+    f'{c("/api/v1")} и {c("/api/v1/admin/*")}', f'{c("request_id")} каждому запросу', 'восстановление после сбоя обработчика', 'журнал запросов',
     'лимит размера тела', 'режим обслуживания', 'лимит запросов по IP', f'{c("/healthz")}, {c("/readyz")}'], dv='fill', ls=14.2, tt=15.5)
 comp('auth', aux, CY0, AUW, CH0, 'Аутентификация и права', 'auth', [
     f'Bearer-токен → SHA-256 → {c("sessions")} → {c("Principal")}',
     f'студент: {c("RequireStudent")}',
-    f'преподаватель: {c("RequireRole(teacher)")} и {c("RequireLinkedTeacher")}',
-    f'магазин: {c("RequireRole(shop)")}',
+    f'преподаватель: {c("RequireRole(teacher)")}; до смены пароля и согласия — только onboarding',
+    f'магазин: {c("RequireRole(shop)")} · admin: {c("RequireRole(admin)")}',
     'роли читаются из базы на каждый запрос',
     'пароль: Argon2id'], dv='fill', ls=14.2, tt=15.5)
 d.over.append(f'<div class="colh" style="left:{mx}px;top:{CY0 - 1}px;font-size:13.5px;width:{MW}px;white-space:normal;line-height:1.25">'
               'Модули<br><i>обработчик → сервис → хранилище</i></div>')
 mods = [
-    ('Учётные записи', 'accounts', (2, 3, 4)),
+    ('Учётные записи и преподаватели', 'accounts', (2, 3, 4)),
     ('Расписание преподавателя', 'schedule', (5,)),
     ('Посещаемость', 'attendance', (5, 6)),
-    ('Баллы', 'points', (7,)),
+    ('Баллы: общее проведение', 'points', (5, 6, 7, 9, 11)),
     ('Каталог', 'shop', (8,)),
     ('Заказы', 'shop', (9, 10, 11)),
 ]
@@ -189,8 +189,8 @@ for i, (t, pk, st) in enumerate(mods):
     d.blocks.append(f'<div class="cp blk" data-id="mod-{t}" data-fit="mod-{t}" style="left:{mx}px;top:{yy:.1f}px;width:{MW}px;height:{mh:.1f}px;justify-content:center;padding:6px 12px">'
                     f'<div class="ctt" style="font-size:15.5px">{t}</div><div class="mrow"><span class="pk" style="margin:0">{pk}</span>{badges(st, 23)}</div></div>')
 comp('dbacc', dbx, CY0, DBW, CH0, 'Доступ к БД', 'platform/db', [
-    'pgx v5 + sqlc', 'пул: 20 соединений', f'{c("WithTx")}: транзакция с {c("app.user_id")}',
-    f'повтор при {c("40P01")}, {c("40001")}: до 3 раз', 'ошибки базы MA… → коды API', f'роль {c("mai_app")}'], dv='fill', ls=14.2, tt=15.5)
+    'pgx v5 + sqlc', 'пул: 20 соединений', f'{c("WithTx")}: транзакция сервиса, блокировки, {c("app.user_id")}',
+    f'повтор при {c("40P01")}, {c("40001")}: до 3 раз', 'нарушение ограничений → коды API', f'роль {c("mai_app")}'], dv='fill', ls=14.2, tt=15.5)
 for xx in (rx + RW_ + CG / 2, aux + AUW + CG / 2, mx + MW + CG / 2):
     chev(xx, CY0 + CH0 / 2)
 
@@ -200,10 +200,10 @@ d.over.append(f'<div class="colh" style="left:{ix}px;top:{SY}px;font-size:13.5px
 SH = R1B - 16 - (SY + 24)
 SWS = [178, 166, 128, 150, 136]
 shared = [
-    ('Почтовый<br>модуль', 'mailer', ['письмо с кодом по SMTP'], (2, 3, 4)),
-    ('Код подтверждения', 'auth/otp', ['HMAC-SHA256, 6 цифр, окно П-4; в базе не хранится'], ()),
-    ('Параметры', 'params', ['П-1…П-4 из базы, кэш 30 с'], ()),
-    ('Файлы', 'files', ['фото товара: JPEG или PNG, до 5 МБ'], (8,)),
+    ('Почтовый<br>модуль', 'mailer', ['код регистрации или сброса по SMTP'], (2, 4)),
+    ('Код подтверждения', 'auth/otp', ['случайные 6 цифр; в базе только HMAC, срок П-4'], (2,)),
+    ('Параметры', 'params', ['П-1…П-4 из базы в транзакции'], ()),
+    ('Фото товаров', 'files · S3', ['JPEG или PNG до 5 МБ, новый ключ'], (8,)),
     ('Лог событий', 'eventlog', ['события ТС-8, строки JSON'], (12,)),
 ]
 sxx = ix
@@ -219,12 +219,12 @@ db = d.cylinder('db', DX, R1Y, DW, R1H, 'База данных',
 dx0, dwi = DX + 20, DW - 40          # 2660, 832
 TY = R1Y + 60 + 78                   # 558
 LW = 322
-d.over.append(f'<div class="colh" style="left:{dx0}px;top:{TY}px;font-size:13.5px">Таблицы: 19 и техническая <code>sessions</code></div>')
+d.over.append(f'<div class="colh" style="left:{dx0}px;top:{TY}px;font-size:13.5px">Таблицы: 22</div>')
 tbl = [
-    ('A', 'Доступ и служебное', 'users · roles · user_roles · parameters · audit_log · sessions', (0, 2, 3, 4, 12), 92),
+    ('A', 'Доступ и служебное', 'users · roles · user_roles · parameters · audit_log · sessions · auth_codes', (0, 2, 3, 4, 12), 92),
     ('B', 'Вуз', 'faculties · groups · students · balances', (1, 2, 7), 70),
     ('C', 'Расписание и посещаемость', 'teachers · subjects · time_slots · lessons · lesson_groups · attendances', (0, 1, 3, 5, 6), 108),
-    ('D', 'Баллы', 'point_movements', (5, 6, 7, 9, 11), 54),
+    ('D', 'Баллы', 'operations · ledger', (5, 6, 7, 9, 11), 54),
     ('E', 'Магазин', 'products · orders · order_events', (8, 9, 10, 11), 54),
 ]
 ts = stack(dx0, TY + 26, LW, [t[4] for t in tbl], 8)
@@ -235,23 +235,23 @@ for (letter, t, s, st, _), r in zip(tbl, ts):
         f'<div class="pk" style="line-height:1.32;margin-top:3px">{s}</div></div>')
 ty2 = ts[-1][1] + ts[-1][3] + 8
 comp('db-views', dx0, ty2, LW, 78, 'Представления', None,
-     [f'{c("v_*")} — 6 для приложения: история баллов, посещаемость, заказы · {c("m_*")} — 14 для метрик'], cls='ghost', tt=14, ls=12.8, pad='6px 12px')
+     [f'{c("v_*")} — 6 для приложения: история баллов, посещаемость, заказы · {c("m_*")} — 15 для метрик'], cls='ghost', tt=14, ls=12.8, pad='6px 12px')
 comp('db-roles', dx0, ty2 + 86, LW, R1B - 30 - 10 - (ty2 + 86), 'Роли PostgreSQL', None,
-     [f'{c("mai_app")} — сервер · {c("mai_admin")} — личные логины · {c("mai_migrator")} · {c("mai_report")} · {c("mai_backup")} · {c("mai_owner")} — владелец, без входа'],
+     [f'{c("mai_owner")} — владелец, миграции · {c("mai_app")} — сервер и фоновые задачи · {c("mai_admin")} — личные логины'],
      cls='ghost', tt=14, ls=12.8, pad='6px 12px')
 
 RX_ = dx0 + LW + 14
 RWd = dwi - LW - 14
-d.over.append(f'<div class="colh" style="left:{RX_}px;top:{TY}px;font-size:13.5px">Что база делает сама <i>· триггеры и функции</i></div>')
+d.over.append(f'<div class="colh" style="left:{RX_}px;top:{TY}px;font-size:13.5px">Технические механизмы базы <i>· правила выполняет Go</i></div>')
 rules = [
-    ('Баланс вместе со студентом', (2,), f'{c("students_guard")} → {c("students_create_balance")} → {c("balances.value")} = 0', 52),
-    ('Связь преподавателя с расписанием', (3,), f'{c("user_roles_teacher_link")} → {c("link_teacher()")} → {c("teachers.user_id")}; после импорта — {c("link_all_teachers()")}', 70),
-    ('Начисление за посещение', (5, 6), f'{c("attendances_guard")}: автор, окно, группа, не себе → {c("attendances_accrue")}: {c("point_movements")} +П-1, отмена, компенсация', 70),
-    ('Баланс не ниже нуля', (5, 6, 9, 11), f'{c("point_movements_guard")} → {c("point_movements_apply")} → {c("balances")}, CHECK {c("value >= 0")}', 70),
-    ('Покупка одной транзакцией', (9,), f'{c("purchase()")}: FOR UPDATE {c("balances")} → {c("products")}; {c("orders")}, событие {c("placed")}, движение −цена, остаток −1', 70),
-    ('Выдача, отмена, возврат', (10, 11), f'{c("order_events_guard")}: порядок, роль, не свой заказ, срок П-3 → {c("order_events_refund")}: оплата отменена, остаток +1', 70),
-    ('Сверка баланса с историей', (7,), f'{c("reconcile_balances()")} — каждые 5 минут из фоновых задач', 52),
-    ('Журнал каждого изменения', (12,), f'{c("audit_row()")} на всех таблицах → {c("audit_log")}: было, стало, кто, когда; только дополняется', 70),
+    ('Правила — в сервисах Go', (5, 6, 9, 10, 11), f'права, окно отметки, переходы заказа, суммы, повтор по ключу; транзакция и блокировки: Заказ → Баланс → Товар', 70),
+    ('Ограничения целостности', (5, 9), f'PK, FK, CHECK, UNIQUE: одна отметка на занятие, одна компенсация операции, ключ идемпотентности, {c("stock >= 0")}', 70),
+    ('Проекция баланса', (5, 6, 9, 11), f'{c("ledger_apply()")}: AFTER INSERT {c("ledger")} → {c("balances.value")} += amount в той же транзакции', 70),
+    ('Неизменяемая история', (5, 6, 9, 10, 11), f'{c("protect_history()")}, {c("deny_modification()")}: {c("operations")}, {c("ledger")}, {c("order_events")}, {c("audit_log")} без UPDATE и DELETE', 70),
+    ('Защита поздних изменений', (5, 6), f'{c("creation_xid")} в {c("lessons")}, {c("operations")}: xid8 транзакции создания', 52),
+    ('Коды подтверждения', (2,), f'{c("auth_codes")}: HMAC, срок, до 5 ошибок; погашение с действием', 52),
+    ('Сверка баланса с историей', (7,), f'{c("points.ReconcileStudent")} раз в час: блокировка баланса, SUM({c("ledger")}), исправление с аудитом', 70),
+    ('Журнал каждого изменения', (12,), f'{c("audit_row()")} → {c("audit_log")}: поля, было и стало без ФИО и почты, {c("user_id")}, {c("db_user")}', 70),
 ]
 rs = stack(RX_, TY + 26, RWd, [r[3] for r in rules], 6)
 for (t, st, chain, _), r in zip(rules, rs):
@@ -260,7 +260,7 @@ for (t, st, chain, _), r in zip(rules, rs):
         f'<div class="cph" style="align-items:center"><div class="ctt" style="font-size:14.5px">{t}</div>{badges(st, 21)}</div>'
         f'<div class="ln" style="font-size:12.8px;margin-top:2px;line-height:1.32">{chain}</div></div>')
 ry2 = rs[-1][1] + rs[-1][3] + 5
-d.over.append(f'<div class="colh" style="left:{RX_}px;top:{ry2}px;font-size:13.5px">READ COMMITTED <i>· порядок блокировок: Заказ → Баланс → Товар</i></div>')
+d.over.append(f'<div class="colh" style="left:{RX_}px;top:{ry2}px;font-size:13.5px">READ COMMITTED <i>· функций в БД четыре, все технические</i></div>')
 d.extra_css += '.tl{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2C6FBB;color:#fff;font-size:12px;font-weight:750;margin-right:7px;vertical-align:1px}'
 
 # ------------------------------------------------------------------ row 2
@@ -271,7 +271,7 @@ d.blocks.append(
     f'<div class="sth">{icon("play", 20, 2.2)}<span>Запуск стенда</span>{badges((0,), 23)}</div>'
     f'<div class="stc2"><code>docker compose --profile demo up -d</code></div>'
     '<div class="stl"><b>Порядок:</b> <code>db</code> → <code>migrate</code> → <code>api</code>, <code>worker</code> → <code>proxy</code></div>'
-    '<div class="stl"><code>backup</code> и <code>mailpit</code> стартуют независимо</div>'
+    '<div class="stl"><code>minio</code> и <code>mailpit</code> стартуют независимо</div>'
     '<div class="stl"><b>Секреты</b> — файлами: <code>./secrets</code>, <code>.env</code>; в образах и репозитории их нет</div>'
     '<div class="stl"><b>Проверка:</b> <code>/healthz</code>, <code>/readyz</code></div></div>')
 d.extra_css += '''
@@ -286,12 +286,12 @@ d.extra_css += '''
 '''
 
 FX, FW = 1464, 350
-files = d.cylinder('files', FX, R2Y, FW, R2H, 'Файловое хранилище', '[тома Docker на диске узла]', ico='folder-open',
+files = d.cylinder('files', FX, R2Y, FW, R2H, 'S3 / MinIO и логи', f'[{c("minio")} · {c(":9000")} внутри сети]', ico='folder-open',
                    ry=18, hd=70, nm=20.5, tp=14, icosz=42, pad=18)
 fy = R2Y + 36 + 76
-comp('f-photo', FX + 14, fy, FW - 28, 78, f'том {c("bs_files")}', '/var/lib/bs/files', ['фото товаров'], steps=(8,), tt=14.5, ls=13.2, pad='6px 12px')
+comp('f-photo', FX + 14, fy, FW - 28, 78, f'том {c("bs_minio")}', 'bucket products', ['фото товаров, уникальный ключ'], steps=(8,), tt=14.5, ls=13.2, pad='6px 12px')
 comp('f-logs', FX + 14, fy + 86, FW - 28, 98, f'том {c("bs_logs")}', '/var/log/bs', [
-    f'{c("app-api.log")} · {c("app-worker.log")} · {c("import.log")}; JSON, ротация раз в сутки, 365 дней'],
+    f'{c("app-api.log")} · {c("app-worker.log")} · {c("import.log")}; строки JSON'],
     steps=(1, 12), tt=14.5, ls=13.2, pad='6px 12px')
 
 WX, WW = 1874, 720
@@ -304,53 +304,46 @@ wx1 = WX + 16
 wx2 = wx1 + w1 + 10
 wx3 = wx2 + w2 + 10
 comp('w-sched', wx1, wy, w1, 132, 'Планировщик', 'time.Timer', [
-    '03:00 — импорт; каждые 5 минут — сверка; одна копия: advisory-блокировка'], tt=14.5, ls=12.8, pad='6px 11px')
+    '03:00 — импорт; раз в час — сверка; одна копия: advisory-блокировка'], tt=14.5, ls=12.8, pad='6px 11px')
 comp('w-cli', wx1, wy + 140, w1, wh - 140, 'Командная строка', None, [
     f'{c("bsserver import [--file]")}, {c("reconcile")}'], tt=14.5, ls=12.8, pad='6px 11px')
 comp('w-import', wx2, wy, w2, wh, 'Импорт расписания', 'schedule/import', [
     'источник: сайт МАИ или файл',
     'сопоставление и проверка: группы, предметы, преподаватели, занятия на 14 дней',
-    'запись одной транзакцией: upsert; исчезнувшие неотмеченные занятия удаляются'], steps=(1,), tt=14.5, ls=12.8, pad='6px 11px', dv=True)
+    'запись одной транзакцией: upsert по GUID и ключу занятия; не загрузилась группа — откат; занятия не удаляются'], steps=(1,), tt=14.5, ls=12.8, pad='6px 11px', dv=True)
 h3 = (wh - 16) / 3
-comp('w-link', wx3, wy, w3, round(h3), 'Связь преподавателей', None, [f'{c("link_all_teachers()")}'], steps=(3,), tt=14, ls=12.5, bsize=21, pad='5px 10px')
-comp('w-rec', wx3, round(wy + h3 + 8), w3, round(h3), 'Сверка балансов', None, [f'{c("reconcile_balances()")}'], steps=(7,), tt=14, ls=12.5, bsize=21, pad='5px 10px')
+comp('w-link', wx3, wy, w3, round(h3), 'Связь по GUID', None, ['сохраняется при импорте'], steps=(3,), tt=14, ls=12.5, bsize=21, pad='5px 10px')
+comp('w-rec', wx3, round(wy + h3 + 8), w3, round(h3), 'Сверка балансов', None, ['раз в час, на студента'], steps=(7,), tt=14, ls=12.5, bsize=21, pad='5px 10px')
 comp('w-db', wx3, round(wy + 2 * h3 + 16), w3, round(h3), 'Доступ к БД', None, [f'пул 4, роль {c("mai_app")}'], tt=14, ls=12.5, pad='5px 10px')
 
 SX, SW = 2630, 330
-scripts = d.container('scripts', SX, R2Y, SW, R2H, 'Скрипты сопровождения', f'[SQL · {c("db/admin")} → {c("/ops")} в {c("db")}]',
+scripts = d.container('scripts', SX, R2Y, SW, R2H, 'Технический bootstrap', f'[SQL · {c("db/admin")} · {c("psql")}]',
                       ico='terminal', hd=78, nm=18.5, tp=14, icosz=42, pad=16)
-scr = [('grant_role', (3, 4)), ('revoke_role', ()), ('set_parameter', (0,)), ('change_group', ()),
-       ('link_teacher', (3,)), ('fix_attendance', (6,)), ('deactivate_user', ()), ('anonymize_user', ())]
-sw2 = (SW - 28 - 8) / 2
-for i, (nme, st) in enumerate(scr):
-    col, rw = i % 2, i // 2
-    xx = SX + 14 + col * (sw2 + 8)
-    yy = R2Y + 80 + rw * 41
-    d.blocks.append(f'<div class="cp blk" data-id="sc-{nme}" data-fit="sc-{nme}" style="left:{xx:.0f}px;top:{yy}px;width:{sw2:.0f}px;height:36px;'
-                    f'flex-direction:row;align-items:center;justify-content:space-between;padding:0 7px 0 9px"><span class="pk" style="margin:0;color:#12345C">{nme}</span>{badges(st, 20) if st else ""}</div>')
-comp('sc-how', SX + 14, R2Y + 80 + 4 * 41, SW - 28, R2H - (80 + 4 * 41) - 13, 'Запуск', None,
-     [f'{c("psql -f /ops/‹скрипт›.sql")}, логин из {c("mai_admin")}'], cls='ghost', tt=13.5, ls=12.8, pad='5px 11px')
+comp('sc-boot', SX + 14, R2Y + 82, SW - 28, 104, f'{c("bootstrap_admin.sql")}', None,
+     ['назначает роль admin первому и следующим администраторам; HTTP API admin не назначает'], steps=(0,), cls='tint', tt=14.5, ls=12.8, pad='6px 11px')
+comp('sc-how', SX + 14, R2Y + 194, SW - 28, R2H - 194 - 14, 'Запуск', None,
+     [f'персональный логин из {c("mai_admin")}; прямой SQL попадает в {c("audit_log")} с {c("db_user")}'], cls='ghost', tt=13.5, ls=12.8, pad='5px 11px')
 
 MGX, MGW = 2984, 252
 migrate = d.container('migrate', MGX, R2Y, MGW, R2H, 'Миграции и сид', 'разовый', ico='git-branch', kind='svc', svc='migrate',
                       hd=78, nm=18, tp=14, icosz=40, pad=16)
-comp('mg-1', MGX + 14, R2Y + 82, MGW - 28, 84, 'Миграции', None, [f'{c("bsserver migrate up")}, goose: 0001…0010, до {c("api")} и {c("worker")}'],
+comp('mg-1', MGX + 14, R2Y + 82, MGW - 28, 84, 'Миграции', None, [f'{c("bsserver migrate up")}, goose: 0001…0004 под {c("mai_owner")}, до {c("api")} и {c("worker")}'],
      cls='tint', tt=14.5, ls=12.8, pad='6px 11px')
 comp('mg-2', MGX + 14, R2Y + 174, MGW - 28, R2H - 174 - 14, 'Сид', None,
-     [f'{c("seed/0001_reference.sql")}: П-1 = 1, П-2 = mai.education, mai.ru, П-3 = 14, П-4 = 15; роли teacher и shop; 7 пар'],
+     [f'справочный сид: П-1 = 1, П-2 = mai.education, mai.ru, П-3 = 14, П-4 = 15; роли teacher, shop, admin; 7 пар'],
      steps=(0,), cls='tint', tt=14.5, ls=12.8, pad='6px 11px')
 
 BKX, BKW = 3260, 252
-backup = d.container('backup', BKX, R2Y, BKW, R2H, 'Резервные копии', 'ежедневно', ico='database-backup', kind='svc', svc='backup',
+backup = d.container('backup', BKX, R2Y, BKW, R2H, 'Сброс стенда', 'по команде', ico='database-backup', kind='svc', svc='reset',
                      hd=78, nm=18, tp=14, icosz=40, pad=16)
-comp('bk-1', BKX + 14, R2Y + 82, BKW - 28, 104, 'Каждый день в 04:00', None, [f'crond в образе {c("postgres:16")}: {c("pg_dump -Fc")} под ролью {c("mai_backup")}; хранится 14 копий'],
+comp('bk-1', BKX + 14, R2Y + 82, BKW - 28, 104, 'Исходный набор', None, ['миграции, справочный и демо-сид, тестовое расписание из файла, тестовые фото в MinIO'],
      cls='tint', tt=14.5, ls=12.8, pad='6px 11px')
-comp('bk-2', BKX + 14, R2Y + 194, BKW - 28, R2H - 194 - 14, 'Проверка и фото', None,
-     [f'{c("pg_restore --list")} после каждой копии; архив фото товаров из {c("bs_files")}'], cls='tint', tt=14.5, ls=12.8, pad='6px 11px')
+comp('bk-2', BKX + 14, R2Y + 194, BKW - 28, R2H - 194 - 14, 'Резервных копий нет', None,
+     ['в МВП стенд пересоздаётся; копии — этап эксплуатации'], cls='tint', tt=14.5, ls=12.8, pad='6px 11px')
 
 # host directories
 hi = d.html(2060, HOSTY, 330, 48, f'{icon("folder-open", 18, 2)}<span><code>./import</code> → <code>/import</code>: файл расписания</span>', cls='hostc blk', fit='h-import')
-hb = d.html(BKX - 20, HOSTY, 292, 48, f'{icon("archive", 18, 2)}<span><code>./backups</code>: копии базы и фото</span>', cls='hostc blk', fit='h-backups')
+hb = d.html(BKX - 20, HOSTY, 292, 48, f'{icon("archive", 18, 2)}<span><code>./demo</code>: демо-сид и тестовые фото</span>', cls='hostc blk', fit='h-backups')
 d.html(1560, HOSTY, 300, 48, f'{icon("lock", 18, 2)}<span><code>./secrets</code>, <code>.env</code>: секреты</span>', cls='hostc blk', fit='h-secrets')
 
 # ------------------------------------------------------------------ externals, administrators
@@ -360,7 +353,7 @@ sso = d.container('sso', 2110, 150, 310, 96, 'SSO МАИ', '[OpenID Connect]', i
                   hd=96, nm=22, tp=15, icosz=48)
 site = d.container('site', 1500, R3Y + 10, 470, 106, 'БД ВУЗа', '[сайт расписания МАИ · <code>public.mai.ru/schedule/data</code>]',
                    ico='calendar-days', kind='ext', hd=106, nm=22, tp=14.5, icosz=48)
-p_adm = d.person('admin', 2650, R3Y, 270, 126, 'Администратор БД', 'в МВП 0 —<br>участник команды', 'user-cog',
+p_adm = d.person('admin', 2650, R3Y, 270, 126, 'Администратор', 'учётная запись admin;<br>технический доступ к узлу', 'user-cog',
                  head=HEAD, over=OVER, nm=19, ds=14.5)
 p_gov = d.person('gov', 3050, R3Y, 260, 126, 'Администрация МАИ', 'решает: баллы за пару,<br>срок возврата', 'landmark',
                  head=HEAD, over=OVER, nm=19, ds=14.5)
@@ -391,7 +384,7 @@ d.label(sso.cx + 12, 273, 'после МВП 0: вход <span class="p">[OpenID
 # API -> files, worker -> files
 xf = 1700
 d.arrow([api.Bx(xf), files.Tx(xf)], tag='api->files')
-d.label(xf + 6, GAP12, f'фото товаров, {c("app-api.log")}', size=14)
+d.label(xf + 6, GAP12, f'фото <span class="p">[S3 API :9000]</span>, {c("app-api.log")}', size=14)
 yw = R2Y + 236
 d.arrow([worker.Ly(yw), files.Ry(yw)], tag='worker->files')
 d.label((files.x2 + worker.x) / 2, yw - 20, 'логи', size=13, cls='bare', pad='1px 3px')
@@ -400,18 +393,18 @@ d.label((files.x2 + worker.x) / 2, yw - 20, 'логи', size=13, cls='bare', pad
 xw = 2560
 xin = 2700
 d.arrow([worker.Tx(xw), (xw, GAP12 - 14), (xin, GAP12 - 14), db.Bx(xin)], r=14, tag='worker->db')
-d.label(2440, GAP12 + 4, f'<b>SQL:</b> импорт, связь, сверка <span class="p">[<code>mai_app</code>]</span>', size=14)
+d.label(2440, GAP12 + 4, f'<b>SQL:</b> импорт, сверка <span class="p">[<code>mai_app</code>]</span>', size=14)
 xsc = scripts.cx + 30
 d.arrow([scripts.Tx(xsc), db.Bx(xsc)], tag='scripts->db')
-d.label(xsc, GAP12 + 4, f'<b>SQL</b> <span class="p">[личный логин]</span>', size=14)
+d.label(xsc, GAP12 + 4, f'<b>SQL</b> <span class="p">[<code>mai_admin</code>]</span>', size=14)
 d.arrow([migrate.Tx(migrate.cx), db.Bx(migrate.cx)], tag='migrate->db')
-d.label(migrate.cx, GAP12 + 4, f'DDL, сид <span class="p">[<code>mai_migrator</code>]</span>', size=14)
+d.label(migrate.cx, GAP12 + 4, f'DDL, сид <span class="p">[<code>mai_owner</code>]</span>', size=14)
 d.arrow([backup.Tx(backup.cx), db.Bx(backup.cx)], tag='backup->db')
-d.label(backup.cx, GAP12 + 4, f'{c("pg_dump")} <span class="p">[<code>mai_backup</code>]</span>', size=14)
+d.label(backup.cx, GAP12 + 4, f'демо-сид <span class="p">[<code>mai_owner</code>]</span>', size=14)
 
 # host dirs
 d.arrow([(hi.cx, HOSTY), worker.Bx(hi.cx)], tag='import->worker', width=2.3, hl=13, hw=10)
-d.arrow([backup.Bx(backup.cx), (backup.cx, HOSTY)], tag='backup->dir', width=2.3, hl=13, hw=10)
+d.arrow([(backup.cx, HOSTY), backup.Bx(backup.cx)], tag='dir->reset', width=2.3, hl=13, hw=10)
 
 # worker -> site
 xs2 = 1930
@@ -421,7 +414,11 @@ d.label(xs2 - 60, LBL3, f'GET {c("groups.json")}, {c("‹md5 номера гру
 # admin -> scripts, admin -> worker (manual import), gov -> admin
 xad = scripts.cx + 30
 d.arrow([(xad, p_adm.y), scripts.Bx(xad)], tag='admin->scripts')
-d.label(xad + 6, LBL3, f'{c("psql -f /ops/‹скрипт›.sql")}', steps=(0, 3, 4, 6), size=14, bsize=22)
+d.label(xad + 6, LBL3, f'{c("psql -f bootstrap_admin.sql")}', steps=(0,), size=14, bsize=22)
+YA = 1790
+XA = 1108
+d.arrow([p_adm.L(.15), (2560, p_adm.y + p_adm.h * .15), (2560, YA), (XA, YA), (XA, 990), proxy.Ly(990)], r=16, tag='admin->proxy')
+d.label(XA, 1560, f'{c("/admin/*")}<br><span class="p">[HTTPS,<br>Bearer]</span>', size=13, pad='3px 6px')
 xmi = 2500
 d.arrow([p_adm.L(.55), (xmi, p_adm.y + p_adm.h * .55), worker.Bx(xmi)], r=18, tag='admin->worker')
 d.label(xmi, LBL3, f'{c("bsserver import [--file]")}', steps=(1,), size=14, bsize=22)
@@ -488,9 +485,8 @@ def tx(hh):
 
 sv = []
 # leader events
-ev = [(0, ty + 50, '<b>00:00</b> · отметки прошедшего дня зафиксированы, дальше исправляет только администратор БД', '#2B8A3E'),
-      (3, ty + 76, '<b>03:00</b> · импорт расписания на 14 дней, затем связь преподавателей', '#0E7490'),
-      (4, ty + 102, '<b>04:00</b> · резервная копия базы и фото', '#4B5563')]
+ev = [(0, ty + 50, '<b>00:00</b> · отметки прошедшего дня зафиксированы, дальше исправляет администратор через API с причиной', '#2B8A3E'),
+      (3, ty + 76, '<b>03:00</b> · импорт расписания на 14 дней; при сбое группы — откат, вчерашнее расписание остаётся', '#0E7490')]
 for hh, yy, text, col in ev:
     x = tx(hh)
     sv.append(f'<path d="M{x:.1f},{AXY} L{x:.1f},{yy + 10} L{x + 12:.1f},{yy + 10}" fill="none" stroke="{col}" stroke-width="2"/>'
@@ -508,9 +504,9 @@ for hh in range(0, 25, 3):
     d.over.append(f'<div style="position:absolute;left:{x:.1f}px;top:{AXY + 9}px;transform:translateX(-50%);font-size:12.5px;color:#66768C;font-variant-numeric:tabular-nums">{hh:02d}:00</div>')
 # every 5 minutes
 ry5 = AXY + 44
-sv.append(f'<line x1="{TX0}" y1="{ry5}" x2="{TX1}" y2="{ry5}" stroke="#D9480F" stroke-width="5" stroke-dasharray="1.5 6" stroke-linecap="butt"/>')
-d.over.append(f'<div class="note" style="left:{TX0}px;top:{ry5 + 8}px;font-size:14px;white-space:nowrap;line-height:1.5"><b>каждые 5 минут</b> · сверка балансов с историей движений<br>'
-              '<b>до 09:00</b> · администратор БД смотрит лог импорта, расхождения сверки и несвязанных преподавателей</div>')
+sv.append(f'<line x1="{TX0}" y1="{ry5}" x2="{TX1}" y2="{ry5}" stroke="#D9480F" stroke-width="10" stroke-dasharray="3 {(TX1 - TX0) / 24 - 3:.2f}" stroke-linecap="butt"/>')
+d.over.append(f'<div class="note" style="left:{TX0}px;top:{ry5 + 8}px;font-size:14px;white-space:nowrap;line-height:1.5"><b>каждый час</b> · сверка балансов с суммой движений, транзакция на студента<br>'
+              '<b>до 09:00</b> · администратор смотрит лог импорта и расхождения сверки через административный API</div>')
 d.shapes.append(''.join(sv))
 
 # ------------------------------------------------------------------ trace: the whole path, step by step
@@ -520,70 +516,70 @@ HDW = 150
 colw = (W - 2 * M - HDW) / 13
 TROWS = [('who', 'Кто и где', 68), ('req', 'Запрос или команда', 104), ('srv', 'Сервер', 78), ('dbs', 'База данных', 116), ('ft', 'Требования', 38)]
 TR = {
-    0: dict(who='Администратор БД, на узле стенда',
-            req=f'{c("docker compose --profile demo up -d")}; позже {c("set_parameter.sql")}',
-            srv=f'{c("migrate")}: {c("bsserver migrate up")}, затем сид',
-            dbs=f'схема {c("mai")}: 20 таблиц, триггеры, роли; сид: {c("parameters")}, {c("roles")}, {c("time_slots")}',
+    0: dict(who='Администратор, на узле стенда',
+            req=f'{c("docker compose --profile demo up -d")}; затем {c("psql -f bootstrap_admin.sql")}',
+            srv=f'{c("migrate")}: {c("bsserver migrate up")} (goose), затем справочный сид',
+            dbs=f'схема {c("mai")}: 22 таблицы, 4 технические функции, роли; сид: {c("parameters")}, {c("roles")}, {c("time_slots")}; {c("user_roles")} admin',
             ft='ФТ-3, ФТ-4'),
-    1: dict(who='Планировщик в 03:00 или администратор БД вручную',
+    1: dict(who='Планировщик в 03:00 или администратор вручную',
             req=f'GET {c("groups.json")}, {c("‹md5›.json")} с сайта МАИ; вручную {c("bsserver import [--file]")}',
-            srv=f'{c("worker")}: импорт расписания, итог в {c("import.log")}',
-            dbs=f'upsert {c("faculties")}, {c("groups")}, {c("subjects")}, {c("teachers")}, {c("lessons")}, {c("lesson_groups")}; затем {c("link_all_teachers()")}',
-            ft='ФТ-11, ФТ-10'),
+            srv=f'{c("worker")}: загрузка, сопоставление, запись; не загрузилась группа — откат; итог в {c("import.log")}',
+            dbs=f'upsert {c("faculties")}, {c("groups")}, {c("subjects")}, {c("teachers")} по GUID, {c("lessons")}, {c("lesson_groups")}; занятия не удаляются',
+            ft='ФТ-10, ФТ-11'),
     2: dict(who='Студент, общие экраны',
-            req=f'POST {c("/auth/register/code")}, POST {c("/auth/register")}, GET {c("/faculties")}, GET {c("/groups")}, POST {c("/me/student")}',
+            req=f'GET {c("/consent")}; POST {c("/auth/register/code")}, POST {c("/auth/register")}; GET {c("/groups")}; POST {c("/me/student")}',
             srv='учётные записи, код подтверждения, почтовый модуль',
-            dbs=f'{c("users")} (пароль Argon2id, согласие), {c("sessions")}; {c("students")} → {c("students_create_balance")} → {c("balances")} = 0',
+            dbs=f'{c("auth_codes")}: HMAC кода; {c("users")} (Argon2id, согласие), {c("sessions")}; {c("students")} и {c("balances")} = 0 одной транзакцией',
             ft='ФТ-1, ФТ-2, ФТ-5, ФТ-6'),
-    3: dict(who='Преподаватель, затем администратор БД',
-            req=f'регистрация как на шаге 2 (без выбора группы); {c("grant_role.sql")}: роль {c("teacher")}',
-            srv=f'учётные записи; после роли — {c("RequireLinkedTeacher")}',
-            dbs=f'{c("user_roles")} → {c("user_roles_teacher_link")} → {c("link_teacher()")} → {c("teachers.user_id")}',
+    3: dict(who='Администратор, затем преподаватель',
+            req=f'POST {c("/admin/teachers")}, PUT {c("/admin/teachers/{id}/account")}; POST {c("/auth/login")}, POST {c("/auth/onboarding")}',
+            srv='аккаунт, роль teacher, связь по GUID, временный пароль',
+            dbs=f'{c("users")}, {c("user_roles")}, {c("teachers.user_id")}; при первом входе пароль и согласие одной транзакцией, сессии отозваны',
             ft='ФТ-1, ФТ-3, ФТ-10'),
-    4: dict(who='Сотрудник магазина, затем администратор БД',
-            req=f'регистрация как на шаге 2 (без выбора группы); {c("grant_role.sql")}: роль {c("shop")}',
+    4: dict(who='Сотрудник магазина, затем администратор',
+            req=f'регистрация как на шаге 2 (без группы); PUT {c("/admin/users/{id}/roles/shop")}',
             srv=f'учётные записи; после роли — {c("RequireRole(shop)")}',
             dbs=f'{c("users")}, {c("sessions")}, {c("user_roles")}',
             ft='ФТ-1, ФТ-3'),
     5: dict(who='Преподаватель, кабинет преподавателя',
-            req=f'GET {c("/teacher/lessons?date=")}; GET и PUT {c("/teacher/lessons/{id}/attendance")}',
-            srv='расписание преподавателя; посещаемость: одна транзакция на весь список',
-            dbs=f'{c("attendances")} → {c("attendances_guard")} → {c("attendances_accrue")}: {c("point_movements")} +П-1 → {c("point_movements_apply")} → {c("balances")}',
-            ft='ФТ-12, ФТ-13, ФТ-16, ФТ-8'),
-    6: dict(who='Преподаватель до 23:59; позже администратор БД',
-            req=f'PUT {c("/teacher/lessons/{id}/attendance")}; после полуночи {c("fix_attendance.sql")}',
-            srv='посещаемость: исправление в том же окне, что и отметка',
-            dbs=f'начисление отменяется ({c("cancelled_at")}); если баллы уже потрачены — компенсация ({c("compensates_id")}); баланс не ниже 0',
+            req=f'GET {c("/teacher/lessons")}; GET и PUT {c("/teacher/lessons/{id}/attendance")} с ревизией',
+            srv='посещаемость → баллы: общее проведение, одна транзакция на весь список',
+            dbs=f'{c("attendances")}; {c("operations")} начисления + {c("ledger")} +П-1 → {c("ledger_apply")} → {c("balances")}',
+            ft='ФТ-8, ФТ-12, ФТ-13, ФТ-16'),
+    6: dict(who='Преподаватель до 23:59; позже администратор',
+            req=f'PUT {c("/teacher/lessons/{id}/attendance")}; после полуночи POST {c("/admin/lessons/{id}/attendance-corrections")} с причиной',
+            srv='посещаемость: отмена начисления на полную сумму',
+            dbs=f'{c("operations")} компенсации ({c("original_operation_id")}) + {c("ledger")} −сумма; баланс может стать отрицательным',
             ft='ФТ-15, ФТ-16'),
     7: dict(who='Студент, кабинет студента',
             req=f'GET {c("/student/balance")}, GET {c("/student/movements")}, GET {c("/student/attendance")}',
-            srv=f'баллы, посещаемость; {c("worker")}: сверка каждые 5 минут',
-            dbs=f'{c("balances")}, {c("v_point_history")}, {c("v_student_attendance")}; {c("reconcile_balances()")}',
+            srv=f'баллы: доступно, задолженность, история; {c("worker")}: сверка раз в час',
+            dbs=f'{c("balances")}, {c("v_point_history")}, {c("v_student_attendance")}; {c("ReconcileStudent")} → {c("checked_at")}',
             ft='ФТ-6, ФТ-7, ФТ-14'),
     8: dict(who='Сотрудник магазина, кабинет сотрудника',
-            req=f'GET и POST {c("/shop/products")}, PATCH {c("/shop/products/{id}")}, PUT {c("/shop/products/{id}/photo")}',
-            srv=f'каталог; файлы: фото в том {c("bs_files")}',
-            dbs=f'{c("products")}: название, описание, {c("photo_path")}, цена, остаток, на продаже',
+            req=f'GET и POST {c("/shop/products")}, PATCH {c("/shop/products/{id}")} с {c("expected_stock")}, PUT {c("…/photo")}',
+            srv='каталог; фото: сначала объект в MinIO, затем ключ в базе',
+            dbs=f'{c("products")}: название, описание, {c("photo_path")} (ключ S3), цена, остаток, на продаже',
             ft='ФТ-17'),
     9: dict(who='Студент, кабинет студента',
-            req=f'GET {c("/showcase")}; POST {c("/student/orders")} с {c("product_id")} и {c("request_id")}; GET {c("/student/orders")}',
-            srv='заказы: код выдачи из 6 символов; повтор запроса не создаёт второй заказ',
-            dbs=f'{c("purchase()")}: FOR UPDATE {c("balances")} → {c("products")}; {c("orders")}, {c("order_events")} placed, {c("point_movements")} −цена, остаток −1',
+            req=f'GET {c("/showcase")}; POST {c("/student/orders")} с {c("expected_price")} и ключом; GET {c("/student/orders")}',
+            srv='заказы: блокировки баланса и товара, код выдачи; цена изменилась — 409',
+            dbs=f'{c("orders")}, {c("order_events")} placed, {c("operations")} оплаты + {c("ledger")} −цена; остаток −1',
             ft='ФТ-17, ФТ-18'),
-    10: dict(who='Студент называет код; сотрудник магазина, кабинет сотрудника',
+    10: dict(who='Студент называет код; сотрудник магазина',
              req=f'GET {c("/shop/orders/by-code/{code}")}; POST {c("/shop/orders/{id}/issue")}',
-             srv='заказы: поиск по коду, сверка ФИО, выдача',
-             dbs=f'{c("order_events")} issued → {c("order_events_guard")}: порядок событий, роль shop, не свой заказ',
+             srv='заказы: поиск по коду, сверка ФИО, выдача; не свой заказ',
+             dbs=f'{c("order_events")} issued, следующая {c("revision")}; движений баллов нет',
              ft='ФТ-19'),
-    11: dict(who='Студент до выдачи; сотрудник магазина в течение 14 дней после выдачи',
+    11: dict(who='Студент до выдачи; сотрудник магазина в течение 14 дней',
              req=f'POST {c("/student/orders/{id}/cancel")}; POST {c("/shop/orders/{id}/return")}',
-             srv='заказы: отмена или возврат',
-             dbs=f'{c("order_events")} cancelled или returned → {c("order_events_guard")} (срок П-3) → {c("order_events_refund")}: оплата отменена, остаток +1',
+             srv='заказы → баллы: компенсирующая операция; срок П-3 проверяет Go',
+             dbs=f'{c("order_events")} cancelled или returned; {c("operations")} + {c("ledger")} +цена; остаток +1',
              ft='ФТ-20'),
     12: dict(who='База данных и сервер, сами',
              req='отдельного запроса нет: запись идёт внутри каждого шага 0–11',
-             srv=f'лог событий: {c("app-api.log")}, {c("app-worker.log")}',
-             dbs=f'{c("audit_row()")} на всех таблицах → {c("audit_log")}: было, стало, кто, когда',
+             srv=f'лог событий после COMMIT: {c("app-api.log")}, {c("app-worker.log")}',
+             dbs=f'{c("audit_row()")} → {c("audit_log")}: было, стало, {c("user_id")}, {c("db_user")}, причина',
              ft='ФТ-9, ТС-8'),
 }
 d.extra_css += '''
@@ -634,12 +630,13 @@ TRB = ry
 # ------------------------------------------------------------------ composition panels
 ATTR_PHYSICAL = [
     [('A', 'Доступ и служебное', None, [
-        ('users', f'{K("id")} · email · password_hash · full_name · is_active · created_at · consent_at · consent_version'),
+        ('users', f'{K("id")} · email · password_hash · full_name · is_active · created_at · must_change_password · consent_at · consent_version'),
         ('roles', f'{K("id")} · code · name'),
         ('user_roles', f'{K("user_id")} {F("users")} · {K("role_id")} {F("roles")} · assigned_at'),
         ('parameters', f'{K("code")} · value'),
-        ('audit_log', f'{K("id")} · table_name · record_id · old_value · new_value <span class="ty">jsonb</span> · changed_at · user_id {F("users")}'),
+        ('audit_log', f'{K("id")} · table_name · record_id · old_value · new_value <span class="ty">jsonb</span> · changed_at · user_id {F("users")} · db_user'),
         ('sessions', f'{K("token_hash")} · user_id {F("users")} · created_at · expires_at · last_seen_at'),
+        ('auth_codes', f'{K("email, purpose")} · code_mac · issued_at · expires_at · consumed_at · счётчики ошибок'),
     ])],
     [('B', 'Вуз', None, [
         ('faculties', f'{K("id")} · name · mai_code'),
@@ -647,42 +644,44 @@ ATTR_PHYSICAL = [
         ('students', f'{K("id")} {F("users")} · group_id {F("groups")}'),
         ('balances', f'{K("student_id")} {F("students")} · value · updated_at · checked_at'),
     ]), ('D', 'Баллы', None, [
-        ('point_movements', f'{K("id")} · amount · created_at · cancelled_at · attendance_id {F("attendances")} · order_id {F("orders")} · compensates_id {F("point_movements")}'),
+        ('operations', f'{K("id")} · type · student_id {F("students")} · attendance_id {F("attendances")} · order_id {F("orders")} · user_id · db_user · idempotency_key · original_operation_id {F("operations")} · created_at · creation_xid'),
+        ('ledger', f'{K("id")} · operation_id {F("operations")} · student_id {F("students")} · amount · created_at'),
     ])],
     [('C', 'Расписание и посещаемость', None, [
-        ('teachers', f'{K("id")} · full_name · email · mai_code · user_id {F("users")}'),
+        ('teachers', f'{K("id")} · full_name · email · mai_code (GUID) · user_id {F("users")}'),
         ('subjects', f'{K("id")} · name'),
         ('time_slots', f'{K("slot_no")} · starts_at · ends_at'),
-        ('lessons', f'{K("id")} · lesson_date · kind · room · mai_code · teacher_id {F("teachers")} · subject_id {F("subjects")} · slot_no {F("time_slots")}'),
+        ('lessons', f'{K("id")} · lesson_date · kind · room · mai_code · teacher_id {F("teachers")} · subject_id {F("subjects")} · slot_no {F("time_slots")} · attendance_submitted_at · attendance_version · creation_xid'),
         ('lesson_groups', f'{K("lesson_id")} {F("lessons")} · {K("group_id")} {F("groups")}'),
         ('attendances', f'{K("id")} · status · marked_at · (lesson_id, group_id) {F("lesson_groups")} · student_id {F("students")}'),
     ])],
     [('E', 'Магазин', None, [
         ('products', f'{K("id")} · name · description · photo_path · price · stock · on_sale'),
-        ('orders', f'{K("id")} · pickup_code <span class="ty">char(6)</span> · purchase_price · student_id {F("students")} · product_id {F("products")} · request_id <span class="ty">uuid</span>'),
-        ('order_events', f'{K("id")} · order_id {F("orders")} · event_type · occurred_at · user_id {F("users")}'),
+        ('orders', f'{K("id")} · pickup_code · purchase_price · created_at · student_id {F("students")} · product_id {F("products")}'),
+        ('order_events', f'{K("id")} · order_id {F("orders")} · event_type · revision · occurred_at · user_id {F("users")}'),
     ])], [('·', 'Перечисления и файлы', None, [
         ('attendance_status', 'present · absent'),
         ('lesson_kind', 'lecture · practice · lab'),
         ('order_event_type', 'placed · issued · cancelled · returned'),
-        ('файлы', '/var/lib/bs/files — фото товаров · /var/log/bs — логи, строки JSON'),
+        ('operation_type', 'attendance_award · attendance_reversal · order_purchase · order_cancel · order_refund'),
+        ('вне БД', 'объекты S3 — фото · /var/log/bs — логи JSON'),
     ])],
 ]
 PY = TRB + 26
-PH2 = 344
+PH2 = 392
 AW2 = 2330
 attr_panel(d, M, PY, AW2, PH2, 'Атрибутивный состав: таблицы и столбцы базы данных mai_points', ATTR_PHYSICAL,
-           widths=[530, 470, 560, 370, 264], gap=20, fs=14.2, hs=16, mono=True,
+           widths=[520, 470, 560, 360, 284], gap=20, fs=14.2, hs=16, mono=True,
            note='буквы A–E — блоки таблиц в базе данных на схеме · <u>подчёркнут</u> первичный ключ · <span class="fk">→</span> внешний ключ')
 tech_panel(d, M + AW2 + 22, PY, W - 2 * M - AW2 - 22, PH2, 'Технический состав: оборудование и программные средства', [
     ('monitor-smartphone', 'Устройство пользователя', 'смартфон или ПК; браузер с WasmGC: Chrome и Edge 119+, Firefox 120+, Safari 18.2+'),
     ('app-window', 'Клиент', 'Kotlin, Compose Multiplatform, Kotlin/Wasm; статические файлы HTML, JS, <code>.wasm</code> в <code>/srv/app</code>'),
     ('laptop', 'Узел стенда', 'ноутбук команды: 4 ядра, 8 ГБ ОЗУ; Docker Engine 24+ или Docker Desktop, compose v2'),
     ('server', 'Узел при внедрении', 'сервер МАИ: Linux, 4 vCPU, 8 ГБ ОЗУ, диск 200 ГБ; тот же compose'),
-    ('boxes', 'Образы', '<code>caddy:2</code> · <code>bs-server</code>: Go 1.24+, один исполняемый файл <code>bsserver</code> · <code>postgres:16</code> · <code>axllent/mailpit</code>'),
-    ('component', 'Библиотеки сервера', 'chi v5 · pgx v5 · sqlc · goose · Argon2id'),
-    ('hard-drive', 'Тома и каталоги', '<code>bs_pgdata</code> · <code>bs_files</code> · <code>bs_logs</code> · <code>caddy_data</code>; <code>./import</code> · <code>./backups</code> · <code>./secrets</code>'),
-    ('network', 'Порты и протоколы', 'наружу 443 и 80; внутри сети 8080, 5432, 1025; Mailpit 8025 на localhost. HTTPS (TLS 1.2 и 1.3, HTTP/2), REST и JSON, SQL, SMTP'),
+    ('boxes', 'Образы', '<code>caddy:2</code> · <code>bs-server</code>: Go 1.24+, один файл <code>bsserver</code> · <code>postgres:16</code> · <code>minio/minio</code> · <code>axllent/mailpit</code>'),
+    ('component', 'Библиотеки сервера', 'chi v5 · pgx v5 · sqlc · goose · Argon2id · minio-go · go-mail'),
+    ('hard-drive', 'Тома и каталоги', '<code>bs_pgdata</code> · <code>bs_minio</code> · <code>bs_logs</code> · <code>caddy_data</code>; <code>./import</code> · <code>./demo</code> · <code>./secrets</code>'),
+    ('network', 'Порты и протоколы', 'наружу 443 и 80; внутри сети 8080, 5432, 9000, 1025; Mailpit 8025 на localhost. HTTPS (TLS 1.2 и 1.3, HTTP/2), REST и JSON, SQL, S3 API, SMTP'),
 ], fs=14.5, ns=15.5, top=54, cols=2, gap=26)
 
 H = d.h = int(PY + PH2 + 40)
