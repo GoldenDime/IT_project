@@ -303,23 +303,23 @@ def main():
     mail=node('mail','Почта МАИ','SMTP, коды регистрации и сброса пароля','external')
     policy=node('policy','Администрация МАИ','Решения о ставке П-1 и сроке возврата П-3','person')
     context_edges=[('users','api','HTTPS, КД 1–21'),('admin','api','Admin API, КД 22–28'),('policy','api','Решения, КД 31'),('api','mai','Расписание, КД 29'),('api','mail','Письмо, КД 30')]
-    graph('4. Конструирование - 03','C4 · Контекст системы',[[users,admin,policy],[api],[mai,mail]],context_edges)
+    if False: graph('4. Конструирование - 03','C4 · Контекст системы',[[users,admin,policy],[api],[mai,mail]],context_edges)
     client=node('client','Клиентское приложение','Kotlin/Wasm, кабинеты пользователей, REST API')
-    graph('4. Конструирование - 04','C4 · Контейнеры',[[client,admin],[api,worker],[db,files,mail,mai]], [('client','api','HTTPS, JSON'),('admin','api','/api/v1/admin/*'),('api','db','pgx.Tx, SQL'),('worker','db','Импорт и сверка'),('worker','mai','HTTPS'),('api','files','Фото и логи'),('api','mail','SMTP')])
+    if False: graph('4. Конструирование - 04','C4 · Контейнеры',[[client,admin],[api,worker],[db,files,mail,mai]], [('client','api','HTTPS, JSON'),('admin','api','/api/v1/admin/*'),('api','db','pgx.Tx, SQL'),('worker','db','Импорт и сверка'),('worker','mai','HTTPS'),('api','files','Фото и логи'),('api','mail','SMTP')])
     auth=node('auth','Аутентификация и права','Сессия, первый вход, предметные роли, административный доступ')
     handlers=node('handlers','HTTP-обработчики','Пользовательские маршруты и /admin/*, DTO, ответы')
     accounts=node('accounts','accounts · teachers','Регистрация, первый вход, роли, группы, GUID')
     attendance=node('attendance','attendance · schedule','Ведомость, ревизия, дневное окно, поздняя коррекция')
     shop=node('shop','shop','Каталог, покупка, выдача, отмена и возврат')
     points=node('points','points · общее проведение','Идемпотентность, операции, ledger и блокировка баланса')
-    graph('4. Конструирование - 06','C4 · Компоненты API-сервера',[[handlers,auth],[accounts,attendance,shop],[points],[db,files,mail]], [('auth','handlers','Проверенный исполнитель'),('handlers','accounts','Сценарий Go'),('handlers','attendance','Сценарий Go'),('handlers','shop','Сценарий Go'),('attendance','points','Одна транзакция'),('shop','points','Одна транзакция'),('points','db','Параметризованный SQL')])
+    if False: graph('4. Конструирование - 06','C4 · Компоненты API-сервера',[[handlers,auth],[accounts,attendance,shop],[points],[db,files,mail]], [('auth','handlers','Проверенный исполнитель'),('handlers','accounts','Сценарий Go'),('handlers','attendance','Сценарий Go'),('handlers','shop','Сценарий Go'),('attendance','points','Одна транзакция'),('shop','points','Одна транзакция'),('points','db','Параметризованный SQL')])
     scheduler=node('scheduler','Планировщик Go','Один экземпляр задач, импорт 03:00, сверка раз в час')
     importer=node('importer','Сервис импорта Go','Загрузить, проверить, сопоставить, записать транзакцией')
     reconcile=node('reconcile','points.ReconcileStudent','FOR UPDATE balances, свежая сумма ledger, аудит, COMMIT')
-    graph('4. Конструирование - 07','C4 · Фоновые задачи',[[scheduler],[importer,reconcile],[mai,db,files]], [('scheduler','importer','03:00'),('scheduler','reconcile','Раз в час'),('importer','mai','HTTPS'),('importer','db','Одна транзакция записи'),('reconcile','db','Транзакция на студента'),('importer','files','import.log')])
+    if False: graph('4. Конструирование - 07','C4 · Фоновые задачи',[[scheduler],[importer,reconcile],[mai,db,files]], [('scheduler','importer','03:00'),('scheduler','reconcile','Раз в час'),('importer','mai','HTTPS'),('importer','db','Одна транзакция записи'),('reconcile','db','Транзакция на студента'),('importer','files','import.log')])
     proxy=node('proxy','proxy · Caddy 2','HTTPS :443, статика клиента, /api/* → api:8080')
     infra=node('infra','Техническое обслуживание','migrate, demo seed, секреты, технический доступ')
-    graph('4. Конструирование - 10','C4 · Развёртывание',[[client,admin],[proxy],[api,worker],[db,files,infra]], [('client','proxy','HTTPS :443'),('admin','proxy','HTTPS, Bearer'),('proxy','api','HTTP :8080'),('api','db','SQL :5432, mai_app'),('worker','db','SQL, mai_app'),('api','files','Фото и логи'),('infra','db','Миграции и seed')])
+    if False: graph('4. Конструирование - 10','C4 · Развёртывание',[[client,admin],[proxy],[api,worker],[db,files,infra]], [('client','proxy','HTTPS :443'),('admin','proxy','HTTPS, Bearer'),('proxy','api','HTTP :8080'),('api','db','SQL :5432, mai_app'),('worker','db','SQL, mai_app'),('api','files','Фото и логи'),('infra','db','Миграции и seed')])
     path_layers=[
       [node('prepare','Подготовка','Миграции, справочники и технический bootstrap администратора'),node('import','Расписание','Импорт Go в 03:00, группы, преподаватели, занятия'),node('signup','Учётные записи','Регистрация студента, группа, нулевой баланс')],
       [node('teacher','Подключение преподавателя','Администратор через API создаёт аккаунт и связь по GUID'),node('mark','Ведомость','Преподаватель передаёт статусы, ревизию и ключи операций'),node('award','Баллы','Go проводит operations и ledger, проекция синхронна')],
