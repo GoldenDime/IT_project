@@ -6,6 +6,8 @@ pages.json maps heading bookmark -> page number (from a LibreOffice pass); total
 import json
 import re
 import sys
+from pathlib import Path
+from urllib.parse import unquote
 
 from docx import Document
 from docx.enum.section import WD_SECTION
@@ -248,6 +250,10 @@ while i < len(L):
         i += 1; continue
     if t == "text":
         s = text.strip()
+        image = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", s)
+        if image:
+            out.append({"t": "image", "path": unquote(image.group(2).strip("<>"))})
+            i += 1; continue
         if s in SKIP:
             i += 1; continue
         if s in STRUCT:
@@ -374,6 +380,14 @@ def render(b):
             p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
         if b.get("first"):
             p.paragraph_format.space_after = Pt(0)
+    elif t == "image":
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.first_line_indent = Cm(0)
+        p.paragraph_format.keep_with_next = True
+        p.paragraph_format.space_before = Pt(6)
+        p.paragraph_format.space_after = Pt(0)
+        p.add_run().add_picture(str(Path(SRC).parent / b["path"]), width=Cm(16.5))
     elif t == "caption":
         p = para(b["text"], align=WD_ALIGN_PARAGRAPH.CENTER, indent=Cm(0))
         p.paragraph_format.space_before = Pt(6)
