@@ -13,7 +13,7 @@ M = 44
 d.over.append(f'<div class="title" style="left:{M}px;top:26px;font-size:41px">'
               'Архитектура: весь путь от расписания до выдачи мерча</div>')
 d.over.append(f'<div class="subtitle" style="left:{M + 2}px;top:82px;font-size:18.5px">'
-              '<b>Бальная система мотивации студентов</b> · МВП 0 · укрупнённая схема: '
+              '<b>Балльная система мотивации студентов</b> · МВП 0 · укрупнённая схема: '
               'контейнеры системы и её окружение; цветные кружки — шаги пути 0–12</div>')
 d.over.append(f'<div class="stamp" style="right:{M}px;top:36px;font-size:15px;text-align:right;line-height:1.45">'
               'Нотация C4: контейнеры и сценарий<br>Версия 2.0 · 16.11.2026</div>')
@@ -38,7 +38,7 @@ d.zone(508, 566, 570, 692, 'В браузере пользователя', cls='
 d.zone(1234, 566, 1420, 1012, 'На сервере', sub='· один узел, docker compose', cls='plain', ico='server', tsize=14.5,
        tdx=26, tdy=13, tpos='tr')
 d.over.append('<div class="systab" style="left:540px;top:540px">'
-              f'{icon("layers", 20, 2.2)}<span>Бальная система мотивации студентов</span><i>граница системы</i></div>')
+              f'{icon("layers", 20, 2.2)}<span>Балльная система мотивации студентов</span><i>граница системы</i></div>')
 
 # people zone
 d.zone(M, 740, 284, 500, 'Пользователи', cls='soft', tsize=14.5, tdx=20, tdy=13)

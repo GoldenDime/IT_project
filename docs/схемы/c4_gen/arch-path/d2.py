@@ -22,7 +22,7 @@ def c(s):
 # ------------------------------------------------------------------ header
 d.over.append(f'<div class="title" style="left:{M}px;top:24px;font-size:48px">Solution: весь путь в деталях</div>')
 d.over.append(f'<div class="subtitle" style="left:{M + 2}px;top:90px;font-size:20px">'
-              '<b>Бальная система мотивации студентов</b> · МВП 0 · локальная (детальная) схема: демо-стенд на одном узле, '
+              '<b>Балльная система мотивации студентов</b> · МВП 0 · локальная (детальная) схема: демо-стенд на одном узле, '
               'docker compose; узлы, сервисы, компоненты, порты, таблицы и правила базы данных; цветные кружки — шаги пути 0–12</div>')
 d.over.append(f'<div class="stamp" style="right:{M}px;top:36px;font-size:16px;text-align:right;line-height:1.45">'
               'Нотация C4: развёртывание, компоненты и сценарий<br>Версия 2.0 · 16.11.2026</div>')
