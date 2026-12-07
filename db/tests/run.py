@@ -20,7 +20,7 @@ def main():
                 '-e', 'POSTGRES_HOST_AUTH_METHOD=trust', '-p', '127.0.0.1::5432', 'postgres:16-alpine',
                 stdout=subprocess.DEVNULL)
         for attempt in range(60):
-            ready = subprocess.run(['docker', 'exec', container, 'pg_isready', '-U', 'postgres'],
+            ready = subprocess.run(['docker', 'exec', container, 'pg_isready', '-h', '127.0.0.1', '-U', 'postgres'],
                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             if ready.returncode == 0:
                 break
@@ -38,10 +38,18 @@ def main():
                 '-c', 'CREATE ROLE admin_test LOGIN IN ROLE mai_admin', stdout=subprocess.DEVNULL)
         command('docker', 'exec', container, 'psql', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1',
                 '-c', 'CREATE ROLE admin_other LOGIN IN ROLE mai_admin', stdout=subprocess.DEVNULL)
+        command('docker', 'cp', str(ROOT / 'db/seed'), container + ':/tmp/seed')
         for relative in ['db/seed/0001_reference.sql', 'db/seed/demo.sql', 'db/tests/load.sql']:
             command('docker', 'exec', '-i', container, 'psql', '-U', 'mai_migrator', '-d', 'mai_points',
-                    '-v', 'ON_ERROR_STOP=1', input=(ROOT / relative).read_text(), stdout=subprocess.DEVNULL)
+                    '-v', 'ON_ERROR_STOP=1', input=(ROOT / relative).read_text().replace(r'\ir demo-fixture.sql', r'\i /tmp/seed/demo-fixture.sql'),
+                    stdout=subprocess.DEVNULL)
             print('Verified', relative, flush=True)
+            if relative == 'db/seed/0001_reference.sql':
+                for source in ['db/reports/semester.sql', 'tests/load/report-fixture.sql']:
+                    command('docker', 'cp', str(ROOT / source), container + ':/tmp/' + Path(source).name)
+                command('docker', 'exec', container, 'psql', '-X', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres',
+                        '-d', 'mai_points', '-f', '/tmp/report-fixture.sql', stdout=subprocess.DEVNULL)
+                print('Verified semester metrics as mai_report', flush=True)
         port = subprocess.check_output(['docker', 'port', container, '5432'], text=True).strip().rsplit(':', 1)[1]
         environment = dict(os.environ, DB_HOST='127.0.0.1', DB_PORT=port, DB_NAME='mai_points')
         command(sys.executable, '-m', 'pytest', '-q', str(ROOT / 'db/tests/test_db_rules.py'), env=environment)

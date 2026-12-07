@@ -1,0 +1,25 @@
+{
+  "source": "fictional",
+  "groups": [
+    {
+      "name": "DEMO-101-26", "fac": "Demo institute", "faculty_code": "demo-8", "level": "Бакалавриат", "course": "1",
+      "schedule": {
+        "group": "DEMO-101-26",
+        "{{today}}": {
+          "pairs": {
+            "09:00:00": {
+              "Demo databases": {
+                "time_start": "09:00:00", "time_end": "10:30:00", "lector": {"demo-t1": "Demo Teacher"},
+                "type": {"ПЗ": 1}, "room": {"demo-room": "101"}
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "DEMO-102-26", "fac": "Demo institute", "faculty_code": "demo-8", "level": "Бакалавриат", "course": "1",
+      "schedule": {"group": "DEMO-102-26"}
+    }
+  ]
+}
