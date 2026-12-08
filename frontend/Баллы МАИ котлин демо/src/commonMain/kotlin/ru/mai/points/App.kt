@@ -25,15 +25,15 @@ import kotlinx.coroutines.launch
 import ru.mai.points.data.*
 import ru.mai.points.ui.MerchArt
 
-private val Ink=Color(0xFF182230)
-private val Muted=Color(0xFF667085)
-private val Blue=Color(0xFF2458D3)
-private val Line=Color(0xFFE4E8EF)
-private val Paper=Color(0xFFF6F8FB)
-private val Soft=Color(0xFFEDF2FF)
-private val Green=Color(0xFF27654A)
-private val Red=Color(0xFFA12B3B)
-private val AppColors=lightColorScheme(primary=Blue,onPrimary=Color.White,background=Paper,surface=Color.White,surfaceContainer=Paper,onSurface=Ink,onBackground=Ink,onSurfaceVariant=Muted,outline=Line,secondaryContainer=Soft,onSecondaryContainer=Blue)
+internal val Ink=Color(0xFF182230)
+internal val Muted=Color(0xFF667085)
+internal val Blue=Color(0xFF2458D3)
+internal val Line=Color(0xFFE4E8EF)
+internal val Paper=Color(0xFFF6F8FB)
+internal val Soft=Color(0xFFEDF2FF)
+internal val Green=Color(0xFF27654A)
+internal val Red=Color(0xFFA12B3B)
+internal val AppColors=lightColorScheme(primary=Blue,onPrimary=Color.White,background=Paper,surface=Color.White,surfaceContainer=Paper,onSurface=Ink,onBackground=Ink,onSurfaceVariant=Muted,outline=Line,secondaryContainer=Soft,onSecondaryContainer=Blue)
 private enum class Screen { HOME, ATTENDANCE, STORE, ORDERS, HISTORY, ORDER, SCHEDULE, LESSON, LOOKUP, CATALOG, EDIT, AUTH }
 private data class NavItem(val screen:Screen,val label:String,val icon:ImageVector)
 
@@ -110,20 +110,27 @@ private data class NavItem(val screen:Screen,val label:String,val icon:ImageVect
     }
 }
 
-@Composable private fun Heading(title:String,subtitle:String="",back:(()->Unit)?=null){Column(verticalArrangement=Arrangement.spacedBy(8.dp)){if(back!=null)TextButton(onClick=back,contentPadding=PaddingValues(0.dp)){Icon(Icons.AutoMirrored.Outlined.ArrowBack,null,Modifier.size(18.dp));Spacer(Modifier.width(8.dp));Text("Назад")};Text(title,fontSize=28.sp,fontWeight=FontWeight.Medium,lineHeight=34.sp);if(subtitle.isNotEmpty())Text(subtitle,color=Muted,fontSize=14.sp,lineHeight=21.sp)}}
-@Composable private fun Panel(modifier:Modifier=Modifier,content:@Composable ColumnScope.()->Unit){Surface(modifier.fillMaxWidth(),color=Color.White,shape=RoundedCornerShape(16.dp),border=BorderStroke(1.dp,Line)){Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp),content=content)}}
-@Composable private fun Tag(text:String,positive:Boolean=false){Surface(color=if(positive)Soft else Paper,shape=RoundedCornerShape(8.dp)){Text(text,Modifier.padding(9.dp,5.dp),color=if(positive)Blue else Muted,fontSize=12.sp)}}
-@Composable private fun SectionTitle(title:String,action:String?=null,onClick:()->Unit={}){FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalArrangement=Arrangement.spacedBy(4.dp)){Text(title,fontSize=19.sp,fontWeight=FontWeight.Medium,modifier=Modifier.align(Alignment.CenterVertically));if(action!=null)TextButton(onClick=onClick){Text(action)}}}
-@Composable private fun Choice(label:String,options:List<String>,value:String,onChange:(String)->Unit) {
+@Composable internal fun Heading(title:String,subtitle:String="",back:(()->Unit)?=null){Column(verticalArrangement=Arrangement.spacedBy(8.dp)){if(back!=null)TextButton(onClick=back,contentPadding=PaddingValues(0.dp)){Icon(Icons.AutoMirrored.Outlined.ArrowBack,null,Modifier.size(18.dp));Spacer(Modifier.width(8.dp));Text("Назад")};Text(title,fontSize=28.sp,fontWeight=FontWeight.Medium,lineHeight=34.sp);if(subtitle.isNotEmpty())Text(subtitle,color=Muted,fontSize=14.sp,lineHeight=21.sp)}}
+@Composable internal fun Panel(modifier:Modifier=Modifier,content:@Composable ColumnScope.()->Unit){Surface(modifier.fillMaxWidth(),color=Color.White,shape=RoundedCornerShape(16.dp),border=BorderStroke(1.dp,Line)){Column(Modifier.padding(24.dp),verticalArrangement=Arrangement.spacedBy(16.dp),content=content)}}
+@Composable internal fun Tag(text:String,positive:Boolean=false){Surface(color=if(positive)Soft else Paper,shape=RoundedCornerShape(8.dp)){Text(text,Modifier.padding(9.dp,5.dp),color=if(positive)Blue else Muted,fontSize=12.sp)}}
+@Composable internal fun SectionTitle(title:String,action:String?=null,onClick:()->Unit={}){FlowRow(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalArrangement=Arrangement.spacedBy(4.dp)){Text(title,fontSize=19.sp,fontWeight=FontWeight.Medium,modifier=Modifier.align(Alignment.CenterVertically));if(action!=null)TextButton(onClick=onClick){Text(action)}}}
+@Composable
+internal fun Choice(label: String, options: List<String>, value: String, onChange: (String) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
-    Column(verticalArrangement=Arrangement.spacedBy(6.dp)) {
-        Text(label,fontSize=12.sp,color=Muted)
-        Box {
-            OutlinedButton(onClick={expanded=true},shape=RoundedCornerShape(10.dp)) {
-                Text(value);Spacer(Modifier.width(12.dp));Icon(Icons.Outlined.ExpandMore,null,Modifier.size(18.dp))
-            }
-            DropdownMenu(expanded=expanded,onDismissRequest={expanded=false}) {
-                options.forEach { option -> DropdownMenuItem(text={Text(option)},onClick={expanded=false;onChange(option)}) }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(label, fontSize = 12.sp, color = Muted)
+        OutlinedButton(onClick = { expanded = !expanded }, shape = RoundedCornerShape(10.dp)) {
+            Text(value)
+            Spacer(Modifier.width(12.dp))
+            Icon(if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore, null)
+        }
+        if (expanded) {
+            Surface(shape = RoundedCornerShape(10.dp), border = BorderStroke(1.dp, Line), color = Color.White) {
+                Column(Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState()).padding(4.dp)) {
+                    options.forEach { option ->
+                        TextButton(onClick = { expanded = false; onChange(option) }) { Text(option) }
+                    }
+                }
             }
         }
     }
