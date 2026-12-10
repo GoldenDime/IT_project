@@ -70,11 +70,49 @@ def insert_operation(connection, world, amount=10, key=None):
     return operation
 
 
-def test_only_technical_functions_are_installed():
+def test_only_technical_and_read_only_report_functions_are_installed():
     with connect() as connection:
-        names = connection.execute("""SELECT p.proname FROM pg_proc p
+        functions = connection.execute("""SELECT p.proname, p.provolatile, p.prosecdef FROM pg_proc p
             JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='mai' ORDER BY p.proname""").fetchall()
-    assert names == [('audit_row',), ('deny_modification',), ('ledger_apply',), ('protect_history',)]
+    names = [name for name, _, _ in functions]
+    assert names == ['attendance_rate', 'audit_row', 'deny_modification', 'ledger_apply',
+                     'protect_history', 'semester_report']
+    # Report functions only read data and run with the caller's rights.
+    for name, volatility, security_definer in functions:
+        if name in ('attendance_rate', 'semester_report'):
+            assert (volatility, security_definer) == ('s', False), name
+
+
+def test_attendance_rate_uses_api_formula_and_inclusive_period(world):
+    with connect() as connection:
+        with connection.transaction():
+            lesson = scalar(connection, """INSERT INTO lessons(lesson_date,kind,teacher_id,subject_id,slot_no)
+                VALUES (current_date - 1,'lecture',%s,%s,2) RETURNING id""", world['teacher'], world['subject'])
+            connection.execute('INSERT INTO lesson_groups VALUES (%s,%s)', (lesson, world['group']))
+            for student, status in ((world['student'], 'absent'), (world['second'], 'absent')):
+                connection.execute("""INSERT INTO attendances(status,lesson_id,group_id,student_id)
+                    VALUES (%s,%s,%s,%s)""", (status, lesson, world['group'], student))
+    with connect('mai_report') as connection:
+        rate = lambda student, start, end: scalar(  # noqa: E731
+            connection, 'SELECT attendance_rate(%s, current_date + %s, current_date + %s)', student, start, end)
+        assert rate(world['student'], -1, 0) == 50     # present today, absent yesterday
+        assert rate(world['student'], 0, 0) == 100     # both bounds are inclusive
+        assert rate(world['second'], -1, 0) == 0
+        assert rate(world['second'], 1, 2) is None     # no marks in the period
+        with rejected(connection, '22023'):
+            rate(world['student'], 0, -1)
+
+
+def test_semester_report_is_callable_by_report_role_and_validates_input():
+    with connect('mai_report') as connection:
+        row = connection.execute("SELECT * FROM semester_report('2019-09-01', '2020-02-01')").fetchone()
+        assert row == (0, 0, None, 0, 0, None, None)
+        with rejected(connection, '22023'):
+            connection.execute("SELECT * FROM semester_report('2020-02-01', '2019-09-01')")
+        with rejected(connection, '22023'):
+            connection.execute("SELECT * FROM semester_report('2019-09-01', '2020-02-01', NULL, 11, 10)")
+        with rejected(connection, '42501'):
+            connection.execute('SELECT * FROM ledger')
 
 
 def test_reference_seed_contains_all_application_roles():

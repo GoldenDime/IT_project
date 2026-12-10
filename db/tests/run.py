@@ -6,6 +6,8 @@ import sys
 import time
 from uuid import uuid4
 
+import reports_check
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -51,6 +53,7 @@ def main():
                 command('docker', 'exec', container, 'psql', '-X', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres',
                         '-d', 'mai_points', '-f', '/tmp/report-fixture.sql', stdout=subprocess.DEVNULL)
                 print('Verified semester metrics as mai_report', flush=True)
+        reports_check.verify(container)
         port = subprocess.check_output(['docker', 'port', container, '5432'], text=True).strip().rsplit(':', 1)[1]
         environment = dict(os.environ, DB_HOST='127.0.0.1', DB_PORT=port, DB_NAME='mai_points')
         command(sys.executable, '-m', 'pytest', '-q', str(ROOT / 'db/tests/test_db_rules.py'), env=environment)
