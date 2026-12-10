@@ -1,6 +1,6 @@
 """Сборка индивидуальной пояснительной записки (ГОСТ 7.32-2017) из Markdown.
 
-Запуск: python3 build_note_docx.py <source.md> <out.docx> [pages.json]
+Запуск: python3 docs/tools/build_note_docx.py "docs/персональные пз/<имя>.md" "docs/персональные пз/<имя>.docx" [pages.json]
 pages.json: закладка заголовка -> номер страницы (второй проход по PDF из LibreOffice),
 "__total__" — число страниц. Без pages.json в содержании стоят заглушки 0000.
 
