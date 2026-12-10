@@ -67,7 +67,7 @@ def main():
         return response["token"]
 
     expect(lambda: request("/readyz")[0] == 200)
-    shop = login("shop.demo@staff.mai.demo")
+    shop = login("morozova.sv@staff.mai.demo")
     email = "failure-" + uuid4().hex + "@student.mai.demo"
     register = "auth/register/code"
     compose("stop", "mailpit")
@@ -96,7 +96,7 @@ def main():
         assert code(register, {"email": tag + email, "consent": True}) == (503, "mail_unavailable")
     assert code(register, {"email": "blocked" + email, "consent": True}) == (503, "mail_unavailable")
     assert sql(count_codes, email="blocked" + email) == "0"
-    student = login("student1-1.demo@student.mai.demo")
+    student = login("ivanova.as@student.mai.demo")
     compose("start", "mailpit")
     recovered_by = time.monotonic() + 300
     print("ОТ-07: SMTP failure, cooldown and three-failure cutoff verified", flush=True)
@@ -153,7 +153,7 @@ def main():
     print("ОТ-07, Э-06: SMTP recovered within 5 minutes, JSON logs and synthetic markers verified", flush=True)
 
     stickers = request("/api/v1/showcase", token=student)[1]["items"]
-    sticker = next(p for p in stickers if p["name"] == "Campus sticker")
+    sticker = next(p for p in stickers if p["name"] == "Наклейка «Крылья МАИ»")
     purchase = {"product_id": sticker["id"], "expected_price": sticker["price"],
                 "idempotency_key": str(uuid4())}
     purchase_totals = """

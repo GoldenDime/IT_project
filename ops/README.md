@@ -34,7 +34,7 @@ BS_DATASET=demo docker compose -p mai-defense up --build
 docker compose -p mai-defense run --rm --no-deps --entrypoint cat migrate /db-secrets/demo-password
 ```
 
-В учебных данных студент использует адрес `student1-1.demo@student.mai.demo`, его преподаватель — `teacher1.demo@staff.mai.demo`, предварительно созданный преподаватель — `pending.demo@staff.mai.demo`, администратор — `admin@staff.mai.demo`. Адрес магазина можно получить запросом ниже. У всех логинов индивидуальные соли Argon2id. Для чтения отчётных представлений используется отдельный пользователь PostgreSQL mai_report. Его пароль лежит в операторском томе db-secrets в файле report.
+В учебных данных студент использует адрес `ivanova.as@student.mai.demo`, его преподаватель — `petrov.iv@staff.mai.demo`, предварительно созданный преподаватель — `orlov.ds@staff.mai.demo`, сотрудник магазина — `morozova.sv@staff.mai.demo`, администратор — `admin@staff.mai.demo`. Остальные адреса можно получить запросом ниже, исходные данные лежат в db/seed/demo. У всех логинов индивидуальные соли Argon2id. Для чтения отчётных представлений используется отдельный пользователь PostgreSQL mai_report. Его пароль лежит в операторском томе db-secrets в файле report.
 
 ```sh
 docker compose -p mai-defense exec -T db psql -U postgres -d mai_points -c \

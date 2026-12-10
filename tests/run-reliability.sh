@@ -34,7 +34,6 @@ services:
       - ./db/migrations:/app/migrations:ro
       - ./db/seed:/app/seed:ro
       - ./db/seed/0001_reference.sql:/app/reference.sql:ro
-      - ./db/seed/demo-fixture.sql:/app/demo-fixture.sql:ro
       - ./ops:/app/ops:ro
 YAML
 if [ -n "${BS_RELIABILITY_BINARY:-}" ]; then

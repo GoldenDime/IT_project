@@ -1,6 +1,8 @@
 package app
 
 import (
+	"bufio"
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
@@ -159,15 +161,17 @@ func initializeDataset(ctx context.Context, pool *pgxpool.Pool, c Config) error 
 		return err
 	})
 }
+
+// demoTables lists the CSV files of db/seed/demo and their staging tables
+// from demo-staging.sql. Rows reference each other by natural keys.
+var demoTables = []string{"faculties", "subjects", "groups", "users", "students", "teachers", "user_roles", "products"}
+
 func demo(ctx context.Context, tx pgx.Tx, c Config) error {
 	password, err := demoPassword(setting("BS_DEMO_PASSWORD_FILE", "/db-secrets/demo-password"))
 	if err != nil {
 		return err
 	}
-	fixture, err := os.ReadFile(setting("BS_DEMO_SQL", "/app/demo-fixture.sql"))
-	if err != nil {
-		return err
-	}
+	dir := setting("BS_DEMO_DIR", "/app/seed")
 	const query = `
 		SELECT
 		    set_config('demo.hash', 'pending individual hash', TRUE)
@@ -175,38 +179,25 @@ func demo(ctx context.Context, tx pgx.Tx, c Config) error {
 	if _, err = tx.Exec(ctx, query); err != nil {
 		return err
 	}
-	if _, err = tx.Exec(ctx, string(fixture)); err != nil {
-		return fmt.Errorf("load demo snapshots: %w", err)
+	if err = execFile(ctx, tx, filepath.Join(dir, "demo-staging.sql")); err != nil {
+		return fmt.Errorf("demo staging tables: %w", err)
 	}
-	const seedDemoQuery = `
+	for _, name := range demoTables {
+		if err = copyCSV(ctx, tx, filepath.Join(dir, "demo", name+".csv"), "demo_"+name); err != nil {
+			return fmt.Errorf("load demo %s.csv: %w", name, err)
+		}
+	}
+	if err = execFile(ctx, tx, filepath.Join(dir, "demo-fixture.sql")); err != nil {
+		return fmt.Errorf("load demo fixtures: %w", err)
+	}
+	const insertAdminQuery = `
 		SELECT
 		    set_config('app.user_id', '', TRUE);
 
-		UPDATE users
-		SET
-		    email = replace(replace(email, '@mai.education', '@student.mai.demo'), '@mai.ru', '@staff.mai.demo');
-
 		INSERT INTO users(email, full_name, password_hash, consent_at, consent_version)
-		    VALUES (('admin' || '@staff.mai.demo'), 'Demo Administrator', 'pending', now(), 'demo');
-
-		INSERT INTO user_roles(user_id, role_id)
-		SELECT
-		    min(students.id),
-		    roles.id
-		FROM students,
-		    roles
-		WHERE roles.code = 'shop'
-		GROUP BY roles.id;
-
-		INSERT INTO products(name, price, stock, on_sale)
-		VALUES
-		    ('Campus sticker', 1, 20, TRUE),
-		    ('Notebook', 4, 0, TRUE),
-		    ('Last badge', 2, 1, TRUE),
-		    ('Archived poster', 5, 0, FALSE),
-		    ('Campus tote', 10, 3, TRUE)
+		    VALUES (('admin' || '@staff.mai.demo'), 'Администратор стенда', 'pending', now(), 'demo')
 	`
-	if _, err = tx.Exec(ctx, seedDemoQuery); err != nil {
+	if _, err = tx.Exec(ctx, insertAdminQuery); err != nil {
 		return err
 	}
 	const listUsersQuery = `
@@ -237,26 +228,87 @@ func demo(ctx context.Context, tx pgx.Tx, c Config) error {
 			return err
 		}
 	}
-	image, err := os.ReadFile(setting("BS_DEMO_PHOTO", "/app/ops/mug.png"))
+	return demoPhotos(ctx, tx, c, filepath.Join(dir, "demo", "photos"))
+}
+
+// execFile runs a multi-statement SQL file inside the installation transaction.
+func execFile(ctx context.Context, tx pgx.Tx, path string) error {
+	script, err := os.ReadFile(path)
 	if err != nil {
+		return err
+	}
+	_, err = tx.Exec(ctx, string(script))
+	return err
+}
+
+// copyCSV streams a CSV file through client-side COPY, the same path as psql \copy.
+// The server parses CSV, checks the header against the staging columns and casts values.
+func copyCSV(ctx context.Context, tx pgx.Tx, path, table string) error {
+	file, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	data := bufio.NewReader(file)
+	// Excel prepends a UTF-8 byte order mark that would become part of the first header.
+	if mark, err := data.Peek(3); err == nil && bytes.Equal(mark, []byte{0xEF, 0xBB, 0xBF}) {
+		if _, err = data.Discard(3); err != nil {
+			return err
+		}
+	}
+	const query = `
+		COPY %s FROM STDIN WITH (FORMAT csv, HEADER MATCH, ENCODING 'UTF8')
+	`
+	_, err = tx.Conn().PgConn().CopyFrom(ctx, data, fmt.Sprintf(query, pgx.Identifier{"pg_temp", table}.Sanitize()))
+	return err
+}
+
+// demoPhotos uploads photo_file of products.csv to object storage and stores the keys.
+func demoPhotos(ctx context.Context, tx pgx.Tx, c Config, dir string) error {
+	const query = `
+		SELECT
+		    name,
+		    photo_file
+		FROM demo_products
+		WHERE photo_file IS NOT NULL
+		ORDER BY name
+	`
+	rows, err := tx.Query(ctx, query)
+	if err != nil {
+		return err
+	}
+	type photo struct{ Name, File string }
+	list, err := pgx.CollectRows(rows, pgx.RowToStructByPos[photo])
+	if err != nil || len(list) == 0 {
 		return err
 	}
 	store, err := photos.New(c.Photos)
 	if err != nil {
 		return err
 	}
-	key, err := store.Save(ctx, image)
-	if err != nil {
-		return err
+	for _, p := range list {
+		if filepath.Base(p.File) != p.File {
+			return fmt.Errorf("products.csv: photo_file %q must be a file name", p.File)
+		}
+		image, err := os.ReadFile(filepath.Join(dir, p.File))
+		if err != nil {
+			return err
+		}
+		key, err := store.Save(ctx, image)
+		if err != nil {
+			return err
+		}
+		const updateProductsQuery = `
+			UPDATE products
+			SET
+			    photo_path = $1
+			WHERE name = $2
+		`
+		if _, err = tx.Exec(ctx, updateProductsQuery, key, p.Name); err != nil {
+			return err
+		}
 	}
-	const updateProductsQuery = `
-		UPDATE products
-		SET
-		    photo_path = $1
-		WHERE name = 'Demo mug'
-	`
-	_, err = tx.Exec(ctx, updateProductsQuery, key)
-	return err
+	return nil
 }
 func demoPassword(path string) (string, error) {
 	data, err := os.ReadFile(path)

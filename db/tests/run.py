@@ -40,8 +40,9 @@ def main():
                 '-c', 'CREATE ROLE admin_other LOGIN IN ROLE mai_admin', stdout=subprocess.DEVNULL)
         command('docker', 'cp', str(ROOT / 'db/seed'), container + ':/tmp/seed')
         for relative in ['db/seed/0001_reference.sql', 'db/seed/demo.sql', 'db/tests/load.sql']:
-            command('docker', 'exec', '-i', container, 'psql', '-U', 'mai_migrator', '-d', 'mai_points',
-                    '-v', 'ON_ERROR_STOP=1', input=(ROOT / relative).read_text().replace(r'\ir demo-fixture.sql', r'\i /tmp/seed/demo-fixture.sql'),
+            # demo.sql resolves \ir and the \copy CSV paths against the seed directory.
+            command('docker', 'exec', '-i', '-w', '/tmp/seed', container, 'psql', '-U', 'mai_migrator',
+                    '-d', 'mai_points', '-v', 'ON_ERROR_STOP=1', input=(ROOT / relative).read_text(),
                     stdout=subprocess.DEVNULL)
             print('Verified', relative, flush=True)
             if relative == 'db/seed/0001_reference.sql':

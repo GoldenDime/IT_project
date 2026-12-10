@@ -107,9 +107,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="https://localhost")
     parser.add_argument("--password-file", type=Path, required=True)
-    parser.add_argument("--student", default="student1-1.demo@student.mai.demo")
-    parser.add_argument("--teacher", default="teacher1.demo@staff.mai.demo")
-    parser.add_argument("--shop", default="shop.demo@staff.mai.demo")
+    parser.add_argument("--student", default="ivanova.as@student.mai.demo")
+    parser.add_argument("--teacher", default="petrov.iv@staff.mai.demo")
+    parser.add_argument("--shop", default="morozova.sv@staff.mai.demo")
     options = parser.parse_args()
     if urlparse(options.url).hostname not in ("localhost", "127.0.0.1"):
         parser.error("Use a local seeded demonstration instance")

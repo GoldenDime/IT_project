@@ -2,15 +2,15 @@
   "source": "fictional",
   "groups": [
     {
-      "name": "DEMO-101-26", "fac": "Demo institute", "faculty_code": "demo-8", "level": "Бакалавриат", "course": "1",
+      "name": "М8О-101Б-26", "fac": "Институт № 8 «Компьютерные науки и прикладная математика»", "faculty_code": "demo-8", "level": "Бакалавриат", "course": "1",
       "schedule": {
-        "group": "DEMO-101-26",
+        "group": "М8О-101Б-26",
         "{{today}}": {
           "pairs": {
             "09:00:00": {
-              "Demo databases": {
-                "time_start": "09:00:00", "time_end": "10:30:00", "lector": {"demo-t1": "Demo Teacher"},
-                "type": {"ПЗ": 1}, "room": {"demo-room": "101"}
+              "Базы данных": {
+                "time_start": "09:00:00", "time_end": "10:30:00", "lector": {"demo-t1": "Петров Игорь Викторович"},
+                "type": {"ПЗ": 1}, "room": {"demo-room-24b205": "24Б-205"}
               }
             }
           }
@@ -18,8 +18,16 @@
       }
     },
     {
-      "name": "DEMO-102-26", "fac": "Demo institute", "faculty_code": "demo-8", "level": "Бакалавриат", "course": "1",
-      "schedule": {"group": "DEMO-102-26"}
+      "name": "М8О-102Б-26", "fac": "Институт № 8 «Компьютерные науки и прикладная математика»", "faculty_code": "demo-8", "level": "Бакалавриат", "course": "1",
+      "schedule": {"group": "М8О-102Б-26"}
+    },
+    {
+      "name": "М8О-207Б-25", "fac": "Институт № 8 «Компьютерные науки и прикладная математика»", "faculty_code": "demo-8", "level": "Бакалавриат", "course": "2",
+      "schedule": {"group": "М8О-207Б-25"}
+    },
+    {
+      "name": "М3О-305Б-24", "fac": "Институт № 3 «Системы управления, информатика и электроэнергетика»", "faculty_code": "demo-3", "level": "Бакалавриат", "course": "3",
+      "schedule": {"group": "М3О-305Б-24"}
     }
   ]
 }

@@ -5,3 +5,6 @@
 
 # Compose runs these scripts in Linux containers.
 /ops/*.sh text eol=lf
+
+# Demo CSV files are loaded by COPY in Linux containers.
+/db/seed/demo/*.csv text eol=lf

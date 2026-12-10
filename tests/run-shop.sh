@@ -11,7 +11,7 @@ for file in db/migrations/*.sql db/seed/0001_reference.sql; do
     docker exec -i -e PGOPTIONS='-c role=mai_owner' "$container" psql -X -v ON_ERROR_STOP=1 -U mai_migrator -d mai_points < "$file" >/dev/null
 done
 docker cp db/seed "$container:/tmp/seed"
-docker exec -e PGOPTIONS='-c role=mai_owner' "$container" psql -X -v ON_ERROR_STOP=1 -U mai_migrator -d mai_points -f /tmp/seed/demo.sql >/dev/null
+docker exec -w /tmp/seed -e PGOPTIONS='-c role=mai_owner' "$container" psql -X -v ON_ERROR_STOP=1 -U mai_migrator -d mai_points -f demo.sql >/dev/null
 port=$(docker port "$container" 5432 | head -1 | cut -d: -f2)
 cd backend
 export BS_TEST_DSN="postgres://mai_app@127.0.0.1:$port/mai_points?sslmode=disable"

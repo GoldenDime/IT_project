@@ -74,7 +74,7 @@ def test_ft1_ft5_registration_and_group(api):
     api("POST", "/auth/register", dict(data, consent_version="obsolete"), status=409)
     session = api("POST", "/auth/register", data, status=201)["token"]
     groups = api("GET", "/groups", token=session)["items"]
-    group = next(row for row in groups if row["number"] == "DEMO-101-26")
+    group = next(row for row in groups if row["number"] == "М8О-101Б-26")
     student = api("POST", "/me/student", {"group_id": group["id"]}, session, status=201)
     assert student["student_id"] == api("GET", "/me", token=session)["id"]
     assert api("GET", "/student/balance", token=session)["balance"] == "0"
@@ -89,12 +89,12 @@ def test_k4_purchase_issue_return(api):
     def login(local, domain):
         return api("POST", "/auth/login", {"email": local + "@" + domain, "password": password})["token"]
 
-    student = login("student1-1.demo", "student.mai.demo")
-    employee = login("shop.demo", "staff.mai.demo")
+    student = login("ivanova.as", "student.mai.demo")
+    employee = login("morozova.sv", "staff.mai.demo")
     before = int(api("GET", "/student/balance", token=student)["balance"])
     assert before > 0
     catalog = api("GET", "/showcase", token=student)["items"]
-    item = next(p for p in catalog if p["name"] == "Campus sticker")
+    item = next(p for p in catalog if p["name"] == "Наклейка «Крылья МАИ»")
     purchase = {"product_id": item["id"], "expected_price": item["price"], "idempotency_key": str(uuid4())}
     order = api("POST", "/student/orders", purchase, student, status=201)
     retry = api("POST", "/student/orders", purchase, student)
@@ -112,7 +112,7 @@ def test_k4_purchase_issue_return(api):
 
 def test_ft12_ft13_teacher_history(api):
     password = Path(os.environ["BS_E2E_PASSWORD_FILE"]).read_text().strip()
-    email = "teacher1.demo" + "@staff.mai.demo"
+    email = "petrov.iv" + "@staff.mai.demo"
     token = api("POST", "/auth/login", {"email": email, "password": password})["token"]
     today = datetime.now(ZoneInfo("Europe/Moscow")).date()
     # Sunday is omitted by the historical data set.
@@ -136,7 +136,7 @@ def test_bp22_full_reversal_can_create_debt(api):
         return api("POST", "/auth/login", {"email": name + "@" + staff_domain,
                                            "password": password})["token"]
 
-    teacher, admin, shop = (employee(name) for name in ("teacher1.demo", "admin", "shop.demo"))
+    teacher, admin, shop = (employee(name) for name in ("petrov.iv", "admin", "morozova.sv"))
     address = f"debt-{uuid4().hex}@student.mai.demo"
     version = api("GET", "/consent")["consent_version"]
     api("POST", "/auth/register/code", {"email": address, "consent": True})
@@ -145,7 +145,7 @@ def test_bp22_full_reversal_can_create_debt(api):
                    "full_name": "Debt Student", "consent": True, "consent_version": version},
                   status=201)["token"]
     groups = api("GET", "/groups", token=session)["items"]
-    group = next(row for row in groups if row["number"] == "DEMO-101-26")
+    group = next(row for row in groups if row["number"] == "М8О-101Б-26")
     student_id = api("POST", "/me/student", {"group_id": group["id"]}, session, status=201)["student_id"]
     today = datetime.now(ZoneInfo("Europe/Moscow")).date()
     for days in (1, 2):
@@ -159,7 +159,7 @@ def test_bp22_full_reversal_can_create_debt(api):
             "status": "present", "amount": "10", "idempotency_key": str(uuid4()), "reason": "Control case"}
     result = api("POST", path + "/attendance-corrections", mark, admin)
     assert api("GET", "/student/balance", token=session)["balance"] == "10"
-    product = next(p for p in api("GET", "/showcase", token=session)["items"] if p["name"] == "Demo mug")
+    product = next(p for p in api("GET", "/showcase", token=session)["items"] if p["name"] == "Кружка МАИ")
     order = api("POST", "/student/orders", {"product_id": product["id"], "expected_price": "8",
                 "idempotency_key": str(uuid4())}, session, status=201)
     api("POST", "/shop/orders/" + order["id"] + "/issue", token=shop)
@@ -179,7 +179,7 @@ def test_ft17_product_photo_replacement(api):
     origin = os.environ["BS_E2E_URL"]
     tls = ssl.create_default_context(cafile=os.environ["BS_E2E_CA"])
     password = Path(os.environ["BS_E2E_PASSWORD_FILE"]).read_text().strip()
-    token = api("POST", "/auth/login", {"email": "shop.demo" + "@staff.mai.demo", "password": password})["token"]
+    token = api("POST", "/auth/login", {"email": "morozova.sv" + "@staff.mai.demo", "password": password})["token"]
     png = (Path(__file__).resolve().parents[1] / "ops/mug.png").read_bytes()
     boundary = uuid4().hex
 
