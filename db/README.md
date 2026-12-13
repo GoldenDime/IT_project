@@ -2,7 +2,7 @@
 
 ## Граница ответственности
 
-Бизнес-сценарии посещаемости, начислений, заказов, учётных записей и административных действий реализуются сервисами Go. Они проверяют права, параметры, окно времени, ревизии и повторы, открывают транзакцию и получают блокировки. HTTP-контракты описаны в подразделе 5.3 пояснительной записки. Реализация Go/API предстоит.
+Бизнес-сценарии посещаемости, начислений, заказов, учётных записей и административных действий реализуются сервисами Go. Они проверяют права, параметры, окно времени, ревизии и повторы, открывают транзакцию и получают блокировки. HTTP-контракты описаны в подразделе 5.3 пояснительной записки. Реализация — в backend/.
 
 PostgreSQL хранит 22 таблицы, ограничения PK/FK/CHECK/UNIQUE, индексы и представления чтения. В БД установлены четыре технические функции и две функции отчётов.
 
@@ -23,36 +23,51 @@ Go блокирует balances до INSERT ledger. Триггер ledger_apply �
 
 ## Файлы
 
-| Каталог | Назначение |
-|---|---|
-| bootstrap | Роли PostgreSQL и пустая БД mai_points |
-| migrations | Схема, технические триггеры, представления и права |
-| seed | Справочники и отдельный набор вымышленных демо-снимков |
-| admin | Только техническое назначение admin существующему аккаунту |
-| tests | Проверки ограничений, аудита, проекции, неизменяемости и прав |
-| reports | Параметризованные SQL-отчёты для mai_report, описание задач в reports/README.md |
-| perf | Замер индексов до и после на 105 000 строк, отчёт в docs/db-optimization.md |
+```
+db/
+├── cluster.sql          # роли PostgreSQL, БД mai_points и схема mai (суперпользователь, один раз на кластер)
+├── admin.sql            # техническое назначение роли admin существующему аккаунту
+├── migrations/          # схема по шагам, применяется goose или psql по порядку номеров
+│   ├── 0001_schema.sql              # типы и 22 таблицы с ключами, ограничениями и индексами
+│   ├── 0002_functions.sql           # технические функции и триггеры: аудит, неизменяемость, ledger_apply
+│   ├── 0003_views.sql               # представления v_* для сервера и метрики m_* для отчётов
+│   ├── 0004_privileges.sql          # права mai_app, mai_admin, mai_report
+│   ├── 0005_parameters_updated_by.sql  # автор и время изменения параметра
+│   ├── 0006_service_permissions.sql # права служебных операций, таблица installation
+│   ├── 0007_reporting_periods.sql   # семестровые представления, возврат в месяце возврата
+│   └── 0008_report_functions.sql    # функции attendance_rate, semester_report и представления для отчётов
+├── seed/
+│   ├── reference.sql    # справочники: параметры П-1…П-4, роли, сетка пар
+│   ├── demo.sql         # загрузка демо-набора через psql
+│   ├── demo-staging.sql # временные таблицы под CSV
+│   ├── demo-fixture.sql # проверка CSV, перенос в схему, генерация истории
+│   └── demo/            # 8 CSV-файлов и фото товаров
+├── reports/             # отчёты 01–04 и semester.sql для mai_report, описание в reports/README.md
+├── tests/               # run.py, pytest-проверки, контроль отчётов, perf.py (замер индексов)
+├── normalization.md     # ФЗ, нормальные формы, действия внешних ключей
+└── README.md
+```
 
-0001_schema.sql включает admin, auth_codes, orders.created_at и индекс списка заказов. 0002_functions.sql содержит только четыре технические функции. 0003_views.sql задаёт проекции и метрики. 0004_privileges.sql выдаёт mai_app права параметризованного DML сервисов Go и ограничивает изменение истории. 0005_parameters_updated_by.sql добавляет в parameters автора (updated_by → users, NULL для seed) и время последнего изменения. 0006_service_permissions.sql задаёт права служебных операций и добавляет запись об установке. 0007_reporting_periods.sql добавляет семестровые представления и относит возврат товара к месяцу возврата. 0008_report_functions.sql добавляет функции attendance_rate и semester_report и представления m_groups и m_point_movements для отчётов.
+Комментарии в SQL написаны на русском и объясняют, зачем нужен каждый блок. Миграции 0001–0008 переписаны для читаемости без изменения итоговой схемы: структура, права и демо-данные совпадают с прежними, отличаются только комментарии и форматирование.
 
 Функциональные зависимости, разбор нормальных форм и обоснование действий внешних ключей — в [normalization.md](normalization.md).
 
 ## Установка в чистом окружении
 
-Нужны PostgreSQL 16 и psql. Bootstrap запускается суперпользователем в отдельном кластере, пароли задаются из секретов окружения.
+Нужны PostgreSQL 16 и psql. cluster.sql запускается суперпользователем и безопасен при повторе. Пароли ролей он берёт из переменных окружения APP_PASS, MIGRATOR_PASS, REPORT_PASS и OPERATOR_PASS; без переменной пароль не меняется, а local_operator не создаётся. В compose этот же файл выполняет одноразовый сервис cluster.
 
 ```sh
-psql -U postgres -v ON_ERROR_STOP=1 -f db/bootstrap/0000_cluster.sql
+psql -U postgres -v ON_ERROR_STOP=1 -f db/cluster.sql
 
 for migration in db/migrations/*.sql; do
     PGOPTIONS='-c role=mai_owner' psql -U mai_migrator -d mai_points \
         -v ON_ERROR_STOP=1 --single-transaction -f "$migration"
 done
 
-psql -U mai_migrator -d mai_points -v ON_ERROR_STOP=1 -f db/seed/0001_reference.sql
+psql -U mai_migrator -d mai_points -v ON_ERROR_STOP=1 -f db/seed/reference.sql
 ```
 
-Миграции оформлены для goose Up, тела функций и DO-блоки заключены в StatementBegin/StatementEnd. Подключение мигратора устанавливает роль mai_owner. Приведённый запуск psql проверяет тот же SQL без зависимости от будущего бинарного файла bsserver.
+Миграции оформлены для goose Up, тела функций и DO-блоки заключены в StatementBegin/StatementEnd. Подключение мигратора устанавливает роль mai_owner. Приведённый запуск psql проверяет тот же SQL без бинарного файла bsserver.
 
 Этот набор представляет согласованную первоначальную схему до выпуска приложения. Он заменяет неприменённые черновики SQL-прототипа. Установленная ранее временная БД прототипа требует отдельной миграции перехода или явного пересоздания тестового стенда. Эти файлы не являются процедурой обновления такой БД. Рабочие данные автоматически не изменяются. После применения в рабочем окружении схема изменяется следующими миграциями.
 
@@ -97,7 +112,7 @@ psql -U mai_migrator -d mai_points -v ON_ERROR_STOP=1 -f demo.sql
 
 ```sh
 psql -U operator_login -d mai_points -v ON_ERROR_STOP=1 -v user_id=42 \
-    -f db/admin/bootstrap_admin.sql
+    -f db/admin.sql
 ```
 
 Mai_admin имеет чтение необходимых данных и запись назначений ролей для технического bootstrap. Admin приложения является отдельной записью в user_roles. Роль mai_backup и автоматическое резервное копирование относятся к будущему этапу эксплуатации.
@@ -137,7 +152,7 @@ psql -X -U mai_report -d mai_points \
 Замер индексов до и после и влияния индексов на запись в ledger:
 
 ```sh
-python3 db/perf/run.py --repeat 9 --json docs/db-optimization-results.json
+python3 db/tests/perf.py --repeat 9 --json docs/db-optimization-results.json
 ```
 
 Результаты и выводы — в [docs/db-optimization.md](../docs/db-optimization.md).

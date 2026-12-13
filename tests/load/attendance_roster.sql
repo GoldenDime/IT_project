@@ -1,4 +1,5 @@
--- Snapshot of the primary production read, with PostgreSQL positional parameters.
+-- Копия основного запроса чтения сервера на Go с позиционными параметрами PostgreSQL.
+-- Нагрузочный профиль (profile.py) замеряет его план и время на нагрузочном наборе.
 WITH candidates AS (
     SELECT st.id, st.group_id
     FROM lesson_groups lg

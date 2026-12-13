@@ -1,4 +1,5 @@
--- Read-only query smoke checks on fixture data. No API load claims.
+-- Быстрая проверка запросов чтения на демо-данных: размер БД, сверка
+-- балансов с ledger и план запроса истории баллов. Нагрузку API не проверяет.
 SET search_path = mai;
 \timing on
 ANALYZE attendances;

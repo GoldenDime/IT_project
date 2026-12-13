@@ -1,18 +1,18 @@
 # Оптимизация запросов: индексы до и после
 
-Отчёт показывает, как индексы схемы влияют на четыре характерных запроса системы и на запись в ledger. Все цифры получены скриптом `db/perf/run.py`, исходные данные и планы сохранены в `docs/db-optimization-results.json`.
+Отчёт показывает, как индексы схемы влияют на четыре характерных запроса системы и на запись в ledger. Все цифры получены скриптом `db/tests/perf.py`, исходные данные и планы сохранены в `docs/db-optimization-results.json`.
 
 ## Стенд и данные
 
 - PostgreSQL 16.16 в Docker-контейнере `postgres:16-alpine`, настройки по умолчанию.
-- Схема устанавливается миграциями `db/migrations`, справочник — `db/seed/0001_reference.sql`.
+- Схема устанавливается миграциями `db/migrations`, справочник — `db/seed/reference.sql`.
 - Нагрузочный набор строится скриптом `tests/load/seed.sql` и двадцатью запусками `tests/load/add_history.sql`: 5 000 студентов в 200 группах, 4 700 занятий, по 105 000 отметок посещаемости, операций и движений ledger. На одного студента приходится 21 движение.
 - Перед замером выполняется `VACUUM ANALYZE`, чтобы у планировщика была свежая статистика.
 
 Повторить замер:
 
 ```sh
-python3 db/perf/run.py --repeat 9 --json docs/db-optimization-results.json
+python3 db/tests/perf.py --repeat 9 --json docs/db-optimization-results.json
 ```
 
 Нужны Docker и пакет psycopg из `db/tests/requirements.txt`. Прогон занимает около минуты, контейнер после него удаляется.

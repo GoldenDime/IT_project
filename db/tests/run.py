@@ -30,7 +30,7 @@ def main():
         else:
             raise RuntimeError('PostgreSQL startup timed out')
         command('docker', 'exec', '-i', container, 'psql', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1',
-                input=(ROOT / 'db/bootstrap/0000_cluster.sql').read_text(), stdout=subprocess.DEVNULL)
+                input=(ROOT / 'db/cluster.sql').read_text(), stdout=subprocess.DEVNULL)
         for migration in sorted((ROOT / 'db/migrations').glob('*.sql')):
             command('docker', 'exec', '-i', container, 'psql', '-U', 'mai_migrator', '-d', 'mai_points',
                     '-v', 'ON_ERROR_STOP=1', input='SET ROLE mai_owner;\nBEGIN;\n' + migration.read_text() + '\nCOMMIT;',
@@ -41,13 +41,13 @@ def main():
         command('docker', 'exec', container, 'psql', '-U', 'postgres', '-v', 'ON_ERROR_STOP=1',
                 '-c', 'CREATE ROLE admin_other LOGIN IN ROLE mai_admin', stdout=subprocess.DEVNULL)
         command('docker', 'cp', str(ROOT / 'db/seed'), container + ':/tmp/seed')
-        for relative in ['db/seed/0001_reference.sql', 'db/seed/demo.sql', 'db/tests/load.sql']:
+        for relative in ['db/seed/reference.sql', 'db/seed/demo.sql', 'db/tests/load.sql']:
             # demo.sql resolves \ir and the \copy CSV paths against the seed directory.
             command('docker', 'exec', '-i', '-w', '/tmp/seed', container, 'psql', '-U', 'mai_migrator',
                     '-d', 'mai_points', '-v', 'ON_ERROR_STOP=1', input=(ROOT / relative).read_text(),
                     stdout=subprocess.DEVNULL)
             print('Verified', relative, flush=True)
-            if relative == 'db/seed/0001_reference.sql':
+            if relative == 'db/seed/reference.sql':
                 for source in ['db/reports/semester.sql', 'tests/load/report-fixture.sql']:
                     command('docker', 'cp', str(ROOT / source), container + ':/tmp/' + Path(source).name)
                 command('docker', 'exec', container, 'psql', '-X', '-v', 'ON_ERROR_STOP=1', '-U', 'postgres',
