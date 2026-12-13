@@ -6,8 +6,8 @@ cd "$root"
 container=$(docker run --rm -d -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1::5432 postgres:16-alpine)
 trap 'docker stop "$container" >/dev/null' EXIT
 until docker exec "$container" pg_isready -h 127.0.0.1 -U postgres >/dev/null; do sleep 0.3; done
-docker exec -i "$container" psql -X -v ON_ERROR_STOP=1 -U postgres < db/bootstrap/0000_cluster.sql >/dev/null
-for file in db/migrations/*.sql db/seed/0001_reference.sql; do
+docker exec -i "$container" psql -X -v ON_ERROR_STOP=1 -U postgres < db/cluster.sql >/dev/null
+for file in db/migrations/*.sql db/seed/reference.sql; do
     docker exec -i -e PGOPTIONS='-c role=mai_owner' "$container" psql -X -v ON_ERROR_STOP=1 -U mai_migrator -d mai_points < "$file" >/dev/null
 done
 docker cp db/seed "$container:/tmp/seed"

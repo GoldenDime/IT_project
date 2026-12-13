@@ -5,7 +5,7 @@ four typical queries with and without their indexes and the cost of inserting
 5 000 ledger rows with and without secondary indexes. Every variant runs inside
 a transaction that is rolled back, so all variants see the same data.
 
-    python3 db/perf/run.py [--repeat 7] [--json docs/db-optimization-results.json] [--keep]
+    python3 db/tests/perf.py [--repeat 7] [--json docs/db-optimization-results.json] [--keep]
 """
 import argparse
 from datetime import timedelta
@@ -102,10 +102,10 @@ def build(container):
     else:
         raise RuntimeError('PostgreSQL startup timed out')
     time.sleep(1)
-    psql(container, 'postgres', (ROOT / 'db/bootstrap/0000_cluster.sql').read_text(), database='postgres')
+    psql(container, 'postgres', (ROOT / 'db/cluster.sql').read_text(), database='postgres')
     for migration in sorted((ROOT / 'db/migrations').glob('*.sql')):
         psql(container, 'mai_migrator', 'SET ROLE mai_owner;\nBEGIN;\n' + migration.read_text() + '\nCOMMIT;')
-    psql(container, 'mai_migrator', (ROOT / 'db/seed/0001_reference.sql').read_text())
+    psql(container, 'mai_migrator', (ROOT / 'db/seed/reference.sql').read_text())
     psql(container, 'mai_migrator', (ROOT / 'tests/load/seed.sql').read_text(), 'session_seed=' + uuid4().hex)
     history = 'SET ROLE mai_owner;\nSET search_path = mai;\n' + (ROOT / 'tests/load/add_history.sql').read_text()
     for _ in range(20):

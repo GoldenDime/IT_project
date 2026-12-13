@@ -154,7 +154,7 @@ def main():
             *psql,
             "-U",
             "postgres",
-            input=(ROOT / "db/bootstrap/0000_cluster.sql").read_text(),
+            input=(ROOT / "db/cluster.sql").read_text(),
             stdout=subprocess.DEVNULL,
         )
         db = f"postgresql://mai_app@127.0.0.1:{port}/mai_points?sslmode=disable"
@@ -162,7 +162,7 @@ def main():
         env = dict(
             os.environ,
             BS_MIGRATIONS=str(ROOT / "db/migrations"),
-            BS_REFERENCE=str(ROOT / "db/seed/0001_reference.sql"),
+            BS_REFERENCE=str(ROOT / "db/seed/reference.sql"),
             BS_HTTP_ADDR=f"127.0.0.1:{api_port}",
             BS_DB_DSN=db,
             BS_MIGRATOR_DSN=db.replace("mai_app@", "mai_migrator@"),

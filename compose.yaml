@@ -36,7 +36,7 @@ services:
   cluster:
     image: postgres:16-alpine
     entrypoint: [sh, /ops/cluster.sh]
-    volumes: [./ops:/ops:ro, db-secrets:/db-secrets:ro, api-secrets:/api-secrets:ro]
+    volumes: [./ops:/ops:ro, ./db/cluster.sql:/sql/cluster.sql:ro, db-secrets:/db-secrets:ro, api-secrets:/api-secrets:ro]
     depends_on: {db: {condition: service_healthy}}
   minio:
     image: bitnamilegacy/minio:2025.5.24
