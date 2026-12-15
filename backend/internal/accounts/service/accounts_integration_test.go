@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -603,4 +604,98 @@ func TestFT2BP18LoginRateLimitsAndPurposeSeparation(t *testing.T) {
 	assertCode(t, err, "session_expired")
 	_, err = f.account.Authenticate(ctx, "not a session")
 	assertCode(t, err, "unauthenticated")
+}
+
+func TestAdminReportsMaterializedRefreshAndAuditAction(t *testing.T) {
+	f := newFixture(t)
+	ctx := t.Context()
+	today := time.Now().UTC().Truncate(24 * time.Hour)
+	period := admin.ReportQuery{From: today.AddDate(0, -2, 0), To: today.AddDate(0, 0, 1), Limit: 50}
+
+	rows, err := f.admin.Report(ctx, f.adminID, adminsvc.ReportSemester, period)
+	if err != nil || len(rows) != 1 || !strings.Contains(string(rows[0]), `"attendance_pct"`) {
+		t.Fatal("semester", err, len(rows))
+	}
+	ranking := period
+	ranking.MinMarks = 1
+	if _, err = f.admin.Report(ctx, f.adminID, adminsvc.ReportGroupRanking, ranking); err != nil {
+		t.Fatal("ranking", err)
+	}
+
+	at, err := f.admin.RefreshAttendance(ctx, f.adminID)
+	if err != nil || at.IsZero() {
+		t.Fatal("refresh", err, at)
+	}
+	monthly := period
+	monthly.Sort, monthly.Desc = "rate_pct", true
+	rows, err = f.admin.Report(ctx, f.adminID, adminsvc.ReportAttendanceMonthly, monthly)
+	if err != nil {
+		t.Fatal("monthly", err)
+	}
+	previous := 101.0
+	for _, row := range rows {
+		var item struct {
+			Rate float64 `json:"rate_pct"`
+		}
+		if err := json.Unmarshal(row, &item); err != nil {
+			t.Fatal(err)
+		}
+		if item.Rate > previous {
+			t.Fatalf("monthly report is not sorted by rate_pct desc: %s", row)
+		}
+		previous = item.Rate
+	}
+
+	// Pagination: the second page of size one is the second row of the full sorted list.
+	if len(rows) >= 2 {
+		page := monthly
+		page.Limit, page.Offset = 1, 1
+		second, err := f.admin.Report(ctx, f.adminID, adminsvc.ReportAttendanceMonthly, page)
+		if err != nil || len(second) != 1 || string(second[0]) != string(rows[1]) {
+			t.Fatalf("page 2 of size 1: %v, %s, want %s", err, second, rows[1])
+		}
+	}
+	// Filter by group keeps only that group's rows.
+	var first struct {
+		GroupID string `json:"group_id"`
+	}
+	if len(rows) > 0 {
+		if err := json.Unmarshal(rows[0], &first); err != nil {
+			t.Fatal(err)
+		}
+		filtered := monthly
+		if _, err := fmt.Sscan(first.GroupID, &filtered.GroupID); err != nil || filtered.GroupID == 0 {
+			t.Fatalf("group id %q: %v", first.GroupID, err)
+		}
+		only, err := f.admin.Report(ctx, f.adminID, adminsvc.ReportAttendanceMonthly, filtered)
+		if err != nil || len(only) == 0 {
+			t.Fatal("group filter", err, len(only))
+		}
+		for _, row := range only {
+			if !strings.Contains(string(row), `"group_id": "`+first.GroupID+`"`) && !strings.Contains(string(row), `"group_id":"`+first.GroupID+`"`) {
+				t.Fatalf("group filter returned %s", row)
+			}
+		}
+	}
+
+	bad := period
+	bad.To = bad.From
+	_, err = f.admin.Report(ctx, f.adminID, adminsvc.ReportSemester, bad)
+	assertCode(t, err, "validation_failed")
+	bad = period
+	bad.Sort = "student_name"
+	_, err = f.admin.Report(ctx, f.adminID, adminsvc.ReportAttendanceMonthly, bad)
+	assertCode(t, err, "validation_failed")
+
+	rows, err = f.admin.List(ctx, f.adminID, "audit", admin.Filter{Action: "INSERT", Limit: 20})
+	if err != nil || len(rows) == 0 {
+		t.Fatal("audit", err, len(rows))
+	}
+	for _, row := range rows {
+		if !strings.Contains(string(row), `"action": "INSERT"`) && !strings.Contains(string(row), `"action":"INSERT"`) {
+			t.Fatalf("audit filter returned %s", row)
+		}
+	}
+	_, err = f.admin.List(ctx, f.adminID, "audit", admin.Filter{Action: "TRUNCATE", Limit: 20})
+	assertCode(t, err, "validation_failed")
 }
